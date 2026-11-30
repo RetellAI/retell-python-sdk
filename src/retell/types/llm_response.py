@@ -3513,7 +3513,9 @@ class LlmResponse(BaseModel):
 
     voice_prompt: Optional[str] = None
     """
-    Prompt for the voice model when model_config.type is duplex, at most 15,000
-    tokens. Required for duplex, where general_prompt is the backend's prompt. Kept
-    when you switch models.
+    Prompt for the voice model when model_config.type is duplex: the agent's
+    persona, speaking style, and when to hand a request to the backend.
+    general_prompt is the backend's prompt, so put procedures, tool rules, and
+    business facts there. At most 15,000 tokens. Required for duplex. Kept when you
+    switch models.
     """

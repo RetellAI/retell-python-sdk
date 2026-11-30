@@ -127,9 +127,11 @@ class LlmResource(SyncAPIResource):
               If this field is not set, the agent would only have general prompt and general
               tools (essentially one state).
 
-          voice_prompt: Prompt for the voice model when model_config.type is duplex, at most 15,000
-              tokens. Required for duplex, where general_prompt is the backend's prompt. Kept
-              when you switch models.
+          voice_prompt: Prompt for the voice model when model_config.type is duplex: the agent's
+              persona, speaking style, and when to hand a request to the backend.
+              general_prompt is the backend's prompt, so put procedures, tool rules, and
+              business facts there. At most 15,000 tokens. Required for duplex. Kept when you
+              switch models.
 
           extra_headers: Send extra headers
 
@@ -296,9 +298,11 @@ class LlmResource(SyncAPIResource):
               If this field is not set, the agent would only have general prompt and general
               tools (essentially one state).
 
-          voice_prompt: Prompt for the voice model when model_config.type is duplex, at most 15,000
-              tokens. Required for duplex, where general_prompt is the backend's prompt. Kept
-              when you switch models.
+          voice_prompt: Prompt for the voice model when model_config.type is duplex: the agent's
+              persona, speaking style, and when to hand a request to the backend.
+              general_prompt is the backend's prompt, so put procedures, tool rules, and
+              business facts there. At most 15,000 tokens. Required for duplex. Kept when you
+              switch models.
 
           extra_headers: Send extra headers
 
@@ -542,9 +546,11 @@ class AsyncLlmResource(AsyncAPIResource):
               If this field is not set, the agent would only have general prompt and general
               tools (essentially one state).
 
-          voice_prompt: Prompt for the voice model when model_config.type is duplex, at most 15,000
-              tokens. Required for duplex, where general_prompt is the backend's prompt. Kept
-              when you switch models.
+          voice_prompt: Prompt for the voice model when model_config.type is duplex: the agent's
+              persona, speaking style, and when to hand a request to the backend.
+              general_prompt is the backend's prompt, so put procedures, tool rules, and
+              business facts there. At most 15,000 tokens. Required for duplex. Kept when you
+              switch models.
 
           extra_headers: Send extra headers
 
@@ -711,9 +717,11 @@ class AsyncLlmResource(AsyncAPIResource):
               If this field is not set, the agent would only have general prompt and general
               tools (essentially one state).
 
-          voice_prompt: Prompt for the voice model when model_config.type is duplex, at most 15,000
-              tokens. Required for duplex, where general_prompt is the backend's prompt. Kept
-              when you switch models.
+          voice_prompt: Prompt for the voice model when model_config.type is duplex: the agent's
+              persona, speaking style, and when to hand a request to the backend.
+              general_prompt is the backend's prompt, so put procedures, tool rules, and
+              business facts there. At most 15,000 tokens. Required for duplex. Kept when you
+              switch models.
 
           extra_headers: Send extra headers
 

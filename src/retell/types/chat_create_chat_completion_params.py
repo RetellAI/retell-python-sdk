@@ -12,4 +12,15 @@ class ChatCreateChatCompletionParams(TypedDict, total=False):
     """Unique id of the chat to create completion."""
 
     content: Required[str]
-    """user message to generate agent chat completion."""
+    """User message to generate agent chat completion.
+
+    The message is stored before the agent replies. An empty string stores no
+    message and only has the agent take its turn.
+    """
+
+    idempotency_key: str
+    """
+    Identifies this user message for 24 hours, so that a request retried with the
+    same key does not store the message a second time. Without it, every request
+    stores a new message.
+    """

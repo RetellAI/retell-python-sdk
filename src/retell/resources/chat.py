@@ -339,6 +339,7 @@ class ChatResource(SyncAPIResource):
         *,
         chat_id: str,
         content: str,
+        idempotency_key: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -353,7 +354,13 @@ class ChatResource(SyncAPIResource):
         Args:
           chat_id: Unique id of the chat to create completion.
 
-          content: user message to generate agent chat completion.
+          content: User message to generate agent chat completion. The message is stored before the
+              agent replies. An empty string stores no message and only has the agent take its
+              turn.
+
+          idempotency_key: Identifies this user message for 24 hours, so that a request retried with the
+              same key does not store the message a second time. Without it, every request
+              stores a new message.
 
           extra_headers: Send extra headers
 
@@ -371,6 +378,7 @@ class ChatResource(SyncAPIResource):
                 {
                     "chat_id": chat_id,
                     "content": content,
+                    "idempotency_key": idempotency_key,
                 },
                 chat_create_chat_completion_params.ChatCreateChatCompletionParams,
             ),
@@ -526,13 +534,13 @@ class ChatResource(SyncAPIResource):
         SMS
         chats accept only transfer_target and send SMS before recording. API chats only
         record; delivery is the customer's responsibility. Idempotency keys are scoped
-        to the organization. Successful results are retained for 24 hours. Concurrent
-        requests with the same key wait for the lock. Reusing a key after success
-        returns 200 with the original message_id and created_timestamp, without sending
-        again. No duplicate-key error is raised. Failures are not cached and release the
-        lock so the same key can be retried. Each execution makes one SMS send attempt.
-        If delivery is uncertain or processing fails after sending, a retried request
-        can send the SMS again and cause duplicates.
+        to the chat. A key is remembered for 24 hours after its message is recorded.
+        Concurrent requests for the same chat wait for one another. Reusing a key after
+        success returns 200 with the original message_id and created_timestamp, without
+        sending again. No duplicate-key error is raised. A request that fails before its
+        message is recorded can be retried with the same key. Each execution makes one
+        SMS send attempt. If delivery is uncertain or processing fails after sending, a
+        retried request can send the SMS again and cause duplicates.
 
         Args:
           extra_headers: Send extra headers
@@ -567,13 +575,13 @@ class ChatResource(SyncAPIResource):
         SMS
         chats accept only transfer_target and send SMS before recording. API chats only
         record; delivery is the customer's responsibility. Idempotency keys are scoped
-        to the organization. Successful results are retained for 24 hours. Concurrent
-        requests with the same key wait for the lock. Reusing a key after success
-        returns 200 with the original message_id and created_timestamp, without sending
-        again. No duplicate-key error is raised. Failures are not cached and release the
-        lock so the same key can be retried. Each execution makes one SMS send attempt.
-        If delivery is uncertain or processing fails after sending, a retried request
-        can send the SMS again and cause duplicates.
+        to the chat. A key is remembered for 24 hours after its message is recorded.
+        Concurrent requests for the same chat wait for one another. Reusing a key after
+        success returns 200 with the original message_id and created_timestamp, without
+        sending again. No duplicate-key error is raised. A request that fails before its
+        message is recorded can be retried with the same key. Each execution makes one
+        SMS send attempt. If delivery is uncertain or processing fails after sending, a
+        retried request can send the SMS again and cause duplicates.
 
         Args:
           extra_headers: Send extra headers
@@ -970,6 +978,7 @@ class AsyncChatResource(AsyncAPIResource):
         *,
         chat_id: str,
         content: str,
+        idempotency_key: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -984,7 +993,13 @@ class AsyncChatResource(AsyncAPIResource):
         Args:
           chat_id: Unique id of the chat to create completion.
 
-          content: user message to generate agent chat completion.
+          content: User message to generate agent chat completion. The message is stored before the
+              agent replies. An empty string stores no message and only has the agent take its
+              turn.
+
+          idempotency_key: Identifies this user message for 24 hours, so that a request retried with the
+              same key does not store the message a second time. Without it, every request
+              stores a new message.
 
           extra_headers: Send extra headers
 
@@ -1002,6 +1017,7 @@ class AsyncChatResource(AsyncAPIResource):
                 {
                     "chat_id": chat_id,
                     "content": content,
+                    "idempotency_key": idempotency_key,
                 },
                 chat_create_chat_completion_params.ChatCreateChatCompletionParams,
             ),
@@ -1157,13 +1173,13 @@ class AsyncChatResource(AsyncAPIResource):
         SMS
         chats accept only transfer_target and send SMS before recording. API chats only
         record; delivery is the customer's responsibility. Idempotency keys are scoped
-        to the organization. Successful results are retained for 24 hours. Concurrent
-        requests with the same key wait for the lock. Reusing a key after success
-        returns 200 with the original message_id and created_timestamp, without sending
-        again. No duplicate-key error is raised. Failures are not cached and release the
-        lock so the same key can be retried. Each execution makes one SMS send attempt.
-        If delivery is uncertain or processing fails after sending, a retried request
-        can send the SMS again and cause duplicates.
+        to the chat. A key is remembered for 24 hours after its message is recorded.
+        Concurrent requests for the same chat wait for one another. Reusing a key after
+        success returns 200 with the original message_id and created_timestamp, without
+        sending again. No duplicate-key error is raised. A request that fails before its
+        message is recorded can be retried with the same key. Each execution makes one
+        SMS send attempt. If delivery is uncertain or processing fails after sending, a
+        retried request can send the SMS again and cause duplicates.
 
         Args:
           extra_headers: Send extra headers
@@ -1198,13 +1214,13 @@ class AsyncChatResource(AsyncAPIResource):
         SMS
         chats accept only transfer_target and send SMS before recording. API chats only
         record; delivery is the customer's responsibility. Idempotency keys are scoped
-        to the organization. Successful results are retained for 24 hours. Concurrent
-        requests with the same key wait for the lock. Reusing a key after success
-        returns 200 with the original message_id and created_timestamp, without sending
-        again. No duplicate-key error is raised. Failures are not cached and release the
-        lock so the same key can be retried. Each execution makes one SMS send attempt.
-        If delivery is uncertain or processing fails after sending, a retried request
-        can send the SMS again and cause duplicates.
+        to the chat. A key is remembered for 24 hours after its message is recorded.
+        Concurrent requests for the same chat wait for one another. Reusing a key after
+        success returns 200 with the original message_id and created_timestamp, without
+        sending again. No duplicate-key error is raised. A request that fails before its
+        message is recorded can be retried with the same key. Each execution makes one
+        SMS send attempt. If delivery is uncertain or processing fails after sending, a
+        retried request can send the SMS again and cause duplicates.
 
         Args:
           extra_headers: Send extra headers
