@@ -315,7 +315,8 @@ class CallResource(SyncAPIResource):
           custom_sip_headers: Add optional custom SIP headers to the call.
 
           honor_internal_dnc: If true, the call is rejected with a 400 error when the contact for to_number is
-              marked do_not_call. If omitted, the default value is false.
+              marked do_not_call. The check is skipped when the organization has opted out of
+              contacts. If omitted, the default value is false.
 
           idempotency_key: Optional key to retry the same request for up to one hour without creating
               another call. Use a new key for each new call.
@@ -1043,7 +1044,8 @@ class AsyncCallResource(AsyncAPIResource):
           custom_sip_headers: Add optional custom SIP headers to the call.
 
           honor_internal_dnc: If true, the call is rejected with a 400 error when the contact for to_number is
-              marked do_not_call. If omitted, the default value is false.
+              marked do_not_call. The check is skipped when the organization has opted out of
+              contacts. If omitted, the default value is false.
 
           idempotency_key: Optional key to retry the same request for up to one hour without creating
               another call. Use a new key for each new call.
