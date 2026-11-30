@@ -22,7 +22,8 @@ class ChatCreateSMSChatParams(TypedDict, total=False):
     honor_internal_dnc: bool
     """
     If true, the chat is rejected with a 400 error when the contact for to_number is
-    marked do_not_call. If omitted, the default value is false.
+    marked do_not_call. The check is skipped when the organization has opted out of
+    contacts. If omitted, the default value is false.
     """
 
     metadata: object
