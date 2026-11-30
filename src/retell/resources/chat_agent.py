@@ -316,7 +316,8 @@ class ChatAgentResource(SyncAPIResource):
               pre-defined variables extracted in the chat analysis. This will be available
               after the chat ends.
 
-          post_chat_analysis_model: The model to use for post chat analysis. Default to gpt-5.6-terra.
+          post_chat_analysis_model: The model to use for post chat analysis. Defaults to tell-1 when the agent is
+              created without one.
 
           post_session_tools: Integration (Agent Functions) tools run as a dependency graph at chat end, after
               post-chat analysis. Each tool can be gated by a condition. Set to null to clear.
@@ -696,7 +697,8 @@ class ChatAgentResource(SyncAPIResource):
               pre-defined variables extracted in the chat analysis. This will be available
               after the chat ends.
 
-          post_chat_analysis_model: The model to use for post chat analysis. Default to gpt-5.6-terra.
+          post_chat_analysis_model: The model to use for post chat analysis. Defaults to tell-1 when the agent is
+              created without one.
 
           post_session_tools: Integration (Agent Functions) tools run as a dependency graph at chat end, after
               post-chat analysis. Each tool can be gated by a condition. Set to null to clear.
@@ -1302,7 +1304,8 @@ class AsyncChatAgentResource(AsyncAPIResource):
               pre-defined variables extracted in the chat analysis. This will be available
               after the chat ends.
 
-          post_chat_analysis_model: The model to use for post chat analysis. Default to gpt-5.6-terra.
+          post_chat_analysis_model: The model to use for post chat analysis. Defaults to tell-1 when the agent is
+              created without one.
 
           post_session_tools: Integration (Agent Functions) tools run as a dependency graph at chat end, after
               post-chat analysis. Each tool can be gated by a condition. Set to null to clear.
@@ -1684,7 +1687,8 @@ class AsyncChatAgentResource(AsyncAPIResource):
               pre-defined variables extracted in the chat analysis. This will be available
               after the chat ends.
 
-          post_chat_analysis_model: The model to use for post chat analysis. Default to gpt-5.6-terra.
+          post_chat_analysis_model: The model to use for post chat analysis. Defaults to tell-1 when the agent is
+              created without one.
 
           post_session_tools: Integration (Agent Functions) tools run as a dependency graph at chat end, after
               post-chat analysis. Each tool can be gated by a condition. Set to null to clear.

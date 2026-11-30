@@ -327,7 +327,10 @@ class ChatAgentUpdateParams(TypedDict, total=False):
             "gemini-4-argon",
         ]
     ]
-    """The model to use for post chat analysis. Default to gpt-5.6-terra."""
+    """The model to use for post chat analysis.
+
+    Defaults to tell-1 when the agent is created without one.
+    """
 
     post_session_tools: Optional[Iterable[PostSessionTool]]
     """

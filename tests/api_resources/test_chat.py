@@ -366,6 +366,16 @@ class TestChat:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
+    def test_method_create_chat_completion_with_all_params(self, client: Retell) -> None:
+        chat = client.chat.create_chat_completion(
+            chat_id="oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD",
+            content="hi how are you doing?",
+            idempotency_key="x",
+        )
+        assert_matches_type(ChatCreateChatCompletionResponse, chat, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
     def test_raw_response_create_chat_completion(self, client: Retell) -> None:
         response = client.chat.with_raw_response.create_chat_completion(
             chat_id="oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD",
@@ -992,6 +1002,16 @@ class TestAsyncChat:
         chat = await async_client.chat.create_chat_completion(
             chat_id="oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD",
             content="hi how are you doing?",
+        )
+        assert_matches_type(ChatCreateChatCompletionResponse, chat, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_create_chat_completion_with_all_params(self, async_client: AsyncRetell) -> None:
+        chat = await async_client.chat.create_chat_completion(
+            chat_id="oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD",
+            content="hi how are you doing?",
+            idempotency_key="x",
         )
         assert_matches_type(ChatCreateChatCompletionResponse, chat, path=["response"])
 
