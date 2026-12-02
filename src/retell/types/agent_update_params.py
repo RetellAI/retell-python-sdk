@@ -687,6 +687,7 @@ class AgentUpdateParams(TypedDict, total=False):
             "s2-pro",
             "s2.1-pro",
             "drama-3",
+            "s3-pro",
             "inworld-tts-2",
             "inworld-tts-2-flash",
         ]
