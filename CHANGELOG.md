@@ -1,5 +1,17 @@
 # Changelog
 
+## [6.2.26](https://github.com/RetellAI/retell-python-sdk/compare/v6.2.25...v6.2.26) (2026-12-03)
+
+
+### Bug Fixes
+
+* **api:** Add optional idempotency_key to chat completion requests so a retried message is not stored again within 24 hours, plus a 409 Conflict response. ([8e96eac](https://github.com/RetellAI/retell-python-sdk/commit/8e96eac9e5a79de763766b52c8401de42b066b2f))
+* **api:** Add performance_metric_details_url to text and audio test case job results, set only when a paid metric ran. ([4b3809e](https://github.com/RetellAI/retell-python-sdk/commit/4b3809e17e53f5e351e9f99a5bc2e774a60c1d36))
+* **api:** Add s3-pro as a selectable voice model. ([23e7603](https://github.com/RetellAI/retell-python-sdk/commit/23e76038495a37cef40cbcdbc890efcfa7485dfc))
+* **api:** Remove critical_errors from transcription metrics, which are now free and omitted when the caller said nothing. ([1dcc9ee](https://github.com/RetellAI/retell-python-sdk/commit/1dcc9eed16fd6ceaf206981431581ceddc8d7138))
+* **api:** Remove transcription from paid performance metric options. ([1dcc9ee](https://github.com/RetellAI/retell-python-sdk/commit/1dcc9eed16fd6ceaf206981431581ceddc8d7138))
+* **mcp:** remove jq-web from generated SDK packages ([ce241f4](https://github.com/RetellAI/retell-python-sdk/commit/ce241f478d89bd73372c5d1d09e2b03ac2550e59))
+
 ## [6.2.25](https://github.com/RetellAI/retell-python-sdk/compare/v6.2.24...v6.2.25) (2026-11-29)
 
 ### Highlights
