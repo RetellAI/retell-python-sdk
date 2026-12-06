@@ -2,11 +2,11 @@
 
 ## [6.2.27](https://github.com/RetellAI/retell-python-sdk/compare/v6.2.26...v6.2.27) (2026-12-06)
 
+### Highlights
 
-### Bug Fixes
-
-* **api:** Limit live call listen transport to gateway and make transport and ice_servers required. ([5bc335a](https://github.com/RetellAI/retell-python-sdk/commit/5bc335a685f020e9916ac302a24764cef9a86c9c))
-* **api:** Remove the url field from live call listen responses. ([5bc335a](https://github.com/RetellAI/retell-python-sdk/commit/5bc335a685f020e9916ac302a24764cef9a86c9c))
+* Restrict live call listening transport to gateway only.
+* Remove url from live call listening responses.
+* Require transport and ice_servers in live call listening responses.
 
 ## [6.2.26](https://github.com/RetellAI/retell-python-sdk/compare/v6.2.25...v6.2.26) (2026-12-03)
 
