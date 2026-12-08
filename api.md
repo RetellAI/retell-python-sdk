@@ -319,6 +319,61 @@ Methods:
 
 - <code title="get /get-mcp-tools/{agent_id}">client.mcp_tool.<a href="./src/retell/resources/mcp_tool.py">get_mcp_tools</a>(agent_id, \*\*<a href="src/retell/types/mcp_tool_get_mcp_tools_params.py">params</a>) -> <a href="./src/retell/types/mcp_tool_get_mcp_tools_response.py">McpToolGetMcpToolsResponse</a></code>
 
+# Campaign
+
+Types:
+
+```python
+from retell.types import (
+    CampaignCreateResponse,
+    CampaignUpdateResponse,
+    CampaignListResponse,
+    CampaignDuplicateResponse,
+    CampaignGetResponse,
+    CampaignLaunchResponse,
+    CampaignPauseResponse,
+    CampaignPurchaseNumbersResponse,
+    CampaignResumeResponse,
+    CampaignStopResponse,
+    CampaignUploadAndLaunchResponse,
+    CampaignValidateResponse,
+)
+```
+
+Methods:
+
+- <code title="post /create-campaign">client.campaign.<a href="./src/retell/resources/campaign.py">create</a>(\*\*<a href="src/retell/types/campaign_create_params.py">params</a>) -> <a href="./src/retell/types/campaign_create_response.py">CampaignCreateResponse</a></code>
+- <code title="patch /update-campaign/{campaign_id}">client.campaign.<a href="./src/retell/resources/campaign.py">update</a>(campaign_id, \*\*<a href="src/retell/types/campaign_update_params.py">params</a>) -> <a href="./src/retell/types/campaign_update_response.py">CampaignUpdateResponse</a></code>
+- <code title="post /list-campaign">client.campaign.<a href="./src/retell/resources/campaign.py">list</a>(\*\*<a href="src/retell/types/campaign_list_params.py">params</a>) -> <a href="./src/retell/types/campaign_list_response.py">CampaignListResponse</a></code>
+- <code title="delete /delete-campaign/{campaign_id}">client.campaign.<a href="./src/retell/resources/campaign.py">delete</a>(campaign_id) -> None</code>
+- <code title="post /duplicate-campaign/{campaign_id}">client.campaign.<a href="./src/retell/resources/campaign.py">duplicate</a>(campaign_id, \*\*<a href="src/retell/types/campaign_duplicate_params.py">params</a>) -> <a href="./src/retell/types/campaign_duplicate_response.py">CampaignDuplicateResponse</a></code>
+- <code title="get /get-campaign/{campaign_id}">client.campaign.<a href="./src/retell/resources/campaign.py">get</a>(campaign_id) -> <a href="./src/retell/types/campaign_get_response.py">CampaignGetResponse</a></code>
+- <code title="post /launch-campaign/{campaign_id}">client.campaign.<a href="./src/retell/resources/campaign.py">launch</a>(campaign_id, \*\*<a href="src/retell/types/campaign_launch_params.py">params</a>) -> <a href="./src/retell/types/campaign_launch_response.py">CampaignLaunchResponse</a></code>
+- <code title="post /pause-campaign/{campaign_id}">client.campaign.<a href="./src/retell/resources/campaign.py">pause</a>(campaign_id) -> <a href="./src/retell/types/campaign_pause_response.py">CampaignPauseResponse</a></code>
+- <code title="post /purchase-campaign-numbers/{campaign_id}">client.campaign.<a href="./src/retell/resources/campaign.py">purchase_numbers</a>(campaign_id, \*\*<a href="src/retell/types/campaign_purchase_numbers_params.py">params</a>) -> <a href="./src/retell/types/campaign_purchase_numbers_response.py">CampaignPurchaseNumbersResponse</a></code>
+- <code title="post /resume-campaign/{campaign_id}">client.campaign.<a href="./src/retell/resources/campaign.py">resume</a>(campaign_id) -> <a href="./src/retell/types/campaign_resume_response.py">CampaignResumeResponse</a></code>
+- <code title="post /stop-campaign/{campaign_id}">client.campaign.<a href="./src/retell/resources/campaign.py">stop</a>(campaign_id) -> <a href="./src/retell/types/campaign_stop_response.py">CampaignStopResponse</a></code>
+- <code title="post /upload-and-launch-campaign">client.campaign.<a href="./src/retell/resources/campaign.py">upload_and_launch</a>(\*\*<a href="src/retell/types/campaign_upload_and_launch_params.py">params</a>) -> <a href="./src/retell/types/campaign_upload_and_launch_response.py">CampaignUploadAndLaunchResponse</a></code>
+- <code title="post /validate-campaign/{campaign_id}">client.campaign.<a href="./src/retell/resources/campaign.py">validate</a>(campaign_id) -> <a href="./src/retell/types/campaign_validate_response.py">CampaignValidateResponse</a></code>
+
+# CampaignContact
+
+Types:
+
+```python
+from retell.types import (
+    CampaignContactListResponse,
+    CampaignContactGetResponse,
+    CampaignContactStopResponse,
+)
+```
+
+Methods:
+
+- <code title="post /list-campaign-contacts/{campaign_id}">client.campaign_contact.<a href="./src/retell/resources/campaign_contact.py">list</a>(campaign_id, \*\*<a href="src/retell/types/campaign_contact_list_params.py">params</a>) -> <a href="./src/retell/types/campaign_contact_list_response.py">CampaignContactListResponse</a></code>
+- <code title="get /get-campaign-contact/{campaign_id}/{campaign_contact_id}">client.campaign_contact.<a href="./src/retell/resources/campaign_contact.py">get</a>(campaign_contact_id, \*, campaign_id) -> <a href="./src/retell/types/campaign_contact_get_response.py">CampaignContactGetResponse</a></code>
+- <code title="post /stop-campaign-contact/{campaign_id}/{campaign_contact_id}">client.campaign_contact.<a href="./src/retell/resources/campaign_contact.py">stop</a>(campaign_contact_id, \*, campaign_id) -> <a href="./src/retell/types/campaign_contact_stop_response.py">CampaignContactStopResponse</a></code>
+
 # Contact
 
 Types:
@@ -330,7 +385,6 @@ from retell.types import (
     ContactBackfillAnalysisDataResponse,
     ContactCreateImportResponse,
     ContactGetBackfillJobStatusResponse,
-    ContactGetImportResponse,
     ContactListConversationsResponse,
     ContactUploadImportFileResponse,
 )
@@ -347,7 +401,6 @@ Methods:
 - <code title="get /get-contact/{contact_id}">client.contact.<a href="./src/retell/resources/contact.py">get</a>(contact_id) -> <a href="./src/retell/types/contact_response.py">ContactResponse</a></code>
 - <code title="get /get-backfill-contact-job-status">client.contact.<a href="./src/retell/resources/contact.py">get_backfill_job_status</a>() -> <a href="./src/retell/types/contact_get_backfill_job_status_response.py">ContactGetBackfillJobStatusResponse</a></code>
 - <code title="get /get-contact-by-phone/{phone_number}">client.contact.<a href="./src/retell/resources/contact.py">get_by_phone</a>(phone_number) -> <a href="./src/retell/types/contact_response.py">ContactResponse</a></code>
-- <code title="get /get-contact-import">client.contact.<a href="./src/retell/resources/contact.py">get_import</a>() -> <a href="./src/retell/types/contact_get_import_response.py">ContactGetImportResponse</a></code>
 - <code title="get /list-contact-conversations/{contact_id}">client.contact.<a href="./src/retell/resources/contact.py">list_conversations</a>(contact_id, \*\*<a href="src/retell/types/contact_list_conversations_params.py">params</a>) -> <a href="./src/retell/types/contact_list_conversations_response.py">ContactListConversationsResponse</a></code>
 - <code title="post /upload-contact-import-file">client.contact.<a href="./src/retell/resources/contact.py">upload_import_file</a>(\*\*<a href="src/retell/types/contact_upload_import_file_params.py">params</a>) -> <a href="./src/retell/types/contact_upload_import_file_response.py">ContactUploadImportFileResponse</a></code>
 
