@@ -47,6 +47,7 @@ if TYPE_CHECKING:
         tests,
         voice,
         contact,
+        campaign,
         identity,
         mcp_tool,
         batch_call,
@@ -56,6 +57,7 @@ if TYPE_CHECKING:
         phone_number,
         export_request,
         knowledge_base,
+        campaign_contact,
         conversation_flow,
         conversation_flow_component,
     )
@@ -69,6 +71,7 @@ if TYPE_CHECKING:
     from .resources.tests import TestsResource, AsyncTestsResource
     from .resources.voice import VoiceResource, AsyncVoiceResource
     from .resources.contact import ContactResource, AsyncContactResource
+    from .resources.campaign import CampaignResource, AsyncCampaignResource
     from .resources.identity import IdentityResource, AsyncIdentityResource
     from .resources.mcp_tool import McpToolResource, AsyncMcpToolResource
     from .resources.batch_call import BatchCallResource, AsyncBatchCallResource
@@ -78,6 +81,7 @@ if TYPE_CHECKING:
     from .resources.phone_number import PhoneNumberResource, AsyncPhoneNumberResource
     from .resources.export_request import ExportRequestResource, AsyncExportRequestResource
     from .resources.knowledge_base import KnowledgeBaseResource, AsyncKnowledgeBaseResource
+    from .resources.campaign_contact import CampaignContactResource, AsyncCampaignContactResource
     from .resources.conversation_flow import ConversationFlowResource, AsyncConversationFlowResource
     from .resources.conversation_flow_component import (
         ConversationFlowComponentResource,
@@ -259,6 +263,18 @@ class Retell(SyncAPIClient):
         from .resources.mcp_tool import McpToolResource
 
         return McpToolResource(self)
+
+    @cached_property
+    def campaign(self) -> CampaignResource:
+        from .resources.campaign import CampaignResource
+
+        return CampaignResource(self)
+
+    @cached_property
+    def campaign_contact(self) -> CampaignContactResource:
+        from .resources.campaign_contact import CampaignContactResource
+
+        return CampaignContactResource(self)
 
     @cached_property
     def contact(self) -> ContactResource:
@@ -564,6 +580,18 @@ class AsyncRetell(AsyncAPIClient):
         return AsyncMcpToolResource(self)
 
     @cached_property
+    def campaign(self) -> AsyncCampaignResource:
+        from .resources.campaign import AsyncCampaignResource
+
+        return AsyncCampaignResource(self)
+
+    @cached_property
+    def campaign_contact(self) -> AsyncCampaignContactResource:
+        from .resources.campaign_contact import AsyncCampaignContactResource
+
+        return AsyncCampaignContactResource(self)
+
+    @cached_property
     def contact(self) -> AsyncContactResource:
         from .resources.contact import AsyncContactResource
 
@@ -811,6 +839,18 @@ class RetellWithRawResponse:
         return McpToolResourceWithRawResponse(self._client.mcp_tool)
 
     @cached_property
+    def campaign(self) -> campaign.CampaignResourceWithRawResponse:
+        from .resources.campaign import CampaignResourceWithRawResponse
+
+        return CampaignResourceWithRawResponse(self._client.campaign)
+
+    @cached_property
+    def campaign_contact(self) -> campaign_contact.CampaignContactResourceWithRawResponse:
+        from .resources.campaign_contact import CampaignContactResourceWithRawResponse
+
+        return CampaignContactResourceWithRawResponse(self._client.campaign_contact)
+
+    @cached_property
     def contact(self) -> contact.ContactResourceWithRawResponse:
         from .resources.contact import ContactResourceWithRawResponse
 
@@ -944,6 +984,18 @@ class AsyncRetellWithRawResponse:
         from .resources.mcp_tool import AsyncMcpToolResourceWithRawResponse
 
         return AsyncMcpToolResourceWithRawResponse(self._client.mcp_tool)
+
+    @cached_property
+    def campaign(self) -> campaign.AsyncCampaignResourceWithRawResponse:
+        from .resources.campaign import AsyncCampaignResourceWithRawResponse
+
+        return AsyncCampaignResourceWithRawResponse(self._client.campaign)
+
+    @cached_property
+    def campaign_contact(self) -> campaign_contact.AsyncCampaignContactResourceWithRawResponse:
+        from .resources.campaign_contact import AsyncCampaignContactResourceWithRawResponse
+
+        return AsyncCampaignContactResourceWithRawResponse(self._client.campaign_contact)
 
     @cached_property
     def contact(self) -> contact.AsyncContactResourceWithRawResponse:
@@ -1081,6 +1133,18 @@ class RetellWithStreamedResponse:
         return McpToolResourceWithStreamingResponse(self._client.mcp_tool)
 
     @cached_property
+    def campaign(self) -> campaign.CampaignResourceWithStreamingResponse:
+        from .resources.campaign import CampaignResourceWithStreamingResponse
+
+        return CampaignResourceWithStreamingResponse(self._client.campaign)
+
+    @cached_property
+    def campaign_contact(self) -> campaign_contact.CampaignContactResourceWithStreamingResponse:
+        from .resources.campaign_contact import CampaignContactResourceWithStreamingResponse
+
+        return CampaignContactResourceWithStreamingResponse(self._client.campaign_contact)
+
+    @cached_property
     def contact(self) -> contact.ContactResourceWithStreamingResponse:
         from .resources.contact import ContactResourceWithStreamingResponse
 
@@ -1214,6 +1278,18 @@ class AsyncRetellWithStreamedResponse:
         from .resources.mcp_tool import AsyncMcpToolResourceWithStreamingResponse
 
         return AsyncMcpToolResourceWithStreamingResponse(self._client.mcp_tool)
+
+    @cached_property
+    def campaign(self) -> campaign.AsyncCampaignResourceWithStreamingResponse:
+        from .resources.campaign import AsyncCampaignResourceWithStreamingResponse
+
+        return AsyncCampaignResourceWithStreamingResponse(self._client.campaign)
+
+    @cached_property
+    def campaign_contact(self) -> campaign_contact.AsyncCampaignContactResourceWithStreamingResponse:
+        from .resources.campaign_contact import AsyncCampaignContactResourceWithStreamingResponse
+
+        return AsyncCampaignContactResourceWithStreamingResponse(self._client.campaign_contact)
 
     @cached_property
     def contact(self) -> contact.AsyncContactResourceWithStreamingResponse:

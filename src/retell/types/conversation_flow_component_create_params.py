@@ -867,6 +867,8 @@ class NodeConversationNodeAlwaysEdgeTransitionConditionPromptCondition(TypedDict
 
 
 class NodeConversationNodeAlwaysEdgeTransitionConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -961,6 +963,8 @@ class NodeConversationNodeEdgeTransitionConditionPromptCondition(TypedDict, tota
 
 
 class NodeConversationNodeEdgeTransitionConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -1011,6 +1015,8 @@ class NodeConversationNodeElseEdgeTransitionConditionPromptCondition(TypedDict, 
 
 
 class NodeConversationNodeElseEdgeTransitionConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -1152,6 +1158,8 @@ class NodeConversationNodeGlobalNodeSettingConditionPromptCondition(TypedDict, t
 
 
 class NodeConversationNodeGlobalNodeSettingConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -1174,6 +1182,8 @@ class NodeConversationNodeGlobalNodeSettingConditionEquationCondition(TypedDict,
 
 
 class NodeConversationNodeGlobalNodeSettingConditionEquationPromptConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -1233,6 +1243,8 @@ class NodeConversationNodeGlobalNodeSettingGoBackConditionTransitionConditionPro
 class NodeConversationNodeGlobalNodeSettingGoBackConditionTransitionConditionEquationConditionEquation(
     TypedDict, total=False
 ):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -1462,6 +1474,8 @@ class NodeConversationNodeSkipResponseEdgeTransitionConditionPromptCondition(Typ
 
 
 class NodeConversationNodeSkipResponseEdgeTransitionConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -1632,6 +1646,8 @@ class NodeSubagentNodeAlwaysEdgeTransitionConditionPromptCondition(TypedDict, to
 
 
 class NodeSubagentNodeAlwaysEdgeTransitionConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -1726,6 +1742,8 @@ class NodeSubagentNodeEdgeTransitionConditionPromptCondition(TypedDict, total=Fa
 
 
 class NodeSubagentNodeEdgeTransitionConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -1775,6 +1793,8 @@ class NodeSubagentNodeElseEdgeTransitionConditionPromptCondition(TypedDict, tota
 
 
 class NodeSubagentNodeElseEdgeTransitionConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -1916,6 +1936,8 @@ class NodeSubagentNodeGlobalNodeSettingConditionPromptCondition(TypedDict, total
 
 
 class NodeSubagentNodeGlobalNodeSettingConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -1938,6 +1960,8 @@ class NodeSubagentNodeGlobalNodeSettingConditionEquationCondition(TypedDict, tot
 
 
 class NodeSubagentNodeGlobalNodeSettingConditionEquationPromptConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -1997,6 +2021,8 @@ class NodeSubagentNodeGlobalNodeSettingGoBackConditionTransitionConditionPromptC
 class NodeSubagentNodeGlobalNodeSettingGoBackConditionTransitionConditionEquationConditionEquation(
     TypedDict, total=False
 ):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -2226,6 +2252,8 @@ class NodeSubagentNodeSkipResponseEdgeTransitionConditionPromptCondition(TypedDi
 
 
 class NodeSubagentNodeSkipResponseEdgeTransitionConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -3822,6 +3850,8 @@ class NodeEndNodeGlobalNodeSettingConditionPromptCondition(TypedDict, total=Fals
 
 
 class NodeEndNodeGlobalNodeSettingConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -3844,6 +3874,8 @@ class NodeEndNodeGlobalNodeSettingConditionEquationCondition(TypedDict, total=Fa
 
 
 class NodeEndNodeGlobalNodeSettingConditionEquationPromptConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -3901,6 +3933,8 @@ class NodeEndNodeGlobalNodeSettingGoBackConditionTransitionConditionPromptCondit
 
 
 class NodeEndNodeGlobalNodeSettingGoBackConditionTransitionConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -4177,6 +4211,8 @@ class NodeFunctionNodeEdgeTransitionConditionPromptCondition(TypedDict, total=Fa
 
 
 class NodeFunctionNodeEdgeTransitionConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -4226,6 +4262,8 @@ class NodeFunctionNodeElseEdgeTransitionConditionPromptCondition(TypedDict, tota
 
 
 class NodeFunctionNodeElseEdgeTransitionConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -4328,6 +4366,8 @@ class NodeFunctionNodeGlobalNodeSettingConditionPromptCondition(TypedDict, total
 
 
 class NodeFunctionNodeGlobalNodeSettingConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -4350,6 +4390,8 @@ class NodeFunctionNodeGlobalNodeSettingConditionEquationCondition(TypedDict, tot
 
 
 class NodeFunctionNodeGlobalNodeSettingConditionEquationPromptConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -4409,6 +4451,8 @@ class NodeFunctionNodeGlobalNodeSettingGoBackConditionTransitionConditionPromptC
 class NodeFunctionNodeGlobalNodeSettingGoBackConditionTransitionConditionEquationConditionEquation(
     TypedDict, total=False
 ):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -4701,6 +4745,8 @@ class NodeCodeNodeEdgeTransitionConditionPromptCondition(TypedDict, total=False)
 
 
 class NodeCodeNodeEdgeTransitionConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -4750,6 +4796,8 @@ class NodeCodeNodeElseEdgeTransitionConditionPromptCondition(TypedDict, total=Fa
 
 
 class NodeCodeNodeElseEdgeTransitionConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -4852,6 +4900,8 @@ class NodeCodeNodeGlobalNodeSettingConditionPromptCondition(TypedDict, total=Fal
 
 
 class NodeCodeNodeGlobalNodeSettingConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -4874,6 +4924,8 @@ class NodeCodeNodeGlobalNodeSettingConditionEquationCondition(TypedDict, total=F
 
 
 class NodeCodeNodeGlobalNodeSettingConditionEquationPromptConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -4931,6 +4983,8 @@ class NodeCodeNodeGlobalNodeSettingGoBackConditionTransitionConditionPromptCondi
 
 
 class NodeCodeNodeGlobalNodeSettingGoBackConditionTransitionConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -5288,6 +5342,8 @@ class NodeEscalateChatNodeEdgeTransitionConditionPromptCondition(TypedDict, tota
 
 
 class NodeEscalateChatNodeEdgeTransitionConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -5371,6 +5427,8 @@ class NodeEscalateChatNodeGlobalNodeSettingConditionPromptCondition(TypedDict, t
 
 
 class NodeEscalateChatNodeGlobalNodeSettingConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -5393,6 +5451,8 @@ class NodeEscalateChatNodeGlobalNodeSettingConditionEquationCondition(TypedDict,
 
 
 class NodeEscalateChatNodeGlobalNodeSettingConditionEquationPromptConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -5452,6 +5512,8 @@ class NodeEscalateChatNodeGlobalNodeSettingGoBackConditionTransitionConditionPro
 class NodeEscalateChatNodeGlobalNodeSettingGoBackConditionTransitionConditionEquationConditionEquation(
     TypedDict, total=False
 ):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -5696,6 +5758,8 @@ class NodeTransferCallNodeEdgeTransitionConditionPromptCondition(TypedDict, tota
 
 
 class NodeTransferCallNodeEdgeTransitionConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -6083,6 +6147,8 @@ class NodeTransferCallNodeGlobalNodeSettingConditionPromptCondition(TypedDict, t
 
 
 class NodeTransferCallNodeGlobalNodeSettingConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -6105,6 +6171,8 @@ class NodeTransferCallNodeGlobalNodeSettingConditionEquationCondition(TypedDict,
 
 
 class NodeTransferCallNodeGlobalNodeSettingConditionEquationPromptConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -6164,6 +6232,8 @@ class NodeTransferCallNodeGlobalNodeSettingGoBackConditionTransitionConditionPro
 class NodeTransferCallNodeGlobalNodeSettingGoBackConditionTransitionConditionEquationConditionEquation(
     TypedDict, total=False
 ):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -6463,6 +6533,8 @@ class NodePressDigitNodeEdgeTransitionConditionPromptCondition(TypedDict, total=
 
 
 class NodePressDigitNodeEdgeTransitionConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -6512,6 +6584,8 @@ class NodePressDigitNodeElseEdgeTransitionConditionPromptCondition(TypedDict, to
 
 
 class NodePressDigitNodeElseEdgeTransitionConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -6614,6 +6688,8 @@ class NodePressDigitNodeGlobalNodeSettingConditionPromptCondition(TypedDict, tot
 
 
 class NodePressDigitNodeGlobalNodeSettingConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -6636,6 +6712,8 @@ class NodePressDigitNodeGlobalNodeSettingConditionEquationCondition(TypedDict, t
 
 
 class NodePressDigitNodeGlobalNodeSettingConditionEquationPromptConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -6695,6 +6773,8 @@ class NodePressDigitNodeGlobalNodeSettingGoBackConditionTransitionConditionPromp
 class NodePressDigitNodeGlobalNodeSettingGoBackConditionTransitionConditionEquationConditionEquation(
     TypedDict, total=False
 ):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -6946,6 +7026,8 @@ class NodeBranchNodeElseEdgeTransitionConditionPromptCondition(TypedDict, total=
 
 
 class NodeBranchNodeElseEdgeTransitionConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -7014,6 +7096,8 @@ class NodeBranchNodeEdgeTransitionConditionPromptCondition(TypedDict, total=Fals
 
 
 class NodeBranchNodeEdgeTransitionConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -7105,6 +7189,8 @@ class NodeBranchNodeGlobalNodeSettingConditionPromptCondition(TypedDict, total=F
 
 
 class NodeBranchNodeGlobalNodeSettingConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -7127,6 +7213,8 @@ class NodeBranchNodeGlobalNodeSettingConditionEquationCondition(TypedDict, total
 
 
 class NodeBranchNodeGlobalNodeSettingConditionEquationPromptConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -7186,6 +7274,8 @@ class NodeBranchNodeGlobalNodeSettingGoBackConditionTransitionConditionPromptCon
 class NodeBranchNodeGlobalNodeSettingGoBackConditionTransitionConditionEquationConditionEquation(
     TypedDict, total=False
 ):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -7432,6 +7522,8 @@ class NodeSMSNodeFailedEdgeTransitionConditionPromptCondition(TypedDict, total=F
 
 
 class NodeSMSNodeFailedEdgeTransitionConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -7527,6 +7619,8 @@ class NodeSMSNodeSuccessEdgeTransitionConditionPromptCondition(TypedDict, total=
 
 
 class NodeSMSNodeSuccessEdgeTransitionConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -7593,6 +7687,8 @@ class NodeSMSNodeGlobalNodeSettingConditionPromptCondition(TypedDict, total=Fals
 
 
 class NodeSMSNodeGlobalNodeSettingConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -7615,6 +7711,8 @@ class NodeSMSNodeGlobalNodeSettingConditionEquationCondition(TypedDict, total=Fa
 
 
 class NodeSMSNodeGlobalNodeSettingConditionEquationPromptConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -7672,6 +7770,8 @@ class NodeSMSNodeGlobalNodeSettingGoBackConditionTransitionConditionPromptCondit
 
 
 class NodeSMSNodeGlobalNodeSettingGoBackConditionTransitionConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -8089,6 +8189,8 @@ class NodeExtractDynamicVariablesNodeEdgeTransitionConditionPromptCondition(Type
 
 
 class NodeExtractDynamicVariablesNodeEdgeTransitionConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -8139,6 +8241,8 @@ class NodeExtractDynamicVariablesNodeElseEdgeTransitionConditionPromptCondition(
 
 
 class NodeExtractDynamicVariablesNodeElseEdgeTransitionConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -8241,6 +8345,8 @@ class NodeExtractDynamicVariablesNodeGlobalNodeSettingConditionPromptCondition(T
 
 
 class NodeExtractDynamicVariablesNodeGlobalNodeSettingConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -8263,6 +8369,8 @@ class NodeExtractDynamicVariablesNodeGlobalNodeSettingConditionEquationCondition
 
 
 class NodeExtractDynamicVariablesNodeGlobalNodeSettingConditionEquationPromptConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -8328,6 +8436,8 @@ class NodeExtractDynamicVariablesNodeGlobalNodeSettingGoBackConditionTransitionC
 class NodeExtractDynamicVariablesNodeGlobalNodeSettingGoBackConditionTransitionConditionEquationConditionEquation(
     TypedDict, total=False
 ):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -8597,6 +8707,8 @@ class NodeAgentSwapNodeEdgeTransitionConditionPromptCondition(TypedDict, total=F
 
 
 class NodeAgentSwapNodeEdgeTransitionConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -8663,6 +8775,8 @@ class NodeAgentSwapNodeGlobalNodeSettingConditionPromptCondition(TypedDict, tota
 
 
 class NodeAgentSwapNodeGlobalNodeSettingConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -8685,6 +8799,8 @@ class NodeAgentSwapNodeGlobalNodeSettingConditionEquationCondition(TypedDict, to
 
 
 class NodeAgentSwapNodeGlobalNodeSettingConditionEquationPromptConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -8744,6 +8860,8 @@ class NodeAgentSwapNodeGlobalNodeSettingGoBackConditionTransitionConditionPrompt
 class NodeAgentSwapNodeGlobalNodeSettingGoBackConditionTransitionConditionEquationConditionEquation(
     TypedDict, total=False
 ):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -9050,6 +9168,8 @@ class NodeMcpNodeEdgeTransitionConditionPromptCondition(TypedDict, total=False):
 
 
 class NodeMcpNodeEdgeTransitionConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -9099,6 +9219,8 @@ class NodeMcpNodeElseEdgeTransitionConditionPromptCondition(TypedDict, total=Fal
 
 
 class NodeMcpNodeElseEdgeTransitionConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -9201,6 +9323,8 @@ class NodeMcpNodeGlobalNodeSettingConditionPromptCondition(TypedDict, total=Fals
 
 
 class NodeMcpNodeGlobalNodeSettingConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -9223,6 +9347,8 @@ class NodeMcpNodeGlobalNodeSettingConditionEquationCondition(TypedDict, total=Fa
 
 
 class NodeMcpNodeGlobalNodeSettingConditionEquationPromptConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -9280,6 +9406,8 @@ class NodeMcpNodeGlobalNodeSettingGoBackConditionTransitionConditionPromptCondit
 
 
 class NodeMcpNodeGlobalNodeSettingGoBackConditionTransitionConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -9577,6 +9705,8 @@ class NodeComponentNodeElseEdgeTransitionConditionPromptCondition(TypedDict, tot
 
 
 class NodeComponentNodeElseEdgeTransitionConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -9643,6 +9773,8 @@ class NodeComponentNodeEdgeTransitionConditionPromptCondition(TypedDict, total=F
 
 
 class NodeComponentNodeEdgeTransitionConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -9734,6 +9866,8 @@ class NodeComponentNodeGlobalNodeSettingConditionPromptCondition(TypedDict, tota
 
 
 class NodeComponentNodeGlobalNodeSettingConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -9756,6 +9890,8 @@ class NodeComponentNodeGlobalNodeSettingConditionEquationCondition(TypedDict, to
 
 
 class NodeComponentNodeGlobalNodeSettingConditionEquationPromptConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -9815,6 +9951,8 @@ class NodeComponentNodeGlobalNodeSettingGoBackConditionTransitionConditionPrompt
 class NodeComponentNodeGlobalNodeSettingGoBackConditionTransitionConditionEquationConditionEquation(
     TypedDict, total=False
 ):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -10008,6 +10146,8 @@ class NodeBridgeTransferNodeGlobalNodeSettingConditionPromptCondition(TypedDict,
 
 
 class NodeBridgeTransferNodeGlobalNodeSettingConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -10030,6 +10170,8 @@ class NodeBridgeTransferNodeGlobalNodeSettingConditionEquationCondition(TypedDic
 
 
 class NodeBridgeTransferNodeGlobalNodeSettingConditionEquationPromptConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -10089,6 +10231,8 @@ class NodeBridgeTransferNodeGlobalNodeSettingGoBackConditionTransitionConditionP
 class NodeBridgeTransferNodeGlobalNodeSettingGoBackConditionTransitionConditionEquationConditionEquation(
     TypedDict, total=False
 ):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -10364,6 +10508,8 @@ class NodeCancelTransferNodeGlobalNodeSettingConditionPromptCondition(TypedDict,
 
 
 class NodeCancelTransferNodeGlobalNodeSettingConditionEquationConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -10386,6 +10532,8 @@ class NodeCancelTransferNodeGlobalNodeSettingConditionEquationCondition(TypedDic
 
 
 class NodeCancelTransferNodeGlobalNodeSettingConditionEquationPromptConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -10445,6 +10593,8 @@ class NodeCancelTransferNodeGlobalNodeSettingGoBackConditionTransitionConditionP
 class NodeCancelTransferNodeGlobalNodeSettingGoBackConditionTransitionConditionEquationConditionEquation(
     TypedDict, total=False
 ):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 

@@ -12,7 +12,6 @@ from tests.utils import assert_matches_type
 from retell.types import (
     ContactResponse,
     ContactListResponse,
-    ContactGetImportResponse,
     ContactCreateImportResponse,
     ContactUploadImportFileResponse,
     ContactListConversationsResponse,
@@ -487,34 +486,6 @@ class TestContact:
             client.contact.with_raw_response.get_by_phone(
                 "",
             )
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    def test_method_get_import(self, client: Retell) -> None:
-        contact = client.contact.get_import()
-        assert_matches_type(ContactGetImportResponse, contact, path=["response"])
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    def test_raw_response_get_import(self, client: Retell) -> None:
-        response = client.contact.with_raw_response.get_import()
-
-        assert response.is_closed is True
-        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
-        contact = response.parse()
-        assert_matches_type(ContactGetImportResponse, contact, path=["response"])
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    def test_streaming_response_get_import(self, client: Retell) -> None:
-        with client.contact.with_streaming_response.get_import() as response:
-            assert not response.is_closed
-            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
-
-            contact = response.parse()
-            assert_matches_type(ContactGetImportResponse, contact, path=["response"])
-
-        assert cast(Any, response.is_closed) is True
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -1069,34 +1040,6 @@ class TestAsyncContact:
             await async_client.contact.with_raw_response.get_by_phone(
                 "",
             )
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    async def test_method_get_import(self, async_client: AsyncRetell) -> None:
-        contact = await async_client.contact.get_import()
-        assert_matches_type(ContactGetImportResponse, contact, path=["response"])
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    async def test_raw_response_get_import(self, async_client: AsyncRetell) -> None:
-        response = await async_client.contact.with_raw_response.get_import()
-
-        assert response.is_closed is True
-        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
-        contact = await response.parse()
-        assert_matches_type(ContactGetImportResponse, contact, path=["response"])
-
-    @pytest.mark.skip(reason="Mock server tests are disabled")
-    @parametrize
-    async def test_streaming_response_get_import(self, async_client: AsyncRetell) -> None:
-        async with async_client.contact.with_streaming_response.get_import() as response:
-            assert not response.is_closed
-            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
-
-            contact = await response.parse()
-            assert_matches_type(ContactGetImportResponse, contact, path=["response"])
-
-        assert cast(Any, response.is_closed) is True
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize

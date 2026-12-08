@@ -30,7 +30,6 @@ from .._response import (
 from .._base_client import make_request_options
 from ..types.contact_response import ContactResponse
 from ..types.contact_list_response import ContactListResponse
-from ..types.contact_get_import_response import ContactGetImportResponse
 from ..types.contact_create_import_response import ContactCreateImportResponse
 from ..types.contact_list_conversations_response import ContactListConversationsResponse
 from ..types.contact_upload_import_file_response import ContactUploadImportFileResponse
@@ -392,8 +391,7 @@ class ContactResource(SyncAPIResource):
         """
         Start an incremental contact import from an uploaded CSV: creates new contacts
         and updates existing ones matched by phone number. Mapped columns overwrite the
-        matched contact's fields; unmapped columns are ignored. Runs asynchronously —
-        poll get-contact-import for progress.
+        matched contact's fields; unmapped columns are ignored. Runs asynchronously.
 
         Args:
           column_mapping: CSV headers mapped to contact fields. field_name is the contact field and
@@ -537,30 +535,6 @@ class ContactResource(SyncAPIResource):
                 max_retries=max_retries,
             ),
             cast_to=ContactResponse,
-        )
-
-    def get_import(
-        self,
-        *,
-        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
-        # The extra values given here take precedence over values defined on the client or passed to this method.
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-        max_retries: int | NotGiven = not_given,
-    ) -> ContactGetImportResponse:
-        """Status and counts for the org's current or latest contact import."""
-        return self._get(
-            "/get-contact-import",
-            options=make_request_options(
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            ),
-            cast_to=ContactGetImportResponse,
         )
 
     def list_conversations(
@@ -1015,8 +989,7 @@ class AsyncContactResource(AsyncAPIResource):
         """
         Start an incremental contact import from an uploaded CSV: creates new contacts
         and updates existing ones matched by phone number. Mapped columns overwrite the
-        matched contact's fields; unmapped columns are ignored. Runs asynchronously —
-        poll get-contact-import for progress.
+        matched contact's fields; unmapped columns are ignored. Runs asynchronously.
 
         Args:
           column_mapping: CSV headers mapped to contact fields. field_name is the contact field and
@@ -1162,30 +1135,6 @@ class AsyncContactResource(AsyncAPIResource):
             cast_to=ContactResponse,
         )
 
-    async def get_import(
-        self,
-        *,
-        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
-        # The extra values given here take precedence over values defined on the client or passed to this method.
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-        max_retries: int | NotGiven = not_given,
-    ) -> ContactGetImportResponse:
-        """Status and counts for the org's current or latest contact import."""
-        return await self._get(
-            "/get-contact-import",
-            options=make_request_options(
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            ),
-            cast_to=ContactGetImportResponse,
-        )
-
     async def list_conversations(
         self,
         contact_id: str,
@@ -1317,9 +1266,6 @@ class ContactResourceWithRawResponse:
         self.get_by_phone = to_raw_response_wrapper(
             contact.get_by_phone,
         )
-        self.get_import = to_raw_response_wrapper(
-            contact.get_import,
-        )
         self.list_conversations = to_raw_response_wrapper(
             contact.list_conversations,
         )
@@ -1358,9 +1304,6 @@ class AsyncContactResourceWithRawResponse:
         )
         self.get_by_phone = async_to_raw_response_wrapper(
             contact.get_by_phone,
-        )
-        self.get_import = async_to_raw_response_wrapper(
-            contact.get_import,
         )
         self.list_conversations = async_to_raw_response_wrapper(
             contact.list_conversations,
@@ -1401,9 +1344,6 @@ class ContactResourceWithStreamingResponse:
         self.get_by_phone = to_streamed_response_wrapper(
             contact.get_by_phone,
         )
-        self.get_import = to_streamed_response_wrapper(
-            contact.get_import,
-        )
         self.list_conversations = to_streamed_response_wrapper(
             contact.list_conversations,
         )
@@ -1442,9 +1382,6 @@ class AsyncContactResourceWithStreamingResponse:
         )
         self.get_by_phone = async_to_streamed_response_wrapper(
             contact.get_by_phone,
-        )
-        self.get_import = async_to_streamed_response_wrapper(
-            contact.get_import,
         )
         self.list_conversations = async_to_streamed_response_wrapper(
             contact.list_conversations,

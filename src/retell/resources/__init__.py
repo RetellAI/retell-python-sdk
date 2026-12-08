@@ -80,6 +80,14 @@ from .contact import (
     ContactResourceWithStreamingResponse,
     AsyncContactResourceWithStreamingResponse,
 )
+from .campaign import (
+    CampaignResource,
+    AsyncCampaignResource,
+    CampaignResourceWithRawResponse,
+    AsyncCampaignResourceWithRawResponse,
+    CampaignResourceWithStreamingResponse,
+    AsyncCampaignResourceWithStreamingResponse,
+)
 from .identity import (
     IdentityResource,
     AsyncIdentityResource,
@@ -151,6 +159,14 @@ from .knowledge_base import (
     AsyncKnowledgeBaseResourceWithRawResponse,
     KnowledgeBaseResourceWithStreamingResponse,
     AsyncKnowledgeBaseResourceWithStreamingResponse,
+)
+from .campaign_contact import (
+    CampaignContactResource,
+    AsyncCampaignContactResource,
+    CampaignContactResourceWithRawResponse,
+    AsyncCampaignContactResourceWithRawResponse,
+    CampaignContactResourceWithStreamingResponse,
+    AsyncCampaignContactResourceWithStreamingResponse,
 )
 from .conversation_flow import (
     ConversationFlowResource,
@@ -278,6 +294,18 @@ __all__ = [
     "AsyncMcpToolResourceWithRawResponse",
     "McpToolResourceWithStreamingResponse",
     "AsyncMcpToolResourceWithStreamingResponse",
+    "CampaignResource",
+    "AsyncCampaignResource",
+    "CampaignResourceWithRawResponse",
+    "AsyncCampaignResourceWithRawResponse",
+    "CampaignResourceWithStreamingResponse",
+    "AsyncCampaignResourceWithStreamingResponse",
+    "CampaignContactResource",
+    "AsyncCampaignContactResource",
+    "CampaignContactResourceWithRawResponse",
+    "AsyncCampaignContactResourceWithRawResponse",
+    "CampaignContactResourceWithStreamingResponse",
+    "AsyncCampaignContactResourceWithStreamingResponse",
     "ContactResource",
     "AsyncContactResource",
     "ContactResourceWithRawResponse",

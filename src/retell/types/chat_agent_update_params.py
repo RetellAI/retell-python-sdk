@@ -14,13 +14,10 @@ __all__ = [
     "GuardrailConfig",
     "HandbookConfig",
     "HandbookConfigAIDisclosure",
-    "HandbookConfigAIDisclosureHandbookEntryConfig",
     "HandbookConfigConversational",
     "HandbookConfigCustomerSupport",
     "HandbookConfigHighEmpathy",
-    "HandbookConfigHighEmpathyHandbookEntryConfig",
     "HandbookConfigScopeBoundaries",
-    "HandbookConfigScopeBoundariesHandbookEntryConfig",
     "PiiConfig",
     "PostChatAnalysisData",
     "PostChatAnalysisDataStringAnalysisData",
@@ -445,16 +442,13 @@ class GuardrailConfig(TypedDict, total=False):
     """
 
 
-class HandbookConfigAIDisclosureHandbookEntryConfig(TypedDict, total=False):
+class HandbookConfigAIDisclosure(TypedDict, total=False):
     """Configuration for an enabled handbook.
 
     Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.
     """
 
     custom_prompt: Optional[str]
-
-
-HandbookConfigAIDisclosure: TypeAlias = Union[bool, HandbookConfigAIDisclosureHandbookEntryConfig]
 
 
 class HandbookConfigConversational(TypedDict, total=False):
@@ -469,7 +463,7 @@ class HandbookConfigCustomerSupport(TypedDict, total=False):
     custom_prompt: Optional[str]
 
 
-class HandbookConfigHighEmpathyHandbookEntryConfig(TypedDict, total=False):
+class HandbookConfigHighEmpathy(TypedDict, total=False):
     """Configuration for an enabled handbook.
 
     Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.
@@ -478,19 +472,13 @@ class HandbookConfigHighEmpathyHandbookEntryConfig(TypedDict, total=False):
     custom_prompt: Optional[str]
 
 
-HandbookConfigHighEmpathy: TypeAlias = Union[bool, HandbookConfigHighEmpathyHandbookEntryConfig]
-
-
-class HandbookConfigScopeBoundariesHandbookEntryConfig(TypedDict, total=False):
+class HandbookConfigScopeBoundaries(TypedDict, total=False):
     """Configuration for an enabled handbook.
 
     Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.
     """
 
     custom_prompt: Optional[str]
-
-
-HandbookConfigScopeBoundaries: TypeAlias = Union[bool, HandbookConfigScopeBoundariesHandbookEntryConfig]
 
 
 class HandbookConfig(TypedDict, total=False):
@@ -500,32 +488,31 @@ class HandbookConfig(TypedDict, total=False):
     """
 
     ai_disclosure: HandbookConfigAIDisclosure
-    """When asked, acknowledge being a virtual assistant."""
+    """Configuration for an enabled handbook.
+
+    Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty
+    string intentionally injects no prompt for this handbook.
+    """
 
     conversational: HandbookConfigConversational
     """Conversational handbook."""
 
-    conversational_personality: bool
-    """Legacy name for conversational.
-
-    Cannot be sent together with conversational. Colloquial rewriting is not
-    available for chat.
-    """
-
     customer_support: HandbookConfigCustomerSupport
     """Customer Support handbook."""
 
-    default_personality: bool
-    """Legacy name for customer_support.
+    high_empathy: HandbookConfigHighEmpathy
+    """Configuration for an enabled handbook.
 
-    Cannot be sent together with customer_support.
+    Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty
+    string intentionally injects no prompt for this handbook.
     """
 
-    high_empathy: HandbookConfigHighEmpathy
-    """Warm acknowledgment of caller concerns."""
-
     scope_boundaries: HandbookConfigScopeBoundaries
-    """Stay within prompt/context scope, don't invent details."""
+    """Configuration for an enabled handbook.
+
+    Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty
+    string intentionally injects no prompt for this handbook.
+    """
 
 
 class PiiConfig(TypedDict, total=False):
@@ -705,6 +692,8 @@ PostChatAnalysisData: TypeAlias = Union[
 
 
 class PostSessionToolAppToolConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -906,6 +895,8 @@ class PostSessionToolAppTool(TypedDict, total=False):
 
 
 class PostSessionToolCustomToolConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -1097,6 +1088,8 @@ class PostSessionToolCustomTool(TypedDict, total=False):
 
 
 class PostSessionToolCodeToolConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -1238,6 +1231,8 @@ PostSessionToolSendSMSToolSMSContent: TypeAlias = Union[
 
 
 class PostSessionToolSendSMSToolConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 

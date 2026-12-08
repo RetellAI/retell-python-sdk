@@ -16,23 +16,15 @@ __all__ = [
     "GuardrailConfig",
     "HandbookConfig",
     "HandbookConfigAIDisclosure",
-    "HandbookConfigAIDisclosureHandbookEntryConfig",
     "HandbookConfigConversational",
     "HandbookConfigCustomerSupport",
     "HandbookConfigEchoVerification",
-    "HandbookConfigEchoVerificationHandbookEntryConfig",
     "HandbookConfigHighEmpathy",
-    "HandbookConfigHighEmpathyHandbookEntryConfig",
     "HandbookConfigNatoPhoneticAlphabet",
-    "HandbookConfigNatoPhoneticAlphabetHandbookEntryConfig",
     "HandbookConfigNaturalFillerWords",
-    "HandbookConfigNaturalFillerWordsHandbookEntryConfig",
     "HandbookConfigScopeBoundaries",
-    "HandbookConfigScopeBoundariesHandbookEntryConfig",
     "HandbookConfigSmartMatching",
-    "HandbookConfigSmartMatchingHandbookEntryConfig",
     "HandbookConfigSpeechNormalization",
-    "HandbookConfigSpeechNormalizationHandbookEntryConfig",
     "IvrOption",
     "IvrOptionAction",
     "PiiConfig",
@@ -867,16 +859,13 @@ class GuardrailConfig(TypedDict, total=False):
     """
 
 
-class HandbookConfigAIDisclosureHandbookEntryConfig(TypedDict, total=False):
+class HandbookConfigAIDisclosure(TypedDict, total=False):
     """Configuration for an enabled handbook.
 
     Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.
     """
 
     custom_prompt: Optional[str]
-
-
-HandbookConfigAIDisclosure: TypeAlias = Union[bool, HandbookConfigAIDisclosureHandbookEntryConfig]
 
 
 class HandbookConfigConversational(TypedDict, total=False):
@@ -891,7 +880,7 @@ class HandbookConfigCustomerSupport(TypedDict, total=False):
     custom_prompt: Optional[str]
 
 
-class HandbookConfigEchoVerificationHandbookEntryConfig(TypedDict, total=False):
+class HandbookConfigEchoVerification(TypedDict, total=False):
     """Configuration for an enabled handbook.
 
     Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.
@@ -900,10 +889,7 @@ class HandbookConfigEchoVerificationHandbookEntryConfig(TypedDict, total=False):
     custom_prompt: Optional[str]
 
 
-HandbookConfigEchoVerification: TypeAlias = Union[bool, HandbookConfigEchoVerificationHandbookEntryConfig]
-
-
-class HandbookConfigHighEmpathyHandbookEntryConfig(TypedDict, total=False):
+class HandbookConfigHighEmpathy(TypedDict, total=False):
     """Configuration for an enabled handbook.
 
     Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.
@@ -912,10 +898,7 @@ class HandbookConfigHighEmpathyHandbookEntryConfig(TypedDict, total=False):
     custom_prompt: Optional[str]
 
 
-HandbookConfigHighEmpathy: TypeAlias = Union[bool, HandbookConfigHighEmpathyHandbookEntryConfig]
-
-
-class HandbookConfigNatoPhoneticAlphabetHandbookEntryConfig(TypedDict, total=False):
+class HandbookConfigNatoPhoneticAlphabet(TypedDict, total=False):
     """Configuration for an enabled handbook.
 
     Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.
@@ -924,10 +907,7 @@ class HandbookConfigNatoPhoneticAlphabetHandbookEntryConfig(TypedDict, total=Fal
     custom_prompt: Optional[str]
 
 
-HandbookConfigNatoPhoneticAlphabet: TypeAlias = Union[bool, HandbookConfigNatoPhoneticAlphabetHandbookEntryConfig]
-
-
-class HandbookConfigNaturalFillerWordsHandbookEntryConfig(TypedDict, total=False):
+class HandbookConfigNaturalFillerWords(TypedDict, total=False):
     """Configuration for an enabled handbook.
 
     Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.
@@ -936,10 +916,7 @@ class HandbookConfigNaturalFillerWordsHandbookEntryConfig(TypedDict, total=False
     custom_prompt: Optional[str]
 
 
-HandbookConfigNaturalFillerWords: TypeAlias = Union[bool, HandbookConfigNaturalFillerWordsHandbookEntryConfig]
-
-
-class HandbookConfigScopeBoundariesHandbookEntryConfig(TypedDict, total=False):
+class HandbookConfigScopeBoundaries(TypedDict, total=False):
     """Configuration for an enabled handbook.
 
     Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.
@@ -948,10 +925,7 @@ class HandbookConfigScopeBoundariesHandbookEntryConfig(TypedDict, total=False):
     custom_prompt: Optional[str]
 
 
-HandbookConfigScopeBoundaries: TypeAlias = Union[bool, HandbookConfigScopeBoundariesHandbookEntryConfig]
-
-
-class HandbookConfigSmartMatchingHandbookEntryConfig(TypedDict, total=False):
+class HandbookConfigSmartMatching(TypedDict, total=False):
     """Configuration for an enabled handbook.
 
     Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.
@@ -960,19 +934,13 @@ class HandbookConfigSmartMatchingHandbookEntryConfig(TypedDict, total=False):
     custom_prompt: Optional[str]
 
 
-HandbookConfigSmartMatching: TypeAlias = Union[bool, HandbookConfigSmartMatchingHandbookEntryConfig]
-
-
-class HandbookConfigSpeechNormalizationHandbookEntryConfig(TypedDict, total=False):
+class HandbookConfigSpeechNormalization(TypedDict, total=False):
     """Configuration for an enabled handbook.
 
     Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.
     """
 
     custom_prompt: Optional[str]
-
-
-HandbookConfigSpeechNormalization: TypeAlias = Union[bool, HandbookConfigSpeechNormalizationHandbookEntryConfig]
 
 
 class HandbookConfig(TypedDict, total=False):
@@ -982,53 +950,66 @@ class HandbookConfig(TypedDict, total=False):
     """
 
     ai_disclosure: HandbookConfigAIDisclosure
-    """When asked, acknowledge being a virtual assistant."""
+    """Configuration for an enabled handbook.
+
+    Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty
+    string intentionally injects no prompt for this handbook.
+    """
 
     conversational: HandbookConfigConversational
     """Conversational handbook."""
 
-    conversational_personality: bool
-    """Legacy name for conversational.
-
-    Cannot be sent together with conversational. For compatibility, true also
-    enables enable_colloquial_model when that field is omitted.
-    """
-
     customer_support: HandbookConfigCustomerSupport
     """Customer Support handbook."""
 
-    default_personality: bool
-    """Legacy name for customer_support.
-
-    Cannot be sent together with customer_support.
-    """
-
     echo_verification: HandbookConfigEchoVerification
-    """Repeat back and confirm important details (voice only)."""
+    """Configuration for an enabled handbook.
+
+    Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty
+    string intentionally injects no prompt for this handbook.
+    """
 
     high_empathy: HandbookConfigHighEmpathy
-    """Warm acknowledgment of caller concerns."""
+    """Configuration for an enabled handbook.
+
+    Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty
+    string intentionally injects no prompt for this handbook.
+    """
 
     nato_phonetic_alphabet: HandbookConfigNatoPhoneticAlphabet
-    """Spell using NATO phonetic alphabet style (voice only)."""
+    """Configuration for an enabled handbook.
+
+    Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty
+    string intentionally injects no prompt for this handbook.
+    """
 
     natural_filler_words: HandbookConfigNaturalFillerWords
-    """
-    Sprinkle natural speech fillers like "um", "you know" for a more human,
-    conversational tone.
+    """Configuration for an enabled handbook.
+
+    Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty
+    string intentionally injects no prompt for this handbook.
     """
 
     scope_boundaries: HandbookConfigScopeBoundaries
-    """Stay within prompt/context scope, don't invent details."""
+    """Configuration for an enabled handbook.
+
+    Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty
+    string intentionally injects no prompt for this handbook.
+    """
 
     smart_matching: HandbookConfigSmartMatching
-    """
-    Treat near-match similar words as same entity to reduce impact of transcription
-    error (voice only).
+    """Configuration for an enabled handbook.
+
+    Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty
+    string intentionally injects no prompt for this handbook.
     """
 
     speech_normalization: HandbookConfigSpeechNormalization
-    """Convert numbers/dates/currency to spoken forms (voice only)."""
+    """Configuration for an enabled handbook.
+
+    Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty
+    string intentionally injects no prompt for this handbook.
+    """
 
 
 class IvrOptionAction(TypedDict, total=False):
@@ -1226,6 +1207,8 @@ PostCallAnalysisData: TypeAlias = Union[
 
 
 class PostSessionToolAppToolConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -1427,6 +1410,8 @@ class PostSessionToolAppTool(TypedDict, total=False):
 
 
 class PostSessionToolCustomToolConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -1618,6 +1603,8 @@ class PostSessionToolCustomTool(TypedDict, total=False):
 
 
 class PostSessionToolCodeToolConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
@@ -1759,6 +1746,8 @@ PostSessionToolSendSMSToolSMSContent: TypeAlias = Union[
 
 
 class PostSessionToolSendSMSToolConditionEquation(TypedDict, total=False):
+    """Deterministic comparison of dynamic variables."""
+
     left: Required[str]
     """Left side of the equation"""
 
