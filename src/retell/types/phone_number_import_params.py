@@ -93,6 +93,11 @@ class PhoneNumberImportParams(TypedDict, total=False):
 
 class InboundAgent(TypedDict, total=False):
     agent_id: Required[str]
+    """Id of the agent to bind.
+
+    Voice agents go in `inbound_agents` and `outbound_agents`, chat agents in
+    `inbound_sms_agents` and `outbound_sms_agents`.
+    """
 
     weight: Required[float]
     """The weight of the agent.
@@ -116,6 +121,11 @@ class InboundAgent(TypedDict, total=False):
 
 class OutboundAgent(TypedDict, total=False):
     agent_id: Required[str]
+    """Id of the agent to bind.
+
+    Voice agents go in `inbound_agents` and `outbound_agents`, chat agents in
+    `inbound_sms_agents` and `outbound_sms_agents`.
+    """
 
     weight: Required[float]
     """The weight of the agent.

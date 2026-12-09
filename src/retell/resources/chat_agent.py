@@ -267,7 +267,11 @@ class ChatAgentResource(SyncAPIResource):
         max_retries: int | NotGiven = not_given,
     ) -> ChatAgentResponse:
         """
-        Create a new chat agent
+        Create a chat agent, for create-chat and create-sms-chat; for phone or web calls
+        use create-agent. Create its response engine first, usually a Retell LLM
+        (create-retell-llm) or conversation flow (create-conversation-flow), and pass
+        its id in `response_engine`. The prompt and the tools used during the
+        conversation live on the response engine.
 
         Args:
           response_engine: The Response Engine to attach to the agent. It is used to generate responses for
@@ -405,12 +409,17 @@ class ChatAgentResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
     ) -> ChatAgentResponse:
-        """
-        Retrieve details of a specific chat agent
+        """Retrieve details of a chat agent; for voice agents use get-agent.
+
+        Its prompt and
+        the tools used during the conversation are on the Retell LLM or conversation
+        flow named in `response_engine`; read them with get-retell-llm or
+        get-conversation-flow, passing `response_engine.version`.
 
         Args:
-          version: Optional version of the API to use for this request. If not provided, will
-              default to latest version.
+          version: Chat agent version to retrieve. Accepts a version number from
+              list-agent-versions, `latest`, `latest_published` or a version tag. Defaults to
+              the latest version.
 
           extra_headers: Send extra headers
 
@@ -649,11 +658,18 @@ class ChatAgentResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
     ) -> ChatAgentResponse:
-        """
-        Update an existing chat agent
+        """Update a chat agent's own settings; for voice agents use update-agent.
+
+        The
+        prompt and the tools used during the conversation live on its response engine;
+        change them with update-retell-llm or update-conversation-flow. Without
+        `version` it edits the latest version. A published version cannot be edited, so
+        create a new draft with create-agent-version first. New chats run the latest
+        version unless the chat or its number names an agent version, so they pick up
+        the change; chats in progress keep the old settings.
 
         Args:
-          version: Optional version of the API to use for this request. Default to latest version.
+          version: Chat agent version to update. Defaults to the latest version.
 
           agent_name: The name of the chat agent. Only used for your own reference.
 
@@ -889,7 +905,11 @@ class ChatAgentResource(SyncAPIResource):
         max_retries: int | NotGiven = not_given,
     ) -> ChatAgentCreateVersionResponse:
         """
-        Create a new draft agent version from a base version.
+        Create a new draft agent version from a base version, to change an agent whose
+        latest version is published. It also creates a draft of the agent's Retell LLM
+        or conversation flow with the same version number. Edit the drafts with
+        update-agent or update-chat-agent and update-retell-llm or
+        update-conversation-flow, then publish them with publish-agent-version.
 
         Args:
           base_version: Existing version used as the base when creating a new draft.
@@ -985,7 +1005,10 @@ class ChatAgentResource(SyncAPIResource):
         max_retries: int | NotGiven = not_given,
     ) -> None:
         """
-        Publish an existing draft version in place.
+        Publish an existing draft version in place, together with its Retell LLM or
+        conversation flow version. Published versions cannot be edited. Calls and
+        numbers bound to `latest_published` switch to it; those bound to a version
+        number do not.
 
         Args:
           version_title: Optional title of the agent version. Used for your own reference.
@@ -1255,7 +1278,11 @@ class AsyncChatAgentResource(AsyncAPIResource):
         max_retries: int | NotGiven = not_given,
     ) -> ChatAgentResponse:
         """
-        Create a new chat agent
+        Create a chat agent, for create-chat and create-sms-chat; for phone or web calls
+        use create-agent. Create its response engine first, usually a Retell LLM
+        (create-retell-llm) or conversation flow (create-conversation-flow), and pass
+        its id in `response_engine`. The prompt and the tools used during the
+        conversation live on the response engine.
 
         Args:
           response_engine: The Response Engine to attach to the agent. It is used to generate responses for
@@ -1393,12 +1420,17 @@ class AsyncChatAgentResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
     ) -> ChatAgentResponse:
-        """
-        Retrieve details of a specific chat agent
+        """Retrieve details of a chat agent; for voice agents use get-agent.
+
+        Its prompt and
+        the tools used during the conversation are on the Retell LLM or conversation
+        flow named in `response_engine`; read them with get-retell-llm or
+        get-conversation-flow, passing `response_engine.version`.
 
         Args:
-          version: Optional version of the API to use for this request. If not provided, will
-              default to latest version.
+          version: Chat agent version to retrieve. Accepts a version number from
+              list-agent-versions, `latest`, `latest_published` or a version tag. Defaults to
+              the latest version.
 
           extra_headers: Send extra headers
 
@@ -1639,11 +1671,18 @@ class AsyncChatAgentResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
     ) -> ChatAgentResponse:
-        """
-        Update an existing chat agent
+        """Update a chat agent's own settings; for voice agents use update-agent.
+
+        The
+        prompt and the tools used during the conversation live on its response engine;
+        change them with update-retell-llm or update-conversation-flow. Without
+        `version` it edits the latest version. A published version cannot be edited, so
+        create a new draft with create-agent-version first. New chats run the latest
+        version unless the chat or its number names an agent version, so they pick up
+        the change; chats in progress keep the old settings.
 
         Args:
-          version: Optional version of the API to use for this request. Default to latest version.
+          version: Chat agent version to update. Defaults to the latest version.
 
           agent_name: The name of the chat agent. Only used for your own reference.
 
@@ -1881,7 +1920,11 @@ class AsyncChatAgentResource(AsyncAPIResource):
         max_retries: int | NotGiven = not_given,
     ) -> ChatAgentCreateVersionResponse:
         """
-        Create a new draft agent version from a base version.
+        Create a new draft agent version from a base version, to change an agent whose
+        latest version is published. It also creates a draft of the agent's Retell LLM
+        or conversation flow with the same version number. Edit the drafts with
+        update-agent or update-chat-agent and update-retell-llm or
+        update-conversation-flow, then publish them with publish-agent-version.
 
         Args:
           base_version: Existing version used as the base when creating a new draft.
@@ -1977,7 +2020,10 @@ class AsyncChatAgentResource(AsyncAPIResource):
         max_retries: int | NotGiven = not_given,
     ) -> None:
         """
-        Publish an existing draft version in place.
+        Publish an existing draft version in place, together with its Retell LLM or
+        conversation flow version. Published versions cannot be edited. Calls and
+        numbers bound to `latest_published` switch to it; those bound to a version
+        number do not.
 
         Args:
           version_title: Optional title of the agent version. Used for your own reference.

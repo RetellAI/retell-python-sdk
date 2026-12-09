@@ -78,10 +78,11 @@ class ConversationFlowResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
     ) -> ConversationFlowResponse:
-        """Create a new Conversation Flow that can be attached to an agent.
-
-        This is used to
-        generate response output for the agent.
+        """
+        Create a conversation flow, the node-based response engine that holds an agent's
+        nodes, prompts and tools. Create it before the agent, then pass the returned
+        `conversation_flow_id` in the `response_engine` of create-agent or
+        create-chat-agent. For a single prompt use create-retell-llm instead.
 
         Args:
           nodes: Array of nodes in the conversation flow.
@@ -245,7 +246,12 @@ class ConversationFlowResource(SyncAPIResource):
         max_retries: int | NotGiven = not_given,
     ) -> ConversationFlowResponse:
         """
-        Update an existing conversation flow
+        Update a conversation flow's nodes, prompts, tools or knowledge bases; this is
+        how to change what a flow agent says. Without `version` it edits the latest
+        version. A published version cannot be edited, so create a new draft with
+        create-agent-version first. A list you send, such as `nodes` or `tools`,
+        replaces the stored list, so to change one node or tool send the full list from
+        get-conversation-flow. Build App tools with get-app-tool-schema first.
 
         Args:
           version: Optional version of the conversation flow to update. Default to latest version.
@@ -494,10 +500,11 @@ class AsyncConversationFlowResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
     ) -> ConversationFlowResponse:
-        """Create a new Conversation Flow that can be attached to an agent.
-
-        This is used to
-        generate response output for the agent.
+        """
+        Create a conversation flow, the node-based response engine that holds an agent's
+        nodes, prompts and tools. Create it before the agent, then pass the returned
+        `conversation_flow_id` in the `response_engine` of create-agent or
+        create-chat-agent. For a single prompt use create-retell-llm instead.
 
         Args:
           nodes: Array of nodes in the conversation flow.
@@ -661,7 +668,12 @@ class AsyncConversationFlowResource(AsyncAPIResource):
         max_retries: int | NotGiven = not_given,
     ) -> ConversationFlowResponse:
         """
-        Update an existing conversation flow
+        Update a conversation flow's nodes, prompts, tools or knowledge bases; this is
+        how to change what a flow agent says. Without `version` it edits the latest
+        version. A published version cannot be edited, so create a new draft with
+        create-agent-version first. A list you send, such as `nodes` or `tools`,
+        replaces the stored list, so to change one node or tool send the full list from
+        get-conversation-flow. Build App tools with get-app-tool-schema first.
 
         Args:
           version: Optional version of the conversation flow to update. Default to latest version.

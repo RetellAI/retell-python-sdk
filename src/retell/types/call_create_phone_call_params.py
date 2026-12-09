@@ -783,7 +783,7 @@ class AgentOverrideAgentPostSessionToolAppTool(TypedDict, total=False):
     """
     Only applies to during conversation functions; ignored by the pre/post
     conversation. The message for the agent to speak when executing the tool. Only
-    applicable when speak_during_execution is true.
+    applicable when speak_during_execution or speak_before_execution is true.
     """
 
     execution_message_type: Literal["prompt", "static_text"]
@@ -835,6 +835,14 @@ class AgentOverrideAgentPostSessionToolAppTool(TypedDict, total=False):
     Only applies to during conversation functions; ignored by the pre/post
     conversation. Determines whether the agent would call LLM another time and speak
     when the result of the tool is obtained.
+    """
+
+    speak_before_execution: bool
+    """During voice calls, finish speaking before starting this function.
+
+    If the caller interrupts the speech, start the function when playback stops.
+    Cannot be enabled with speak_during_execution. Ignored for chat and
+    pre/post-session tools.
     """
 
     speak_during_execution: bool
@@ -947,9 +955,10 @@ class AgentOverrideAgentPostSessionToolCustomTool(TypedDict, total=False):
     execution_message_description: str
     """The description for the sentence agent say during execution.
 
-    Only applicable when speak_during_execution is true. Can write what to say or
-    even provide examples. The default is "The message you will say to callee when
-    calling this tool. Make sure it fits into the conversation smoothly.".
+    Only applicable when speak_during_execution or speak_before_execution is true.
+    Can write what to say or even provide examples. The default is "The message you
+    will say to callee when calling this tool. Make sure it fits into the
+    conversation smoothly.".
     """
 
     execution_message_type: Literal["prompt", "static_text"]
@@ -1017,6 +1026,14 @@ class AgentOverrideAgentPostSessionToolCustomTool(TypedDict, total=False):
     Determines whether the agent would call LLM another time and speak when the
     result of function is obtained. Usually this needs to get turned on so user can
     get update for the function call.
+    """
+
+    speak_before_execution: bool
+    """During voice calls, finish speaking before starting this function.
+
+    If the caller interrupts the speech, start the function when playback stops.
+    Cannot be enabled with speak_during_execution. Ignored for chat and
+    pre/post-session tools.
     """
 
     speak_during_execution: bool
@@ -1428,7 +1445,7 @@ class AgentOverrideAgentPreSessionToolAppTool(TypedDict, total=False):
     """
     Only applies to during conversation functions; ignored by the pre/post
     conversation. The message for the agent to speak when executing the tool. Only
-    applicable when speak_during_execution is true.
+    applicable when speak_during_execution or speak_before_execution is true.
     """
 
     execution_message_type: Literal["prompt", "static_text"]
@@ -1480,6 +1497,14 @@ class AgentOverrideAgentPreSessionToolAppTool(TypedDict, total=False):
     Only applies to during conversation functions; ignored by the pre/post
     conversation. Determines whether the agent would call LLM another time and speak
     when the result of the tool is obtained.
+    """
+
+    speak_before_execution: bool
+    """During voice calls, finish speaking before starting this function.
+
+    If the caller interrupts the speech, start the function when playback stops.
+    Cannot be enabled with speak_during_execution. Ignored for chat and
+    pre/post-session tools.
     """
 
     speak_during_execution: bool
@@ -1557,9 +1582,10 @@ class AgentOverrideAgentPreSessionToolCustomTool(TypedDict, total=False):
     execution_message_description: str
     """The description for the sentence agent say during execution.
 
-    Only applicable when speak_during_execution is true. Can write what to say or
-    even provide examples. The default is "The message you will say to callee when
-    calling this tool. Make sure it fits into the conversation smoothly.".
+    Only applicable when speak_during_execution or speak_before_execution is true.
+    Can write what to say or even provide examples. The default is "The message you
+    will say to callee when calling this tool. Make sure it fits into the
+    conversation smoothly.".
     """
 
     execution_message_type: Literal["prompt", "static_text"]
@@ -1627,6 +1653,14 @@ class AgentOverrideAgentPreSessionToolCustomTool(TypedDict, total=False):
     Determines whether the agent would call LLM another time and speak when the
     result of function is obtained. Usually this needs to get turned on so user can
     get update for the function call.
+    """
+
+    speak_before_execution: bool
+    """During voice calls, finish speaking before starting this function.
+
+    If the caller interrupts the speech, start the function when playback stops.
+    Cannot be enabled with speak_during_execution. Ignored for chat and
+    pre/post-session tools.
     """
 
     speak_during_execution: bool
@@ -2419,7 +2453,8 @@ class AgentOverrideAgent(TypedDict, total=False):
     voice_id: str
     """Unique voice id used for the agent.
 
-    Find list of available voices and their preview in Dashboard.
+    Use a `voice_id` from list-voices, or one returned by clone-voice or
+    add-community-voice.
     """
 
     voice_model: Optional[

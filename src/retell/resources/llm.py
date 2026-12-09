@@ -70,10 +70,11 @@ class LlmResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
     ) -> LlmResponse:
-        """Create a new Retell LLM Response Engine that can be attached to an agent.
-
-        This
-        is used to generate response output for the agent.
+        """
+        Create a Retell LLM, the single-prompt response engine that holds an agent's
+        prompt, first message and tools. Create it before the agent, then pass the
+        returned `llm_id` in the `response_engine` of create-agent or create-chat-agent.
+        For a node-based flow use create-conversation-flow instead.
 
         Args:
           begin_after_user_silence_ms: If set, the AI will begin the conversation after waiting for the user for the
@@ -189,7 +190,8 @@ class LlmResource(SyncAPIResource):
         Retrieve details of a specific Retell LLM Response Engine
 
         Args:
-          version: Optional version of the API to use for this request. Default to latest version.
+          version: Retell LLM version to retrieve, such as the `version` in an agent's
+              `response_engine`. Defaults to the latest version.
 
           extra_headers: Send extra headers
 
@@ -242,10 +244,16 @@ class LlmResource(SyncAPIResource):
         max_retries: int | NotGiven = not_given,
     ) -> LlmResponse:
         """
-        Update an existing Retell LLM Response Engine
+        Update a Retell LLM's prompt, tools, knowledge bases or model; this is how to
+        change what an agent says. Without `version` it edits the latest version. A
+        published version cannot be edited, so create a new draft with
+        create-agent-version first. A list you send, such as `general_tools`, replaces
+        the stored list, so to add or change one tool send the full list from
+        get-retell-llm. Build App tools with get-app-tool-schema first.
 
         Args:
-          version: Optional version of the API to use for this request. Default to latest version.
+          version: Retell LLM version to update, such as the `version` in an agent's
+              `response_engine`. Defaults to the latest version.
 
           begin_after_user_silence_ms: If set, the AI will begin the conversation after waiting for the user for the
               duration (in milliseconds) specified by this attribute. This only applies if the
@@ -489,10 +497,11 @@ class AsyncLlmResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
     ) -> LlmResponse:
-        """Create a new Retell LLM Response Engine that can be attached to an agent.
-
-        This
-        is used to generate response output for the agent.
+        """
+        Create a Retell LLM, the single-prompt response engine that holds an agent's
+        prompt, first message and tools. Create it before the agent, then pass the
+        returned `llm_id` in the `response_engine` of create-agent or create-chat-agent.
+        For a node-based flow use create-conversation-flow instead.
 
         Args:
           begin_after_user_silence_ms: If set, the AI will begin the conversation after waiting for the user for the
@@ -608,7 +617,8 @@ class AsyncLlmResource(AsyncAPIResource):
         Retrieve details of a specific Retell LLM Response Engine
 
         Args:
-          version: Optional version of the API to use for this request. Default to latest version.
+          version: Retell LLM version to retrieve, such as the `version` in an agent's
+              `response_engine`. Defaults to the latest version.
 
           extra_headers: Send extra headers
 
@@ -661,10 +671,16 @@ class AsyncLlmResource(AsyncAPIResource):
         max_retries: int | NotGiven = not_given,
     ) -> LlmResponse:
         """
-        Update an existing Retell LLM Response Engine
+        Update a Retell LLM's prompt, tools, knowledge bases or model; this is how to
+        change what an agent says. Without `version` it edits the latest version. A
+        published version cannot be edited, so create a new draft with
+        create-agent-version first. A list you send, such as `general_tools`, replaces
+        the stored list, so to add or change one tool send the full list from
+        get-retell-llm. Build App tools with get-app-tool-schema first.
 
         Args:
-          version: Optional version of the API to use for this request. Default to latest version.
+          version: Retell LLM version to update, such as the `version` in an agent's
+              `response_engine`. Defaults to the latest version.
 
           begin_after_user_silence_ms: If set, the AI will begin the conversation after waiting for the user for the
               duration (in milliseconds) specified by this attribute. This only applies if the

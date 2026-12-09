@@ -17,6 +17,11 @@ __all__ = [
 
 class InboundAgent(BaseModel):
     agent_id: str
+    """Id of the agent to bind.
+
+    Voice agents go in `inbound_agents` and `outbound_agents`, chat agents in
+    `inbound_sms_agents` and `outbound_sms_agents`.
+    """
 
     weight: float
     """The weight of the agent.
@@ -40,6 +45,11 @@ class InboundAgent(BaseModel):
 
 class InboundSMSAgent(BaseModel):
     agent_id: str
+    """Id of the agent to bind.
+
+    Voice agents go in `inbound_agents` and `outbound_agents`, chat agents in
+    `inbound_sms_agents` and `outbound_sms_agents`.
+    """
 
     weight: float
     """The weight of the agent.
@@ -63,6 +73,11 @@ class InboundSMSAgent(BaseModel):
 
 class OutboundAgent(BaseModel):
     agent_id: str
+    """Id of the agent to bind.
+
+    Voice agents go in `inbound_agents` and `outbound_agents`, chat agents in
+    `inbound_sms_agents` and `outbound_sms_agents`.
+    """
 
     weight: float
     """The weight of the agent.
@@ -86,6 +101,11 @@ class OutboundAgent(BaseModel):
 
 class OutboundSMSAgent(BaseModel):
     agent_id: str
+    """Id of the agent to bind.
+
+    Voice agents go in `inbound_agents` and `outbound_agents`, chat agents in
+    `inbound_sms_agents` and `outbound_sms_agents`.
+    """
 
     weight: float
     """The weight of the agent.

@@ -550,7 +550,7 @@ class PostSessionToolAppTool(BaseModel):
     """
     Only applies to during conversation functions; ignored by the pre/post
     conversation. The message for the agent to speak when executing the tool. Only
-    applicable when speak_during_execution is true.
+    applicable when speak_during_execution or speak_before_execution is true.
     """
 
     execution_message_type: Optional[Literal["prompt", "static_text"]] = None
@@ -602,6 +602,14 @@ class PostSessionToolAppTool(BaseModel):
     Only applies to during conversation functions; ignored by the pre/post
     conversation. Determines whether the agent would call LLM another time and speak
     when the result of the tool is obtained.
+    """
+
+    speak_before_execution: Optional[bool] = None
+    """During voice calls, finish speaking before starting this function.
+
+    If the caller interrupts the speech, start the function when playback stops.
+    Cannot be enabled with speak_during_execution. Ignored for chat and
+    pre/post-session tools.
     """
 
     speak_during_execution: Optional[bool] = None
@@ -714,9 +722,10 @@ class PostSessionToolCustomTool(BaseModel):
     execution_message_description: Optional[str] = None
     """The description for the sentence agent say during execution.
 
-    Only applicable when speak_during_execution is true. Can write what to say or
-    even provide examples. The default is "The message you will say to callee when
-    calling this tool. Make sure it fits into the conversation smoothly.".
+    Only applicable when speak_during_execution or speak_before_execution is true.
+    Can write what to say or even provide examples. The default is "The message you
+    will say to callee when calling this tool. Make sure it fits into the
+    conversation smoothly.".
     """
 
     execution_message_type: Optional[Literal["prompt", "static_text"]] = None
@@ -784,6 +793,14 @@ class PostSessionToolCustomTool(BaseModel):
     Determines whether the agent would call LLM another time and speak when the
     result of function is obtained. Usually this needs to get turned on so user can
     get update for the function call.
+    """
+
+    speak_before_execution: Optional[bool] = None
+    """During voice calls, finish speaking before starting this function.
+
+    If the caller interrupts the speech, start the function when playback stops.
+    Cannot be enabled with speak_during_execution. Ignored for chat and
+    pre/post-session tools.
     """
 
     speak_during_execution: Optional[bool] = None
@@ -1191,7 +1208,7 @@ class PreSessionToolAppTool(BaseModel):
     """
     Only applies to during conversation functions; ignored by the pre/post
     conversation. The message for the agent to speak when executing the tool. Only
-    applicable when speak_during_execution is true.
+    applicable when speak_during_execution or speak_before_execution is true.
     """
 
     execution_message_type: Optional[Literal["prompt", "static_text"]] = None
@@ -1243,6 +1260,14 @@ class PreSessionToolAppTool(BaseModel):
     Only applies to during conversation functions; ignored by the pre/post
     conversation. Determines whether the agent would call LLM another time and speak
     when the result of the tool is obtained.
+    """
+
+    speak_before_execution: Optional[bool] = None
+    """During voice calls, finish speaking before starting this function.
+
+    If the caller interrupts the speech, start the function when playback stops.
+    Cannot be enabled with speak_during_execution. Ignored for chat and
+    pre/post-session tools.
     """
 
     speak_during_execution: Optional[bool] = None
@@ -1320,9 +1345,10 @@ class PreSessionToolCustomTool(BaseModel):
     execution_message_description: Optional[str] = None
     """The description for the sentence agent say during execution.
 
-    Only applicable when speak_during_execution is true. Can write what to say or
-    even provide examples. The default is "The message you will say to callee when
-    calling this tool. Make sure it fits into the conversation smoothly.".
+    Only applicable when speak_during_execution or speak_before_execution is true.
+    Can write what to say or even provide examples. The default is "The message you
+    will say to callee when calling this tool. Make sure it fits into the
+    conversation smoothly.".
     """
 
     execution_message_type: Optional[Literal["prompt", "static_text"]] = None
@@ -1390,6 +1416,14 @@ class PreSessionToolCustomTool(BaseModel):
     Determines whether the agent would call LLM another time and speak when the
     result of function is obtained. Usually this needs to get turned on so user can
     get update for the function call.
+    """
+
+    speak_before_execution: Optional[bool] = None
+    """During voice calls, finish speaking before starting this function.
+
+    If the caller interrupts the speech, start the function when playback stops.
+    Cannot be enabled with speak_during_execution. Ignored for chat and
+    pre/post-session tools.
     """
 
     speak_during_execution: Optional[bool] = None

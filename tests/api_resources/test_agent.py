@@ -161,6 +161,7 @@ class TestAgent:
                     ],
                     "response_variables": {"contact_first_name": "data.first_name"},
                     "speak_after_execution": True,
+                    "speak_before_execution": True,
                     "speak_during_execution": True,
                 }
             ],
@@ -191,6 +192,7 @@ class TestAgent:
                     ],
                     "response_variables": {"contact_first_name": "data.first_name"},
                     "speak_after_execution": True,
+                    "speak_before_execution": True,
                     "speak_during_execution": True,
                 }
             ],
@@ -445,6 +447,7 @@ class TestAgent:
                     ],
                     "response_variables": {"contact_first_name": "data.first_name"},
                     "speak_after_execution": True,
+                    "speak_before_execution": True,
                     "speak_during_execution": True,
                 }
             ],
@@ -475,6 +478,7 @@ class TestAgent:
                     ],
                     "response_variables": {"contact_first_name": "data.first_name"},
                     "speak_after_execution": True,
+                    "speak_before_execution": True,
                     "speak_during_execution": True,
                 }
             ],
@@ -1176,6 +1180,7 @@ class TestAsyncAgent:
                     ],
                     "response_variables": {"contact_first_name": "data.first_name"},
                     "speak_after_execution": True,
+                    "speak_before_execution": True,
                     "speak_during_execution": True,
                 }
             ],
@@ -1206,6 +1211,7 @@ class TestAsyncAgent:
                     ],
                     "response_variables": {"contact_first_name": "data.first_name"},
                     "speak_after_execution": True,
+                    "speak_before_execution": True,
                     "speak_during_execution": True,
                 }
             ],
@@ -1460,6 +1466,7 @@ class TestAsyncAgent:
                     ],
                     "response_variables": {"contact_first_name": "data.first_name"},
                     "speak_after_execution": True,
+                    "speak_before_execution": True,
                     "speak_during_execution": True,
                 }
             ],
@@ -1490,6 +1497,7 @@ class TestAsyncAgent:
                     ],
                     "response_variables": {"contact_first_name": "data.first_name"},
                     "speak_after_execution": True,
+                    "speak_before_execution": True,
                     "speak_during_execution": True,
                 }
             ],

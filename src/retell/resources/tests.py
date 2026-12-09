@@ -72,7 +72,10 @@ class TestsResource(SyncAPIResource):
         max_retries: int | NotGiven = not_given,
     ) -> BatchTestResponse:
         """
-        Create a batch test to run multiple test cases
+        Create a batch test that runs test case definitions from
+        create-test-case-definition against a Retell LLM or conversation flow version
+        that an agent uses, as in that agent's `response_engine`. Poll get-batch-test
+        for its status and read each run with list-test-runs.
 
         Args:
           response_engine: Response engine to use for the test cases. Custom LLM is not supported.
@@ -166,7 +169,9 @@ class TestsResource(SyncAPIResource):
         max_retries: int | NotGiven = not_given,
     ) -> TestCaseDefinitionResponse:
         """
-        Create a new test case definition
+        Create a test case definition, a simulated conversation (a user prompt to play
+        and metrics to evaluate) for a Retell LLM or conversation flow that an agent
+        uses. Run definitions with create-batch-test.
 
         Args:
           metrics: Array of metric names to evaluate
@@ -708,7 +713,10 @@ class AsyncTestsResource(AsyncAPIResource):
         max_retries: int | NotGiven = not_given,
     ) -> BatchTestResponse:
         """
-        Create a batch test to run multiple test cases
+        Create a batch test that runs test case definitions from
+        create-test-case-definition against a Retell LLM or conversation flow version
+        that an agent uses, as in that agent's `response_engine`. Poll get-batch-test
+        for its status and read each run with list-test-runs.
 
         Args:
           response_engine: Response engine to use for the test cases. Custom LLM is not supported.
@@ -802,7 +810,9 @@ class AsyncTestsResource(AsyncAPIResource):
         max_retries: int | NotGiven = not_given,
     ) -> TestCaseDefinitionResponse:
         """
-        Create a new test case definition
+        Create a test case definition, a simulated conversation (a user prompt to play
+        and metrics to evaluate) for a Retell LLM or conversation flow that an agent
+        uses. Run definitions with create-batch-test.
 
         Args:
           metrics: Array of metric names to evaluate

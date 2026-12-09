@@ -63,8 +63,13 @@ class KnowledgeBaseResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
     ) -> KnowledgeBaseResponse:
-        """
-        Create a new knowledge base
+        """Create a new knowledge base from files, URLs or text.
+
+        Indexing runs in the
+        background; poll get-knowledge-base until its `status` is `complete` (or
+        `error`). To let an agent use it, add the returned `knowledge_base_id` to
+        `knowledge_base_ids` on its Retell LLM (update-retell-llm) or conversation flow
+        (update-conversation-flow).
 
         Args:
           knowledge_base_name: Name of the knowledge base. Must be less than 40 characters.
@@ -415,8 +420,13 @@ class AsyncKnowledgeBaseResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
     ) -> KnowledgeBaseResponse:
-        """
-        Create a new knowledge base
+        """Create a new knowledge base from files, URLs or text.
+
+        Indexing runs in the
+        background; poll get-knowledge-base until its `status` is `complete` (or
+        `error`). To let an agent use it, add the returned `knowledge_base_id` to
+        `knowledge_base_ids` on its Retell LLM (update-retell-llm) or conversation flow
+        (update-conversation-flow).
 
         Args:
           knowledge_base_name: Name of the knowledge base. Must be less than 40 characters.
