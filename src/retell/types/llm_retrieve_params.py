@@ -9,4 +9,7 @@ __all__ = ["LlmRetrieveParams"]
 
 class LlmRetrieveParams(TypedDict, total=False):
     version: int
-    """Optional version of the API to use for this request. Default to latest version."""
+    """
+    Retell LLM version to retrieve, such as the `version` in an agent's
+    `response_engine`. Defaults to the latest version.
+    """

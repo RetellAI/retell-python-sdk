@@ -76,8 +76,10 @@ class PhoneNumberResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
     ) -> PhoneNumberResponse:
-        """
-        Buy a new phone number & Bind agents
+        """Buy a new phone number from Retell and bind agents to it.
+
+        To use a number from
+        your own carrier or SIP trunk, use import-phone-number instead.
 
         Args:
           allowed_inbound_country_list: List of ISO 3166-1 alpha-2 country codes from which inbound calls are allowed.
@@ -122,7 +124,9 @@ class PhoneNumberResource(SyncAPIResource):
           toll_free: Whether to purchase a toll-free number. Toll-free numbers incur higher costs.
 
           transport: Outbound transport protocol to use for the phone number. Valid values are "TLS",
-              "TCP" and "UDP". Default is "TCP". Bandwidth numbers only support "UDP".
+              "TCP" and "UDP". Default is "TCP". For managed Twilio numbers, "TLS" enables TLS
+              signaling and SRTP media in both directions. Telnyx numbers support "TCP" and
+              "UDP". Bandwidth numbers only support "UDP".
 
           extra_headers: Send extra headers
 
@@ -228,10 +232,10 @@ class PhoneNumberResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
     ) -> PhoneNumberResponse:
-        """Update settings for a phone number.
-
-        SIP codec preferences apply only to custom
-        phone numbers.
+        """
+        Update settings for a phone number, such as the agents bound to it for inbound
+        and outbound calls and SMS. SIP codec preferences apply only to custom phone
+        numbers.
 
         Args:
           allowed_inbound_country_list: List of ISO 3166-1 alpha-2 country codes from which inbound calls are allowed.
@@ -293,7 +297,9 @@ class PhoneNumberResource(SyncAPIResource):
               calls.
 
           transport: Outbound transport protocol to update for the phone number. Valid values are
-              "TLS", "TCP" and "UDP". Default is "TCP".
+              "TLS", "TCP" and "UDP". Default is "TCP". For managed Twilio numbers, selecting
+              "TLS" moves this number to a secure trunk for inbound and outbound calls.
+              Selecting "TCP" or "UDP" moves it back to the default trunk.
 
           extra_headers: Send extra headers
 
@@ -402,8 +408,10 @@ class PhoneNumberResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
     ) -> None:
-        """
-        Delete an existing phone number
+        """Delete an existing phone number.
+
+        A number bought from Retell is released back to
+        its carrier, and you may not be able to buy it again.
 
         Args:
           extra_headers: Send extra headers
@@ -454,7 +462,8 @@ class PhoneNumberResource(SyncAPIResource):
         max_retries: int | NotGiven = not_given,
     ) -> PhoneNumberResponse:
         """
-        Import a phone number from custom telephony & Bind agents
+        Import a phone number you own from custom telephony (SIP trunk) and bind agents
+        to it. To buy a number from Retell, use create-phone-number instead.
 
         Args:
           phone_number: The number you are trying to import in E.164 format of the number (+country
@@ -644,8 +653,10 @@ class AsyncPhoneNumberResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
     ) -> PhoneNumberResponse:
-        """
-        Buy a new phone number & Bind agents
+        """Buy a new phone number from Retell and bind agents to it.
+
+        To use a number from
+        your own carrier or SIP trunk, use import-phone-number instead.
 
         Args:
           allowed_inbound_country_list: List of ISO 3166-1 alpha-2 country codes from which inbound calls are allowed.
@@ -690,7 +701,9 @@ class AsyncPhoneNumberResource(AsyncAPIResource):
           toll_free: Whether to purchase a toll-free number. Toll-free numbers incur higher costs.
 
           transport: Outbound transport protocol to use for the phone number. Valid values are "TLS",
-              "TCP" and "UDP". Default is "TCP". Bandwidth numbers only support "UDP".
+              "TCP" and "UDP". Default is "TCP". For managed Twilio numbers, "TLS" enables TLS
+              signaling and SRTP media in both directions. Telnyx numbers support "TCP" and
+              "UDP". Bandwidth numbers only support "UDP".
 
           extra_headers: Send extra headers
 
@@ -796,10 +809,10 @@ class AsyncPhoneNumberResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
     ) -> PhoneNumberResponse:
-        """Update settings for a phone number.
-
-        SIP codec preferences apply only to custom
-        phone numbers.
+        """
+        Update settings for a phone number, such as the agents bound to it for inbound
+        and outbound calls and SMS. SIP codec preferences apply only to custom phone
+        numbers.
 
         Args:
           allowed_inbound_country_list: List of ISO 3166-1 alpha-2 country codes from which inbound calls are allowed.
@@ -861,7 +874,9 @@ class AsyncPhoneNumberResource(AsyncAPIResource):
               calls.
 
           transport: Outbound transport protocol to update for the phone number. Valid values are
-              "TLS", "TCP" and "UDP". Default is "TCP".
+              "TLS", "TCP" and "UDP". Default is "TCP". For managed Twilio numbers, selecting
+              "TLS" moves this number to a secure trunk for inbound and outbound calls.
+              Selecting "TCP" or "UDP" moves it back to the default trunk.
 
           extra_headers: Send extra headers
 
@@ -970,8 +985,10 @@ class AsyncPhoneNumberResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
     ) -> None:
-        """
-        Delete an existing phone number
+        """Delete an existing phone number.
+
+        A number bought from Retell is released back to
+        its carrier, and you may not be able to buy it again.
 
         Args:
           extra_headers: Send extra headers
@@ -1022,7 +1039,8 @@ class AsyncPhoneNumberResource(AsyncAPIResource):
         max_retries: int | NotGiven = not_given,
     ) -> PhoneNumberResponse:
         """
-        Import a phone number from custom telephony & Bind agents
+        Import a phone number you own from custom telephony (SIP trunk) and bind agents
+        to it. To buy a number from Retell, use create-phone-number instead.
 
         Args:
           phone_number: The number you are trying to import in E.164 format of the number (+country

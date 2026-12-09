@@ -62,8 +62,8 @@ class CampaignContactResource(SyncAPIResource):
         max_retries: int | NotGiven = not_given,
     ) -> CampaignContactListResponse:
         """
-        List campaign contacts matched and ordered by the ClickHouse search index, then
-        hydrated from DynamoDB.
+        List a campaign's enrolled contacts and where each is in its sequence, with
+        filters and pagination. Use get-campaign-contact for one contact.
 
         Args:
           filter_criteria: Filter criteria for campaign contacts. All conditions are implicitly connected
@@ -238,8 +238,8 @@ class AsyncCampaignContactResource(AsyncAPIResource):
         max_retries: int | NotGiven = not_given,
     ) -> CampaignContactListResponse:
         """
-        List campaign contacts matched and ordered by the ClickHouse search index, then
-        hydrated from DynamoDB.
+        List a campaign's enrolled contacts and where each is in its sequence, with
+        filters and pagination. Use get-campaign-contact for one contact.
 
         Args:
           filter_criteria: Filter criteria for campaign contacts. All conditions are implicitly connected

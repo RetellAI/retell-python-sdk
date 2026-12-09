@@ -115,12 +115,19 @@ class PhoneNumberUpdateParams(TypedDict, total=False):
     transport: Optional[str]
     """Outbound transport protocol to update for the phone number.
 
-    Valid values are "TLS", "TCP" and "UDP". Default is "TCP".
+    Valid values are "TLS", "TCP" and "UDP". Default is "TCP". For managed Twilio
+    numbers, selecting "TLS" moves this number to a secure trunk for inbound and
+    outbound calls. Selecting "TCP" or "UDP" moves it back to the default trunk.
     """
 
 
 class InboundAgent(TypedDict, total=False):
     agent_id: Required[str]
+    """Id of the agent to bind.
+
+    Voice agents go in `inbound_agents` and `outbound_agents`, chat agents in
+    `inbound_sms_agents` and `outbound_sms_agents`.
+    """
 
     weight: Required[float]
     """The weight of the agent.
@@ -144,6 +151,11 @@ class InboundAgent(TypedDict, total=False):
 
 class InboundSMSAgent(TypedDict, total=False):
     agent_id: Required[str]
+    """Id of the agent to bind.
+
+    Voice agents go in `inbound_agents` and `outbound_agents`, chat agents in
+    `inbound_sms_agents` and `outbound_sms_agents`.
+    """
 
     weight: Required[float]
     """The weight of the agent.
@@ -167,6 +179,11 @@ class InboundSMSAgent(TypedDict, total=False):
 
 class OutboundAgent(TypedDict, total=False):
     agent_id: Required[str]
+    """Id of the agent to bind.
+
+    Voice agents go in `inbound_agents` and `outbound_agents`, chat agents in
+    `inbound_sms_agents` and `outbound_sms_agents`.
+    """
 
     weight: Required[float]
     """The weight of the agent.
@@ -190,6 +207,11 @@ class OutboundAgent(TypedDict, total=False):
 
 class OutboundSMSAgent(TypedDict, total=False):
     agent_id: Required[str]
+    """Id of the agent to bind.
+
+    Voice agents go in `inbound_agents` and `outbound_agents`, chat agents in
+    `inbound_sms_agents` and `outbound_sms_agents`.
+    """
 
     weight: Required[float]
     """The weight of the agent.

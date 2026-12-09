@@ -186,8 +186,11 @@ class ConversationFlowComponentResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
     ) -> ConversationFlowComponentResponse:
-        """
-        Update an existing shared conversation flow component
+        """Update an existing shared conversation flow component.
+
+        Shared components have no
+        versions, so the change applies at once to every flow that uses it, published
+        versions included.
 
         Args:
           begin_tag_display_position: Display position for the begin tag in the frontend
@@ -502,8 +505,11 @@ class AsyncConversationFlowComponentResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
     ) -> ConversationFlowComponentResponse:
-        """
-        Update an existing shared conversation flow component
+        """Update an existing shared conversation flow component.
+
+        Shared components have no
+        versions, so the change applies at once to every flow that uses it, published
+        versions included.
 
         Args:
           begin_tag_display_position: Display position for the begin tag in the frontend

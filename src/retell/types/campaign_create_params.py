@@ -272,7 +272,7 @@ class Variant0(TypedDict, total=False):
     schedule_type: Literal["now", "scheduled"]
     """Launch the campaign in this request, now or at schedule_timestamp.
 
-    Omit to create a draft.
+    Omit to create a draft, which places no calls until launch-campaign launches it.
     """
 
     sequence: Variant0Sequence

@@ -149,6 +149,7 @@ class TestBatchCall:
                                     ],
                                     "response_variables": {"contact_first_name": "data.first_name"},
                                     "speak_after_execution": True,
+                                    "speak_before_execution": True,
                                     "speak_during_execution": True,
                                 }
                             ],
@@ -179,6 +180,7 @@ class TestBatchCall:
                                     ],
                                     "response_variables": {"contact_first_name": "data.first_name"},
                                     "speak_after_execution": True,
+                                    "speak_before_execution": True,
                                     "speak_during_execution": True,
                                 }
                             ],
@@ -461,6 +463,7 @@ class TestAsyncBatchCall:
                                     ],
                                     "response_variables": {"contact_first_name": "data.first_name"},
                                     "speak_after_execution": True,
+                                    "speak_before_execution": True,
                                     "speak_during_execution": True,
                                 }
                             ],
@@ -491,6 +494,7 @@ class TestAsyncBatchCall:
                                     ],
                                     "response_variables": {"contact_first_name": "data.first_name"},
                                     "speak_after_execution": True,
+                                    "speak_before_execution": True,
                                     "speak_during_execution": True,
                                 }
                             ],

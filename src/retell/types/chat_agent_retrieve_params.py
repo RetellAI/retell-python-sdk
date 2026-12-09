@@ -10,7 +10,8 @@ __all__ = ["ChatAgentRetrieveParams"]
 
 class ChatAgentRetrieveParams(TypedDict, total=False):
     version: Union[str, int]
-    """Optional version of the API to use for this request.
+    """Chat agent version to retrieve.
 
-    If not provided, will default to latest version.
+    Accepts a version number from list-agent-versions, `latest`, `latest_published`
+    or a version tag. Defaults to the latest version.
     """

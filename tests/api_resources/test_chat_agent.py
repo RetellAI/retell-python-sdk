@@ -116,6 +116,7 @@ class TestChatAgent:
                     ],
                     "response_variables": {"contact_first_name": "data.first_name"},
                     "speak_after_execution": True,
+                    "speak_before_execution": True,
                     "speak_during_execution": True,
                 }
             ],
@@ -146,6 +147,7 @@ class TestChatAgent:
                     ],
                     "response_variables": {"contact_first_name": "data.first_name"},
                     "speak_after_execution": True,
+                    "speak_before_execution": True,
                     "speak_during_execution": True,
                 }
             ],
@@ -330,6 +332,7 @@ class TestChatAgent:
                     ],
                     "response_variables": {"contact_first_name": "data.first_name"},
                     "speak_after_execution": True,
+                    "speak_before_execution": True,
                     "speak_during_execution": True,
                 }
             ],
@@ -360,6 +363,7 @@ class TestChatAgent:
                     ],
                     "response_variables": {"contact_first_name": "data.first_name"},
                     "speak_after_execution": True,
+                    "speak_before_execution": True,
                     "speak_during_execution": True,
                 }
             ],
@@ -754,6 +758,7 @@ class TestAsyncChatAgent:
                     ],
                     "response_variables": {"contact_first_name": "data.first_name"},
                     "speak_after_execution": True,
+                    "speak_before_execution": True,
                     "speak_during_execution": True,
                 }
             ],
@@ -784,6 +789,7 @@ class TestAsyncChatAgent:
                     ],
                     "response_variables": {"contact_first_name": "data.first_name"},
                     "speak_after_execution": True,
+                    "speak_before_execution": True,
                     "speak_during_execution": True,
                 }
             ],
@@ -968,6 +974,7 @@ class TestAsyncChatAgent:
                     ],
                     "response_variables": {"contact_first_name": "data.first_name"},
                     "speak_after_execution": True,
+                    "speak_before_execution": True,
                     "speak_during_execution": True,
                 }
             ],
@@ -998,6 +1005,7 @@ class TestAsyncChatAgent:
                     ],
                     "response_variables": {"contact_first_name": "data.first_name"},
                     "speak_after_execution": True,
+                    "speak_before_execution": True,
                     "speak_during_execution": True,
                 }
             ],

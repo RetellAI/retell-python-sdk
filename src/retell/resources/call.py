@@ -249,8 +249,11 @@ class CallResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
     ) -> None:
-        """
-        Delete a specific call and its associated data
+        """Delete a specific call and its associated data, such as transcript and
+        recording.
+
+        This cannot be undone. A call that has not ended cannot be deleted;
+        end an ongoing call first with stop-call.
 
         Args:
           extra_headers: Send extra headers
@@ -298,8 +301,13 @@ class CallResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
     ) -> PhoneCallResponse:
-        """
-        Create a new outbound phone call.
+        """Create a new outbound phone call.
+
+        For many calls at once use create-batch-call,
+        for multi-step outreach create-campaign, and for a browser call create-web-call.
+        The call uses the outbound agent bound to `from_number` (see
+        list-phone-numbers), or the voice agent in `override_agent_id`; with neither,
+        the request fails.
 
         Args:
           from_number: The number you own in E.164 format. Must be a number purchased from Retell or
@@ -403,9 +411,8 @@ class CallResource(SyncAPIResource):
         Create a new web call and return browser connection details.
 
         Args:
-          agent_id: Unique id of agent used for the call. Your agent would contain the LLM Websocket
-              url used for this call. A payment agent starts an isolated PCI test call that
-              ends when payment completes.
+          agent_id: Unique id of the voice agent used for the call. A payment agent starts an
+              isolated PCI test call that ends when payment completes.
 
           agent_override: For this particular call, override agent configuration with these settings. This
               allows you to customize agent behavior for individual calls without modifying
@@ -522,7 +529,10 @@ class CallResource(SyncAPIResource):
         max_retries: int | NotGiven = not_given,
     ) -> PhoneCallResponse:
         """
-        Register a new phone call for custom telephony
+        Register a phone call for custom telephony, where your own telephony system
+        connects the call to Retell; it returns the `call_id` for that connection. To
+        place a call from a number bought or imported in Retell, use create-phone-call
+        instead.
 
         Args:
           agent_id: The agent to use for the call.
@@ -978,8 +988,11 @@ class AsyncCallResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
     ) -> None:
-        """
-        Delete a specific call and its associated data
+        """Delete a specific call and its associated data, such as transcript and
+        recording.
+
+        This cannot be undone. A call that has not ended cannot be deleted;
+        end an ongoing call first with stop-call.
 
         Args:
           extra_headers: Send extra headers
@@ -1027,8 +1040,13 @@ class AsyncCallResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
     ) -> PhoneCallResponse:
-        """
-        Create a new outbound phone call.
+        """Create a new outbound phone call.
+
+        For many calls at once use create-batch-call,
+        for multi-step outreach create-campaign, and for a browser call create-web-call.
+        The call uses the outbound agent bound to `from_number` (see
+        list-phone-numbers), or the voice agent in `override_agent_id`; with neither,
+        the request fails.
 
         Args:
           from_number: The number you own in E.164 format. Must be a number purchased from Retell or
@@ -1132,9 +1150,8 @@ class AsyncCallResource(AsyncAPIResource):
         Create a new web call and return browser connection details.
 
         Args:
-          agent_id: Unique id of agent used for the call. Your agent would contain the LLM Websocket
-              url used for this call. A payment agent starts an isolated PCI test call that
-              ends when payment completes.
+          agent_id: Unique id of the voice agent used for the call. A payment agent starts an
+              isolated PCI test call that ends when payment completes.
 
           agent_override: For this particular call, override agent configuration with these settings. This
               allows you to customize agent behavior for individual calls without modifying
@@ -1251,7 +1268,10 @@ class AsyncCallResource(AsyncAPIResource):
         max_retries: int | NotGiven = not_given,
     ) -> PhoneCallResponse:
         """
-        Register a new phone call for custom telephony
+        Register a phone call for custom telephony, where your own telephony system
+        connects the call to Retell; it returns the `call_id` for that connection. To
+        place a call from a number bought or imported in Retell, use create-phone-call
+        instead.
 
         Args:
           agent_id: The agent to use for the call.

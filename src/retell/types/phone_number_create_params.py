@@ -87,13 +87,19 @@ class PhoneNumberCreateParams(TypedDict, total=False):
     transport: Optional[str]
     """Outbound transport protocol to use for the phone number.
 
-    Valid values are "TLS", "TCP" and "UDP". Default is "TCP". Bandwidth numbers
-    only support "UDP".
+    Valid values are "TLS", "TCP" and "UDP". Default is "TCP". For managed Twilio
+    numbers, "TLS" enables TLS signaling and SRTP media in both directions. Telnyx
+    numbers support "TCP" and "UDP". Bandwidth numbers only support "UDP".
     """
 
 
 class InboundAgent(TypedDict, total=False):
     agent_id: Required[str]
+    """Id of the agent to bind.
+
+    Voice agents go in `inbound_agents` and `outbound_agents`, chat agents in
+    `inbound_sms_agents` and `outbound_sms_agents`.
+    """
 
     weight: Required[float]
     """The weight of the agent.
@@ -117,6 +123,11 @@ class InboundAgent(TypedDict, total=False):
 
 class OutboundAgent(TypedDict, total=False):
     agent_id: Required[str]
+    """Id of the agent to bind.
+
+    Voice agents go in `inbound_agents` and `outbound_agents`, chat agents in
+    `inbound_sms_agents` and `outbound_sms_agents`.
+    """
 
     weight: Required[float]
     """The weight of the agent.

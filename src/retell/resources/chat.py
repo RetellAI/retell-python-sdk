@@ -70,8 +70,11 @@ class ChatResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
     ) -> ChatResponse:
-        """
-        Create a chat session
+        """Create a chat session with a chat agent, for a text chat in your own app.
+
+        Send
+        each user message with create-chat-completion, which returns the agent's reply,
+        and end the chat with end-chat. For SMS use create-sms-chat.
 
         Args:
           agent_id: The chat agent to use for the chat.
@@ -307,8 +310,10 @@ class ChatResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
     ) -> None:
-        """
-        Delete an existing chat
+        """Delete an existing chat and its messages.
+
+        An ongoing chat cannot be deleted; end
+        it first with end-chat.
 
         Args:
           extra_headers: Send extra headers
@@ -349,7 +354,9 @@ class ChatResource(SyncAPIResource):
         max_retries: int | NotGiven = not_given,
     ) -> ChatCreateChatCompletionResponse:
         """
-        Create a chat completion message
+        Send a user message to an ongoing chat started by create-chat and get the
+        agent's reply. Fails once the chat has ended. To test an agent without a chat,
+        use agent-playground-completion.
 
         Args:
           chat_id: Unique id of the chat to create completion.
@@ -410,10 +417,13 @@ class ChatResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
     ) -> ChatResponse:
-        """
-        Start an outbound SMS chat conversation with a phone number using the specified
-        agent. The agent must be configured for chat mode. The initial SMS message will
-        be automatically generated and sent based on the agent's configuration.
+        """Start an outbound SMS chat conversation with a phone number.
+
+        The agent is
+        `override_agent_id`, or else the `from_number`'s outbound SMS agent, and must be
+        a chat agent (create-chat-agent); with neither, the request fails. The initial
+        SMS message will be automatically generated and sent based on the agent's
+        configuration.
 
         Args:
           from_number: The phone number to send SMS from in E.164 format. Must be a number purchased
@@ -709,8 +719,11 @@ class AsyncChatResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
     ) -> ChatResponse:
-        """
-        Create a chat session
+        """Create a chat session with a chat agent, for a text chat in your own app.
+
+        Send
+        each user message with create-chat-completion, which returns the agent's reply,
+        and end the chat with end-chat. For SMS use create-sms-chat.
 
         Args:
           agent_id: The chat agent to use for the chat.
@@ -946,8 +959,10 @@ class AsyncChatResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
     ) -> None:
-        """
-        Delete an existing chat
+        """Delete an existing chat and its messages.
+
+        An ongoing chat cannot be deleted; end
+        it first with end-chat.
 
         Args:
           extra_headers: Send extra headers
@@ -988,7 +1003,9 @@ class AsyncChatResource(AsyncAPIResource):
         max_retries: int | NotGiven = not_given,
     ) -> ChatCreateChatCompletionResponse:
         """
-        Create a chat completion message
+        Send a user message to an ongoing chat started by create-chat and get the
+        agent's reply. Fails once the chat has ended. To test an agent without a chat,
+        use agent-playground-completion.
 
         Args:
           chat_id: Unique id of the chat to create completion.
@@ -1049,10 +1066,13 @@ class AsyncChatResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
     ) -> ChatResponse:
-        """
-        Start an outbound SMS chat conversation with a phone number using the specified
-        agent. The agent must be configured for chat mode. The initial SMS message will
-        be automatically generated and sent based on the agent's configuration.
+        """Start an outbound SMS chat conversation with a phone number.
+
+        The agent is
+        `override_agent_id`, or else the `from_number`'s outbound SMS agent, and must be
+        a chat agent (create-chat-agent); with neither, the request fails. The initial
+        SMS message will be automatically generated and sent based on the agent's
+        configuration.
 
         Args:
           from_number: The phone number to send SMS from in E.164 format. Must be a number purchased

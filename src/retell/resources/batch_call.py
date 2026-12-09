@@ -61,12 +61,14 @@ class BatchCallResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
     ) -> BatchCallResponse:
-        """Create a batch call
+        """
+        Create a batch call, placing one outbound call per task from one number, now or
+        at `trigger_timestamp`. For a single call use create-phone-call; for retries,
+        SMS steps or follow-ups by outcome use create-campaign. `from_number` must have
+        an outbound agent bound; a task's `override_agent_id` replaces it for that call.
 
         Args:
-          from_number: The number you own in E.164 format.
-
-        Must be a number purchased from Retell or
+          from_number: The number you own in E.164 format. Must be a number purchased from Retell or
               imported to Retell.
 
           tasks: A list of individual call tasks to be executed as part of the batch call. Each
@@ -160,12 +162,14 @@ class AsyncBatchCallResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
     ) -> BatchCallResponse:
-        """Create a batch call
+        """
+        Create a batch call, placing one outbound call per task from one number, now or
+        at `trigger_timestamp`. For a single call use create-phone-call; for retries,
+        SMS steps or follow-ups by outcome use create-campaign. `from_number` must have
+        an outbound agent bound; a task's `override_agent_id` replaces it for that call.
 
         Args:
-          from_number: The number you own in E.164 format.
-
-        Must be a number purchased from Retell or
+          from_number: The number you own in E.164 format. Must be a number purchased from Retell or
               imported to Retell.
 
           tasks: A list of individual call tasks to be executed as part of the batch call. Each

@@ -63,12 +63,13 @@ class PlaygroundResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
     ) -> PlaygroundCompletionResponse:
-        """Stateless playground completion.
-
-        Send the full conversation history (same shape
-        as chat completion messages) and receive only the newly generated messages.
-        Nothing is persisted server-side — the caller manages conversation state.
-        Payment agents only support audio testing and cannot use this endpoint.
+        """
+        Test an agent's next reply to a conversation you supply, without starting a chat
+        or call. Send the full conversation history (same shape as chat completion
+        messages) and receive only the newly generated messages. Nothing is persisted
+        server-side — the caller manages conversation state. For a real chat session use
+        create-chat. Payment agents only support audio testing and cannot use this
+        endpoint.
 
         Args:
           messages: Full conversation history, same shape as chat completion messages. message_id
@@ -165,12 +166,13 @@ class AsyncPlaygroundResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         max_retries: int | NotGiven = not_given,
     ) -> PlaygroundCompletionResponse:
-        """Stateless playground completion.
-
-        Send the full conversation history (same shape
-        as chat completion messages) and receive only the newly generated messages.
-        Nothing is persisted server-side — the caller manages conversation state.
-        Payment agents only support audio testing and cannot use this endpoint.
+        """
+        Test an agent's next reply to a conversation you supply, without starting a chat
+        or call. Send the full conversation history (same shape as chat completion
+        messages) and receive only the newly generated messages. Nothing is persisted
+        server-side — the caller manages conversation state. For a real chat session use
+        create-chat. Payment agents only support audio testing and cannot use this
+        endpoint.
 
         Args:
           messages: Full conversation history, same shape as chat completion messages. message_id

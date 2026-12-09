@@ -16,7 +16,10 @@ class AppGetToolSchemaParams(TypedDict, total=False):
     """The app tool template name (the provider's catalog tool name)."""
 
     parameters: Iterable[Parameter]
-    """The input parameters resolved so far; empty on the first call."""
+    """
+    The filled-in input schemas from earlier rounds, in order; empty on the first
+    call.
+    """
 
 
 class Parameter(TypedDict, total=False):

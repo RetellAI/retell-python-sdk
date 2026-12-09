@@ -125,7 +125,9 @@ class VoiceResource(SyncAPIResource):
         max_retries: int | NotGiven = not_given,
     ) -> VoiceResponse:
         """
-        Add a community voice to the voice library
+        Add a voice found with search-community-voice to your voice library, passing the
+        same `voice_provider` and the result's `provider_voice_id` (plus
+        `public_user_id` for ElevenLabs). Returns the `voice_id` to set on an agent.
 
         Args:
           provider_voice_id: Voice id assigned by the provider.
@@ -372,7 +374,9 @@ class AsyncVoiceResource(AsyncAPIResource):
         max_retries: int | NotGiven = not_given,
     ) -> VoiceResponse:
         """
-        Add a community voice to the voice library
+        Add a voice found with search-community-voice to your voice library, passing the
+        same `voice_provider` and the result's `provider_voice_id` (plus
+        `public_user_id` for ElevenLabs). Returns the `voice_id` to set on an agent.
 
         Args:
           provider_voice_id: Voice id assigned by the provider.

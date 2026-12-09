@@ -162,6 +162,7 @@ class TestLlm:
                             },
                             "response_variables": {"user_name": "data.user.name"},
                             "speak_after_execution": True,
+                            "speak_before_execution": True,
                             "speak_during_execution": True,
                             "timeout_ms": 1000,
                         }
@@ -391,6 +392,7 @@ class TestLlm:
                             },
                             "response_variables": {"user_name": "data.user.name"},
                             "speak_after_execution": True,
+                            "speak_before_execution": True,
                             "speak_during_execution": True,
                             "timeout_ms": 1000,
                         }
@@ -672,6 +674,7 @@ class TestAsyncLlm:
                             },
                             "response_variables": {"user_name": "data.user.name"},
                             "speak_after_execution": True,
+                            "speak_before_execution": True,
                             "speak_during_execution": True,
                             "timeout_ms": 1000,
                         }
@@ -901,6 +904,7 @@ class TestAsyncLlm:
                             },
                             "response_variables": {"user_name": "data.user.name"},
                             "speak_after_execution": True,
+                            "speak_before_execution": True,
                             "speak_during_execution": True,
                             "timeout_ms": 1000,
                         }

@@ -59,7 +59,8 @@ class McpToolResource(SyncAPIResource):
         max_retries: int | NotGiven = not_given,
     ) -> McpToolGetMcpToolsResponse:
         """
-        Get MCP tools for a specific agent
+        List the tools exposed by an MCP server in the `mcps` of the agent's Retell LLM
+        or conversation flow. Use it to find tool names when adding MCP tools.
 
         Args:
           mcp_id: The ID of the MCP server to get tools from.
@@ -136,7 +137,8 @@ class AsyncMcpToolResource(AsyncAPIResource):
         max_retries: int | NotGiven = not_given,
     ) -> McpToolGetMcpToolsResponse:
         """
-        Get MCP tools for a specific agent
+        List the tools exposed by an MCP server in the `mcps` of the agent's Retell LLM
+        or conversation flow. Use it to find tool names when adding MCP tools.
 
         Args:
           mcp_id: The ID of the MCP server to get tools from.
