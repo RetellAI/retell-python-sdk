@@ -1,5 +1,33 @@
 # Changelog
 
+## [6.2.28](https://github.com/RetellAI/retell-python-sdk/compare/v6.2.27...v6.2.28) (2026-12-10)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** the API retired these SDK methods. contact.get-import: get /get-contact-import
+
+### hotfix
+
+* register campaign SDK resources ([60c55bc](https://github.com/RetellAI/retell-python-sdk/commit/60c55bc530cb57307ecd7a4fedb3bb5619bd8958))
+
+
+### Features
+
+* **api:** sync removed endpoints from retell-backend ([bd9c097](https://github.com/RetellAI/retell-python-sdk/commit/bd9c097dc0dec54959da82cb881d3ef79cd53992))
+
+
+### Bug Fixes
+
+* **api:** Add optional edge_id and go_back_condition_id fields to node transition messages and utterances. ([300cb05](https://github.com/RetellAI/retell-python-sdk/commit/300cb05a7ac9152b33a8eb8a81a516de04acf5de))
+* **api:** Add the optional speak_before_execution boolean, default false, to function tools, app tools, and function nodes. ([64da375](https://github.com/RetellAI/retell-python-sdk/commit/64da375ed03448c12619aa28167bebc0eed8c10a))
+* **api:** It cannot be enabled together with speak_during_execution. ([64da375](https://github.com/RetellAI/retell-python-sdk/commit/64da375ed03448c12619aa28167bebc0eed8c10a))
+
+
+### Chores
+
+* correct the pending SDK release version ([697bb30](https://github.com/RetellAI/retell-python-sdk/commit/697bb30eb1a252708061e8037945c06583aafe8f))
+
 ## [6.2.27](https://github.com/RetellAI/retell-python-sdk/compare/v6.2.26...v6.2.27) (2026-12-06)
 
 ### Highlights
