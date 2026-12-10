@@ -16,7 +16,7 @@ __all__ = [
     "MessageWithToolCallMessageBaseMultimedia",
     "MessageWithToolCallToolCallInvocationMessageBase",
     "MessageWithToolCallToolCallResultMessageBase",
-    "MessageWithToolCallNodeTransitionMessageBase",
+    "MessageWithToolCallUnionMember3",
     "MessageWithToolCallStateTransitionMessageBase",
     "MessageWithToolCallInjectedMessageBase",
     "MessageWithToolCallSMSMessageBase",
@@ -27,7 +27,7 @@ __all__ = [
     "PostSessionMessageWithToolCallMessageBaseMultimedia",
     "PostSessionMessageWithToolCallToolCallInvocationMessageBase",
     "PostSessionMessageWithToolCallToolCallResultMessageBase",
-    "PostSessionMessageWithToolCallNodeTransitionMessageBase",
+    "PostSessionMessageWithToolCallUnionMember3",
     "PostSessionMessageWithToolCallStateTransitionMessageBase",
     "PostSessionMessageWithToolCallInjectedMessageBase",
     "PostSessionMessageWithToolCallSMSMessageBase",
@@ -38,7 +38,7 @@ __all__ = [
     "PreSessionMessageWithToolCallMessageBaseMultimedia",
     "PreSessionMessageWithToolCallToolCallInvocationMessageBase",
     "PreSessionMessageWithToolCallToolCallResultMessageBase",
-    "PreSessionMessageWithToolCallNodeTransitionMessageBase",
+    "PreSessionMessageWithToolCallUnionMember3",
     "PreSessionMessageWithToolCallStateTransitionMessageBase",
     "PreSessionMessageWithToolCallInjectedMessageBase",
     "PreSessionMessageWithToolCallSMSMessageBase",
@@ -49,7 +49,7 @@ __all__ = [
     "ScrubbedPostSessionMessageWithToolCallMessageBaseMultimedia",
     "ScrubbedPostSessionMessageWithToolCallToolCallInvocationMessageBase",
     "ScrubbedPostSessionMessageWithToolCallToolCallResultMessageBase",
-    "ScrubbedPostSessionMessageWithToolCallNodeTransitionMessageBase",
+    "ScrubbedPostSessionMessageWithToolCallUnionMember3",
     "ScrubbedPostSessionMessageWithToolCallStateTransitionMessageBase",
     "ScrubbedPostSessionMessageWithToolCallInjectedMessageBase",
     "ScrubbedPostSessionMessageWithToolCallSMSMessageBase",
@@ -60,7 +60,7 @@ __all__ = [
     "ScrubbedPreSessionMessageWithToolCallMessageBaseMultimedia",
     "ScrubbedPreSessionMessageWithToolCallToolCallInvocationMessageBase",
     "ScrubbedPreSessionMessageWithToolCallToolCallResultMessageBase",
-    "ScrubbedPreSessionMessageWithToolCallNodeTransitionMessageBase",
+    "ScrubbedPreSessionMessageWithToolCallUnionMember3",
     "ScrubbedPreSessionMessageWithToolCallStateTransitionMessageBase",
     "ScrubbedPreSessionMessageWithToolCallInjectedMessageBase",
     "ScrubbedPreSessionMessageWithToolCallSMSMessageBase",
@@ -212,12 +212,18 @@ class MessageWithToolCallToolCallResultMessageBase(BaseModel):
     """Whether the tool call was successful."""
 
 
-class MessageWithToolCallNodeTransitionMessageBase(BaseModel):
+class MessageWithToolCallUnionMember3(BaseModel):
+    created_timestamp: int
+    """Create timestamp of the message"""
+
+    message_id: str
+    """Unique id of the message"""
+
     role: Literal["node_transition"]
     """This is a node transition."""
 
-    created_timestamp: Optional[int] = None
-    """Create timestamp of the message"""
+    edge_id: Optional[str] = None
+    """Id of the edge that this transition followed. Set only on normal transitions."""
 
     former_node_id: Optional[str] = None
     """Former node id"""
@@ -225,8 +231,11 @@ class MessageWithToolCallNodeTransitionMessageBase(BaseModel):
     former_node_name: Optional[str] = None
     """Former node name"""
 
-    message_id: Optional[str] = None
-    """Unique id of the message"""
+    go_back_condition_id: Optional[str] = None
+    """Id of the go-back condition that this transition met.
+
+    Set only on global_go_back transitions.
+    """
 
     new_node_id: Optional[str] = None
     """New node id"""
@@ -313,7 +322,7 @@ MessageWithToolCall: TypeAlias = Union[
     MessageWithToolCallMessageBase,
     MessageWithToolCallToolCallInvocationMessageBase,
     MessageWithToolCallToolCallResultMessageBase,
-    MessageWithToolCallNodeTransitionMessageBase,
+    MessageWithToolCallUnionMember3,
     MessageWithToolCallStateTransitionMessageBase,
     MessageWithToolCallInjectedMessageBase,
     MessageWithToolCallSMSMessageBase,
@@ -418,12 +427,18 @@ class PostSessionMessageWithToolCallToolCallResultMessageBase(BaseModel):
     """Whether the tool call was successful."""
 
 
-class PostSessionMessageWithToolCallNodeTransitionMessageBase(BaseModel):
+class PostSessionMessageWithToolCallUnionMember3(BaseModel):
+    created_timestamp: int
+    """Create timestamp of the message"""
+
+    message_id: str
+    """Unique id of the message"""
+
     role: Literal["node_transition"]
     """This is a node transition."""
 
-    created_timestamp: Optional[int] = None
-    """Create timestamp of the message"""
+    edge_id: Optional[str] = None
+    """Id of the edge that this transition followed. Set only on normal transitions."""
 
     former_node_id: Optional[str] = None
     """Former node id"""
@@ -431,8 +446,11 @@ class PostSessionMessageWithToolCallNodeTransitionMessageBase(BaseModel):
     former_node_name: Optional[str] = None
     """Former node name"""
 
-    message_id: Optional[str] = None
-    """Unique id of the message"""
+    go_back_condition_id: Optional[str] = None
+    """Id of the go-back condition that this transition met.
+
+    Set only on global_go_back transitions.
+    """
 
     new_node_id: Optional[str] = None
     """New node id"""
@@ -519,7 +537,7 @@ PostSessionMessageWithToolCall: TypeAlias = Union[
     PostSessionMessageWithToolCallMessageBase,
     PostSessionMessageWithToolCallToolCallInvocationMessageBase,
     PostSessionMessageWithToolCallToolCallResultMessageBase,
-    PostSessionMessageWithToolCallNodeTransitionMessageBase,
+    PostSessionMessageWithToolCallUnionMember3,
     PostSessionMessageWithToolCallStateTransitionMessageBase,
     PostSessionMessageWithToolCallInjectedMessageBase,
     PostSessionMessageWithToolCallSMSMessageBase,
@@ -624,12 +642,18 @@ class PreSessionMessageWithToolCallToolCallResultMessageBase(BaseModel):
     """Whether the tool call was successful."""
 
 
-class PreSessionMessageWithToolCallNodeTransitionMessageBase(BaseModel):
+class PreSessionMessageWithToolCallUnionMember3(BaseModel):
+    created_timestamp: int
+    """Create timestamp of the message"""
+
+    message_id: str
+    """Unique id of the message"""
+
     role: Literal["node_transition"]
     """This is a node transition."""
 
-    created_timestamp: Optional[int] = None
-    """Create timestamp of the message"""
+    edge_id: Optional[str] = None
+    """Id of the edge that this transition followed. Set only on normal transitions."""
 
     former_node_id: Optional[str] = None
     """Former node id"""
@@ -637,8 +661,11 @@ class PreSessionMessageWithToolCallNodeTransitionMessageBase(BaseModel):
     former_node_name: Optional[str] = None
     """Former node name"""
 
-    message_id: Optional[str] = None
-    """Unique id of the message"""
+    go_back_condition_id: Optional[str] = None
+    """Id of the go-back condition that this transition met.
+
+    Set only on global_go_back transitions.
+    """
 
     new_node_id: Optional[str] = None
     """New node id"""
@@ -725,7 +752,7 @@ PreSessionMessageWithToolCall: TypeAlias = Union[
     PreSessionMessageWithToolCallMessageBase,
     PreSessionMessageWithToolCallToolCallInvocationMessageBase,
     PreSessionMessageWithToolCallToolCallResultMessageBase,
-    PreSessionMessageWithToolCallNodeTransitionMessageBase,
+    PreSessionMessageWithToolCallUnionMember3,
     PreSessionMessageWithToolCallStateTransitionMessageBase,
     PreSessionMessageWithToolCallInjectedMessageBase,
     PreSessionMessageWithToolCallSMSMessageBase,
@@ -830,12 +857,18 @@ class ScrubbedPostSessionMessageWithToolCallToolCallResultMessageBase(BaseModel)
     """Whether the tool call was successful."""
 
 
-class ScrubbedPostSessionMessageWithToolCallNodeTransitionMessageBase(BaseModel):
+class ScrubbedPostSessionMessageWithToolCallUnionMember3(BaseModel):
+    created_timestamp: int
+    """Create timestamp of the message"""
+
+    message_id: str
+    """Unique id of the message"""
+
     role: Literal["node_transition"]
     """This is a node transition."""
 
-    created_timestamp: Optional[int] = None
-    """Create timestamp of the message"""
+    edge_id: Optional[str] = None
+    """Id of the edge that this transition followed. Set only on normal transitions."""
 
     former_node_id: Optional[str] = None
     """Former node id"""
@@ -843,8 +876,11 @@ class ScrubbedPostSessionMessageWithToolCallNodeTransitionMessageBase(BaseModel)
     former_node_name: Optional[str] = None
     """Former node name"""
 
-    message_id: Optional[str] = None
-    """Unique id of the message"""
+    go_back_condition_id: Optional[str] = None
+    """Id of the go-back condition that this transition met.
+
+    Set only on global_go_back transitions.
+    """
 
     new_node_id: Optional[str] = None
     """New node id"""
@@ -931,7 +967,7 @@ ScrubbedPostSessionMessageWithToolCall: TypeAlias = Union[
     ScrubbedPostSessionMessageWithToolCallMessageBase,
     ScrubbedPostSessionMessageWithToolCallToolCallInvocationMessageBase,
     ScrubbedPostSessionMessageWithToolCallToolCallResultMessageBase,
-    ScrubbedPostSessionMessageWithToolCallNodeTransitionMessageBase,
+    ScrubbedPostSessionMessageWithToolCallUnionMember3,
     ScrubbedPostSessionMessageWithToolCallStateTransitionMessageBase,
     ScrubbedPostSessionMessageWithToolCallInjectedMessageBase,
     ScrubbedPostSessionMessageWithToolCallSMSMessageBase,
@@ -1036,12 +1072,18 @@ class ScrubbedPreSessionMessageWithToolCallToolCallResultMessageBase(BaseModel):
     """Whether the tool call was successful."""
 
 
-class ScrubbedPreSessionMessageWithToolCallNodeTransitionMessageBase(BaseModel):
+class ScrubbedPreSessionMessageWithToolCallUnionMember3(BaseModel):
+    created_timestamp: int
+    """Create timestamp of the message"""
+
+    message_id: str
+    """Unique id of the message"""
+
     role: Literal["node_transition"]
     """This is a node transition."""
 
-    created_timestamp: Optional[int] = None
-    """Create timestamp of the message"""
+    edge_id: Optional[str] = None
+    """Id of the edge that this transition followed. Set only on normal transitions."""
 
     former_node_id: Optional[str] = None
     """Former node id"""
@@ -1049,8 +1091,11 @@ class ScrubbedPreSessionMessageWithToolCallNodeTransitionMessageBase(BaseModel):
     former_node_name: Optional[str] = None
     """Former node name"""
 
-    message_id: Optional[str] = None
-    """Unique id of the message"""
+    go_back_condition_id: Optional[str] = None
+    """Id of the go-back condition that this transition met.
+
+    Set only on global_go_back transitions.
+    """
 
     new_node_id: Optional[str] = None
     """New node id"""
@@ -1137,7 +1182,7 @@ ScrubbedPreSessionMessageWithToolCall: TypeAlias = Union[
     ScrubbedPreSessionMessageWithToolCallMessageBase,
     ScrubbedPreSessionMessageWithToolCallToolCallInvocationMessageBase,
     ScrubbedPreSessionMessageWithToolCallToolCallResultMessageBase,
-    ScrubbedPreSessionMessageWithToolCallNodeTransitionMessageBase,
+    ScrubbedPreSessionMessageWithToolCallUnionMember3,
     ScrubbedPreSessionMessageWithToolCallStateTransitionMessageBase,
     ScrubbedPreSessionMessageWithToolCallInjectedMessageBase,
     ScrubbedPreSessionMessageWithToolCallSMSMessageBase,

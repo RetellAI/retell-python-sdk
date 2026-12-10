@@ -13,7 +13,7 @@ __all__ = [
     "MessageMessageBaseMultimedia",
     "MessageToolCallInvocationMessageBase",
     "MessageToolCallResultMessageBase",
-    "MessageNodeTransitionMessageBase",
+    "MessageUnionMember3",
     "MessageStateTransitionMessageBase",
     "MessageInjectedMessageBase",
     "MessageSMSMessageBase",
@@ -119,12 +119,18 @@ class MessageToolCallResultMessageBase(BaseModel):
     """Whether the tool call was successful."""
 
 
-class MessageNodeTransitionMessageBase(BaseModel):
+class MessageUnionMember3(BaseModel):
+    created_timestamp: int
+    """Create timestamp of the message"""
+
+    message_id: str
+    """Unique id of the message"""
+
     role: Literal["node_transition"]
     """This is a node transition."""
 
-    created_timestamp: Optional[int] = None
-    """Create timestamp of the message"""
+    edge_id: Optional[str] = None
+    """Id of the edge that this transition followed. Set only on normal transitions."""
 
     former_node_id: Optional[str] = None
     """Former node id"""
@@ -132,8 +138,11 @@ class MessageNodeTransitionMessageBase(BaseModel):
     former_node_name: Optional[str] = None
     """Former node name"""
 
-    message_id: Optional[str] = None
-    """Unique id of the message"""
+    go_back_condition_id: Optional[str] = None
+    """Id of the go-back condition that this transition met.
+
+    Set only on global_go_back transitions.
+    """
 
     new_node_id: Optional[str] = None
     """New node id"""
@@ -220,7 +229,7 @@ Message: TypeAlias = Union[
     MessageMessageBase,
     MessageToolCallInvocationMessageBase,
     MessageToolCallResultMessageBase,
-    MessageNodeTransitionMessageBase,
+    MessageUnionMember3,
     MessageStateTransitionMessageBase,
     MessageInjectedMessageBase,
     MessageSMSMessageBase,
