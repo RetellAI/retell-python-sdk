@@ -655,6 +655,15 @@ class PostSessionTranscriptWithToolCallNodeTransitionUtterance(BaseModel):
     role: Literal["node_transition"]
     """This is result of a node transition"""
 
+    edge_id: Optional[str] = None
+    """Id of the edge that this transition followed. Set only on normal transitions."""
+
+    go_back_condition_id: Optional[str] = None
+    """Id of the go-back condition that this transition met.
+
+    Set only on global_go_back transitions.
+    """
+
     transition_type: Optional[Literal["global", "global_go_back", "interrupt_go_back", "normal"]] = None
     """How this node was reached.
 
@@ -935,6 +944,15 @@ class PreSessionTranscriptWithToolCallNodeTransitionUtterance(BaseModel):
 
     role: Literal["node_transition"]
     """This is result of a node transition"""
+
+    edge_id: Optional[str] = None
+    """Id of the edge that this transition followed. Set only on normal transitions."""
+
+    go_back_condition_id: Optional[str] = None
+    """Id of the go-back condition that this transition met.
+
+    Set only on global_go_back transitions.
+    """
 
     transition_type: Optional[Literal["global", "global_go_back", "interrupt_go_back", "normal"]] = None
     """How this node was reached.
@@ -1217,6 +1235,15 @@ class ScrubbedPostSessionTranscriptWithToolCallNodeTransitionUtterance(BaseModel
     role: Literal["node_transition"]
     """This is result of a node transition"""
 
+    edge_id: Optional[str] = None
+    """Id of the edge that this transition followed. Set only on normal transitions."""
+
+    go_back_condition_id: Optional[str] = None
+    """Id of the go-back condition that this transition met.
+
+    Set only on global_go_back transitions.
+    """
+
     transition_type: Optional[Literal["global", "global_go_back", "interrupt_go_back", "normal"]] = None
     """How this node was reached.
 
@@ -1498,6 +1525,15 @@ class ScrubbedPreSessionTranscriptWithToolCallNodeTransitionUtterance(BaseModel)
     role: Literal["node_transition"]
     """This is result of a node transition"""
 
+    edge_id: Optional[str] = None
+    """Id of the edge that this transition followed. Set only on normal transitions."""
+
+    go_back_condition_id: Optional[str] = None
+    """Id of the go-back condition that this transition met.
+
+    Set only on global_go_back transitions.
+    """
+
     transition_type: Optional[Literal["global", "global_go_back", "interrupt_go_back", "normal"]] = None
     """How this node was reached.
 
@@ -1776,6 +1812,15 @@ class ScrubbedTranscriptWithToolCallNodeTransitionUtterance(BaseModel):
 
     role: Literal["node_transition"]
     """This is result of a node transition"""
+
+    edge_id: Optional[str] = None
+    """Id of the edge that this transition followed. Set only on normal transitions."""
+
+    go_back_condition_id: Optional[str] = None
+    """Id of the go-back condition that this transition met.
+
+    Set only on global_go_back transitions.
+    """
 
     transition_type: Optional[Literal["global", "global_go_back", "interrupt_go_back", "normal"]] = None
     """How this node was reached.
@@ -2152,6 +2197,15 @@ class TranscriptWithToolCallNodeTransitionUtterance(BaseModel):
 
     role: Literal["node_transition"]
     """This is result of a node transition"""
+
+    edge_id: Optional[str] = None
+    """Id of the edge that this transition followed. Set only on normal transitions."""
+
+    go_back_condition_id: Optional[str] = None
+    """Id of the go-back condition that this transition met.
+
+    Set only on global_go_back transitions.
+    """
 
     transition_type: Optional[Literal["global", "global_go_back", "interrupt_go_back", "normal"]] = None
     """How this node was reached.
