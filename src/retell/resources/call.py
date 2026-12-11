@@ -129,9 +129,7 @@ class CallResource(SyncAPIResource):
           data_storage_setting: Data storage setting for this call. Overrides the agent's default setting.
               "everything" stores all data, "everything_except_pii" excludes PII when
               possible, "basic_attributes_only" stores only metadata. Cannot be downgraded
-              from more restrictive to less restrictive settings. Applies to linked transfer
-              sub-calls as well; completed sub-calls are cleaned immediately, and active
-              sub-calls use the updated setting when they finish.
+              from more restrictive to less restrictive settings.
 
           metadata: An arbitrary object for storage purpose only. You can put anything here like
               your internal customer id associated with the call. Not used for processing. You
@@ -870,9 +868,7 @@ class AsyncCallResource(AsyncAPIResource):
           data_storage_setting: Data storage setting for this call. Overrides the agent's default setting.
               "everything" stores all data, "everything_except_pii" excludes PII when
               possible, "basic_attributes_only" stores only metadata. Cannot be downgraded
-              from more restrictive to less restrictive settings. Applies to linked transfer
-              sub-calls as well; completed sub-calls are cleaned immediately, and active
-              sub-calls use the updated setting when they finish.
+              from more restrictive to less restrictive settings.
 
           metadata: An arbitrary object for storage purpose only. You can put anything here like
               your internal customer id associated with the call. Not used for processing. You

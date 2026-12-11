@@ -25,9 +25,7 @@ class CallUpdateParams(TypedDict, total=False):
     Overrides the agent's default setting. "everything" stores all data,
     "everything_except_pii" excludes PII when possible, "basic_attributes_only"
     stores only metadata. Cannot be downgraded from more restrictive to less
-    restrictive settings. Applies to linked transfer sub-calls as well; completed
-    sub-calls are cleaned immediately, and active sub-calls use the updated setting
-    when they finish.
+    restrictive settings.
     """
 
     metadata: object
