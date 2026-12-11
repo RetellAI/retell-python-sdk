@@ -145,14 +145,23 @@ class CallCostProductCost(BaseModel):
     """Product name that has a cost associated with it."""
 
     is_transfer_leg_cost: Optional[bool] = None
-    """True if this cost item is for a transfer segment."""
+    """True if this cost item uses transfer-leg telephony pricing."""
+
+    sub_call_id: Optional[str] = None
+    """ID of the child call that incurred this cost.
+
+    Omitted for the parent call's own usage.
+    """
 
     unit_price: Optional[float] = None
     """Unit price of the product in cents per second."""
 
 
 class CallCost(BaseModel):
-    """Cost of the call, including all the products and their costs and discount."""
+    """Cost of the call, including all the products and their costs and discount.
+
+    A parent's cost includes its sub-calls; a sub-call's cost is its own usage breakdown and must not be added to the parent again.
+    """
 
     combined_cost: float
     """Combined cost of all individual costs in cents"""
@@ -2335,7 +2344,11 @@ class WebCallResponse(BaseModel):
     """
 
     call_cost: Optional[CallCost] = None
-    """Cost of the call, including all the products and their costs and discount."""
+    """Cost of the call, including all the products and their costs and discount.
+
+    A parent's cost includes its sub-calls; a sub-call's cost is its own usage
+    breakdown and must not be added to the parent again.
+    """
 
     collected_dynamic_variables: Optional[Dict[str, str]] = None
     """Dynamic variables collected from the call. Only available after the call ends."""
