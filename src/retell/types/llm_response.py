@@ -453,12 +453,7 @@ class GeneralToolTransferCallToolTransferOptionTransferOptionWarmTransfer(BaseMo
     """
 
     opt_out_human_detection: Optional[bool] = None
-    """If true, immediately delivers the private handoff and bridges.
-
-    If false, waits for the recipient to speak, screens for a person, voicemail, or
-    IVR, and delivers the handoff only after a person asks to continue. Defaults to
-    false.
-    """
+    """If true, skips human detection during the transfer. Defaults to false."""
 
     private_handoff_option: Optional[
         GeneralToolTransferCallToolTransferOptionTransferOptionWarmTransferPrivateHandoffOption
@@ -2295,12 +2290,7 @@ class StateToolTransferCallToolTransferOptionTransferOptionWarmTransfer(BaseMode
     """
 
     opt_out_human_detection: Optional[bool] = None
-    """If true, immediately delivers the private handoff and bridges.
-
-    If false, waits for the recipient to speak, screens for a person, voicemail, or
-    IVR, and delivers the handoff only after a person asks to continue. Defaults to
-    false.
-    """
+    """If true, skips human detection during the transfer. Defaults to false."""
 
     private_handoff_option: Optional[
         StateToolTransferCallToolTransferOptionTransferOptionWarmTransferPrivateHandoffOption
