@@ -3521,9 +3521,11 @@ class ComponentNodeSubagentNodeToolTransferCallToolTransferOptionTransferOptionW
     """
 
     opt_out_human_detection: bool
-    """If set to true, will not perform human detection for the transfer.
+    """If true, immediately delivers the private handoff and bridges.
 
-    Default to false.
+    If false, waits for the recipient to speak, screens for a person, voicemail, or
+    IVR, and delivers the handoff only after a person asks to continue. Defaults to
+    false.
     """
 
     private_handoff_option: (
@@ -6957,9 +6959,11 @@ class ComponentNodeTransferCallNodeTransferOptionTransferOptionWarmTransfer(Type
     """
 
     opt_out_human_detection: bool
-    """If set to true, will not perform human detection for the transfer.
+    """If true, immediately delivers the private handoff and bridges.
 
-    Default to false.
+    If false, waits for the recipient to speak, screens for a person, voicemail, or
+    IVR, and delivers the handoff only after a person asks to continue. Defaults to
+    false.
     """
 
     private_handoff_option: ComponentNodeTransferCallNodeTransferOptionTransferOptionWarmTransferPrivateHandoffOption
@@ -14560,9 +14564,11 @@ class NodeSubagentNodeToolTransferCallToolTransferOptionTransferOptionWarmTransf
     """
 
     opt_out_human_detection: bool
-    """If set to true, will not perform human detection for the transfer.
+    """If true, immediately delivers the private handoff and bridges.
 
-    Default to false.
+    If false, waits for the recipient to speak, screens for a person, voicemail, or
+    IVR, and delivers the handoff only after a person asks to continue. Defaults to
+    false.
     """
 
     private_handoff_option: (
@@ -17955,9 +17961,11 @@ class NodeTransferCallNodeTransferOptionTransferOptionWarmTransfer(TypedDict, to
     """
 
     opt_out_human_detection: bool
-    """If set to true, will not perform human detection for the transfer.
+    """If true, immediately delivers the private handoff and bridges.
 
-    Default to false.
+    If false, waits for the recipient to speak, screens for a person, voicemail, or
+    IVR, and delivers the handoff only after a person asks to continue. Defaults to
+    false.
     """
 
     private_handoff_option: NodeTransferCallNodeTransferOptionTransferOptionWarmTransferPrivateHandoffOption
