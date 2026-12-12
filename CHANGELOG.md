@@ -1,5 +1,15 @@
 # Changelog
 
+## [6.2.29](https://github.com/RetellAI/retell-python-sdk/compare/v6.2.28...v6.2.29) (2026-12-12)
+
+
+### Bug Fixes
+
+* **api:** Add gpt-6.3-astra as an allowed model value. ([3b6be5a](https://github.com/RetellAI/retell-python-sdk/commit/3b6be5ab085bc265c3b06d5060e3fca9fd23d041))
+* **api:** Add sub_call_id to call cost entries, giving the child call ID for sub-call costs. ([087c1d1](https://github.com/RetellAI/retell-python-sdk/commit/087c1d1b6e630685453264e00d34ef1921cd66fc))
+* **api:** Apply data_storage_setting to linked transfer sub-calls in call update requests. ([087c1d1](https://github.com/RetellAI/retell-python-sdk/commit/087c1d1b6e630685453264e00d34ef1921cd66fc))
+* **api:** Remove sub_call_id from product cost items in call cost data. ([f8b9578](https://github.com/RetellAI/retell-python-sdk/commit/f8b95785120df05bccc714ff683867e8deec2f41))
+
 ## [6.2.28](https://github.com/RetellAI/retell-python-sdk/compare/v6.2.27...v6.2.28) (2026-12-10)
 
 ### Highlights
