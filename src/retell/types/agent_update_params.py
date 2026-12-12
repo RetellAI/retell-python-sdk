@@ -520,6 +520,7 @@ class AgentUpdateParams(TypedDict, total=False):
             "gpt-5.5",
             "gpt-5.6-terra",
             "gpt-5.6-luna",
+            "gpt-6.3-astra",
             "gpt-6.2-astra",
             "gpt-6.2-sol",
             "gpt-6-astra",
