@@ -78,11 +78,11 @@ class AppResource(SyncAPIResource):
         """
         Create an App: the connection to one external system (a CRM, calendar, support
         desk, and so on), holding its credentials and settings. Providers with
-        caller-managed credentials accept auth_config. Providers using OAuth must omit
-        auth_config and be authorized through connect-app. Providers supporting both
-        methods, such as Cal.com, also accept caller-managed API keys. Credentials are
-        stored encrypted and never returned. Up to 20 apps per provider by default,
-        unless a custom limit is configured for the organization.
+        caller-managed credentials accept auth_config. Providers using redirect-based
+        OAuth must omit auth_config and be authorized through connect-app. Providers
+        supporting both methods, such as Cal.com, also accept caller-managed API keys.
+        Credentials are stored encrypted and never returned. Up to 20 apps per provider
+        by default, unless a custom limit is configured for the organization.
 
         Args:
           provider: Provider name. Must be valid for the App's type; the supported providers per
@@ -90,8 +90,8 @@ class AppResource(SyncAPIResource):
 
           type: App integration category.
 
-          auth_config: Caller-managed credentials. Providers using the OAuth callback reject
-              auth_config and must be authorized through connect-app.
+          auth_config: Caller-managed credentials or connection settings. Providers using the OAuth
+              callback reject auth_config and must be authorized through connect-app.
 
           name: Display name.
 
@@ -158,8 +158,8 @@ class AppResource(SyncAPIResource):
         continue to accept those credentials.
 
         Args:
-          auth_config: Caller-managed credentials. Providers using the OAuth callback reject
-              auth_config and must be authorized through connect-app.
+          auth_config: Caller-managed credentials or connection settings. Providers using the OAuth
+              callback reject auth_config and must be authorized through connect-app.
 
           tenant_id: Sub-account id, for providers that scope requests by a sub-account id on a
               shared host.
@@ -603,11 +603,11 @@ class AsyncAppResource(AsyncAPIResource):
         """
         Create an App: the connection to one external system (a CRM, calendar, support
         desk, and so on), holding its credentials and settings. Providers with
-        caller-managed credentials accept auth_config. Providers using OAuth must omit
-        auth_config and be authorized through connect-app. Providers supporting both
-        methods, such as Cal.com, also accept caller-managed API keys. Credentials are
-        stored encrypted and never returned. Up to 20 apps per provider by default,
-        unless a custom limit is configured for the organization.
+        caller-managed credentials accept auth_config. Providers using redirect-based
+        OAuth must omit auth_config and be authorized through connect-app. Providers
+        supporting both methods, such as Cal.com, also accept caller-managed API keys.
+        Credentials are stored encrypted and never returned. Up to 20 apps per provider
+        by default, unless a custom limit is configured for the organization.
 
         Args:
           provider: Provider name. Must be valid for the App's type; the supported providers per
@@ -615,8 +615,8 @@ class AsyncAppResource(AsyncAPIResource):
 
           type: App integration category.
 
-          auth_config: Caller-managed credentials. Providers using the OAuth callback reject
-              auth_config and must be authorized through connect-app.
+          auth_config: Caller-managed credentials or connection settings. Providers using the OAuth
+              callback reject auth_config and must be authorized through connect-app.
 
           name: Display name.
 
@@ -683,8 +683,8 @@ class AsyncAppResource(AsyncAPIResource):
         continue to accept those credentials.
 
         Args:
-          auth_config: Caller-managed credentials. Providers using the OAuth callback reject
-              auth_config and must be authorized through connect-app.
+          auth_config: Caller-managed credentials or connection settings. Providers using the OAuth
+              callback reject auth_config and must be authorized through connect-app.
 
           tenant_id: Sub-account id, for providers that scope requests by a sub-account id on a
               shared host.

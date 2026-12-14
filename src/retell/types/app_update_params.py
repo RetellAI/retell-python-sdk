@@ -19,7 +19,7 @@ __all__ = [
 
 class AppUpdateParams(TypedDict, total=False):
     auth_config: AuthConfig
-    """Caller-managed credentials.
+    """Caller-managed credentials or connection settings.
 
     Providers using the OAuth callback reject auth_config and must be authorized
     through connect-app.
