@@ -250,10 +250,12 @@ class PhoneNumberResource(SyncAPIResource):
           auth_username: The username used for authentication for the SIP trunk to update for the phone
               number.
 
-          codecs: SIP codec preferences for custom phone numbers only, used for inbound and
-              outbound gateway calls. Retell-managed Twilio and Telnyx phone numbers do not
-              support this setting. An empty list uses the gateway's default codecs. Codec
-              names are extensible and are not limited to the examples.
+          codecs: SIP codec preferences for custom phone numbers and enterprise Bandwidth phone
+              numbers, used for inbound and outbound gateway calls. Include AMR-WB first to
+              prefer HD Voice, with standard codecs after it for fallback. Retell-managed
+              Twilio and Telnyx phone numbers do not support this setting. An empty list uses
+              the gateway's default codecs. Codec names are extensible and are not limited to
+              the examples.
 
           fallback_number: When inbound call concurrency is reached and a slot does not free up after
               extended ringing, the call will fall back to this number. Can be either a Retell
@@ -480,10 +482,12 @@ class PhoneNumberResource(SyncAPIResource):
           allowed_outbound_country_list: List of ISO 3166-1 alpha-2 country codes to which outbound calls are allowed. If
               not set or empty, calls to all countries are allowed.
 
-          codecs: SIP codec preferences for custom phone numbers only, used for inbound and
-              outbound gateway calls. Retell-managed Twilio and Telnyx phone numbers do not
-              support this setting. An empty list uses the gateway's default codecs. Codec
-              names are extensible and are not limited to the examples.
+          codecs: SIP codec preferences for custom phone numbers and enterprise Bandwidth phone
+              numbers, used for inbound and outbound gateway calls. Include AMR-WB first to
+              prefer HD Voice, with standard codecs after it for fallback. Retell-managed
+              Twilio and Telnyx phone numbers do not support this setting. An empty list uses
+              the gateway's default codecs. Codec names are extensible and are not limited to
+              the examples.
 
           ignore_e164_validation: If true, E.164 validation for phone_number is skipped. This is useful for
               internal pseudo numbers when using custom telephony. If omitted, default is
@@ -827,10 +831,12 @@ class AsyncPhoneNumberResource(AsyncAPIResource):
           auth_username: The username used for authentication for the SIP trunk to update for the phone
               number.
 
-          codecs: SIP codec preferences for custom phone numbers only, used for inbound and
-              outbound gateway calls. Retell-managed Twilio and Telnyx phone numbers do not
-              support this setting. An empty list uses the gateway's default codecs. Codec
-              names are extensible and are not limited to the examples.
+          codecs: SIP codec preferences for custom phone numbers and enterprise Bandwidth phone
+              numbers, used for inbound and outbound gateway calls. Include AMR-WB first to
+              prefer HD Voice, with standard codecs after it for fallback. Retell-managed
+              Twilio and Telnyx phone numbers do not support this setting. An empty list uses
+              the gateway's default codecs. Codec names are extensible and are not limited to
+              the examples.
 
           fallback_number: When inbound call concurrency is reached and a slot does not free up after
               extended ringing, the call will fall back to this number. Can be either a Retell
@@ -1057,10 +1063,12 @@ class AsyncPhoneNumberResource(AsyncAPIResource):
           allowed_outbound_country_list: List of ISO 3166-1 alpha-2 country codes to which outbound calls are allowed. If
               not set or empty, calls to all countries are allowed.
 
-          codecs: SIP codec preferences for custom phone numbers only, used for inbound and
-              outbound gateway calls. Retell-managed Twilio and Telnyx phone numbers do not
-              support this setting. An empty list uses the gateway's default codecs. Codec
-              names are extensible and are not limited to the examples.
+          codecs: SIP codec preferences for custom phone numbers and enterprise Bandwidth phone
+              numbers, used for inbound and outbound gateway calls. Include AMR-WB first to
+              prefer HD Voice, with standard codecs after it for fallback. Retell-managed
+              Twilio and Telnyx phone numbers do not support this setting. An empty list uses
+              the gateway's default codecs. Codec names are extensible and are not limited to
+              the examples.
 
           ignore_e164_validation: If true, E.164 validation for phone_number is skipped. This is useful for
               internal pseudo numbers when using custom telephony. If omitted, default is
