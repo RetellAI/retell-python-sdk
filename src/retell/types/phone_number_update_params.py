@@ -37,10 +37,12 @@ class PhoneNumberUpdateParams(TypedDict, total=False):
 
     codecs: SequenceNotStr[str]
     """
-    SIP codec preferences for custom phone numbers only, used for inbound and
-    outbound gateway calls. Retell-managed Twilio and Telnyx phone numbers do not
-    support this setting. An empty list uses the gateway's default codecs. Codec
-    names are extensible and are not limited to the examples.
+    SIP codec preferences for custom phone numbers and enterprise Bandwidth phone
+    numbers, used for inbound and outbound gateway calls. Include AMR-WB first to
+    prefer HD Voice, with standard codecs after it for fallback. Retell-managed
+    Twilio and Telnyx phone numbers do not support this setting. An empty list uses
+    the gateway's default codecs. Codec names are extensible and are not limited to
+    the examples.
     """
 
     fallback_number: Optional[str]

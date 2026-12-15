@@ -1073,6 +1073,12 @@ class ItemV3PhoneCallResponse(BaseModel):
     Available after call ends.
     """
 
+    hd_voice: Optional[bool] = None
+    """Whether the initial SIP negotiation selected AMR-WB for this phone call.
+
+    Populated after media setup.
+    """
+
     knowledge_base_retrieved_contents_url: Optional[str] = None
     """URL to the knowledge base retrieved contents of the call.
 
