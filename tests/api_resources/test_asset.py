@@ -27,6 +27,15 @@ class TestAsset:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
+    def test_method_create_with_all_params(self, client: Retell) -> None:
+        asset = client.asset.create(
+            file=b"Example data",
+            idempotency_key="idempotency_key",
+        )
+        assert_matches_type(AssetCreateResponse, asset, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
     def test_raw_response_create(self, client: Retell) -> None:
         response = client.asset.with_raw_response.create(
             file=b"Example data",
@@ -62,6 +71,15 @@ class TestAsyncAsset:
     async def test_method_create(self, async_client: AsyncRetell) -> None:
         asset = await async_client.asset.create(
             file=b"Example data",
+        )
+        assert_matches_type(AssetCreateResponse, asset, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_create_with_all_params(self, async_client: AsyncRetell) -> None:
+        asset = await async_client.asset.create(
+            file=b"Example data",
+            idempotency_key="idempotency_key",
         )
         assert_matches_type(AssetCreateResponse, asset, path=["response"])
 
