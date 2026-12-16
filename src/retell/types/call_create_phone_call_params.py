@@ -100,6 +100,65 @@ __all__ = [
     "AgentOverrideConversationFlowModelConfigDuplexModelConfigBackupBackupModelRef",
     "AgentOverrideConversationFlowModelConfigDuplexModelConfigPrimary",
     "AgentOverrideRetellLlm",
+    "AgentOverrideRetellLlmGeneralTool",
+    "AgentOverrideRetellLlmGeneralToolEscalateChatTool",
+    "AgentOverrideRetellLlmGeneralToolEscalateChatToolDestination",
+    "AgentOverrideRetellLlmGeneralToolEscalateChatToolDestinationDestination",
+    "AgentOverrideRetellLlmGeneralToolEscalateChatToolDestinationDestinationParameters",
+    "AgentOverrideRetellLlmGeneralToolEscalateChatToolHandoffMessage",
+    "AgentOverrideRetellLlmGeneralToolEscalateChatToolHandoffMessageNodeInstructionPrompt",
+    "AgentOverrideRetellLlmGeneralToolEscalateChatToolHandoffMessageNodeInstructionStaticText",
+    "AgentOverrideRetellLlmGeneralToolEndCallTool",
+    "AgentOverrideRetellLlmGeneralToolTransferCallTool",
+    "AgentOverrideRetellLlmGeneralToolTransferCallToolTransferDestination",
+    "AgentOverrideRetellLlmGeneralToolTransferCallToolTransferDestinationTransferDestinationPredefined",
+    "AgentOverrideRetellLlmGeneralToolTransferCallToolTransferDestinationTransferDestinationInferred",
+    "AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOption",
+    "AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionColdTransfer",
+    "AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionWarmTransfer",
+    "AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionWarmTransferIvrOption",
+    "AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionWarmTransferPrivateHandoffOption",
+    "AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionWarmTransferPrivateHandoffOptionWarmTransferPrompt",
+    "AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionWarmTransferPrivateHandoffOptionWarmTransferStaticMessage",
+    "AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionWarmTransferPublicHandoffOption",
+    "AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionWarmTransferPublicHandoffOptionWarmTransferPrompt",
+    "AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionWarmTransferPublicHandoffOptionWarmTransferStaticMessage",
+    "AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionAgenticWarmTransfer",
+    "AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionAgenticWarmTransferAgenticTransferConfig",
+    "AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionAgenticWarmTransferAgenticTransferConfigTransferAgent",
+    "AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionAgenticWarmTransferPublicHandoffOption",
+    "AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionAgenticWarmTransferPublicHandoffOptionWarmTransferPrompt",
+    "AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionAgenticWarmTransferPublicHandoffOptionWarmTransferStaticMessage",
+    "AgentOverrideRetellLlmGeneralToolAgentSwapTool",
+    "AgentOverrideRetellLlmGeneralToolPressDigitTool",
+    "AgentOverrideRetellLlmGeneralToolSendSMSTool",
+    "AgentOverrideRetellLlmGeneralToolSendSMSToolSMSContent",
+    "AgentOverrideRetellLlmGeneralToolSendSMSToolSMSContentSMSContentPredefined",
+    "AgentOverrideRetellLlmGeneralToolSendSMSToolSMSContentSMSContentInferred",
+    "AgentOverrideRetellLlmGeneralToolSendSMSToolSMSContentSMSContentTemplate",
+    "AgentOverrideRetellLlmGeneralToolSendSMSToolSMSDestination",
+    "AgentOverrideRetellLlmGeneralToolSendSMSToolSMSDestinationDestinationCustomerNumber",
+    "AgentOverrideRetellLlmGeneralToolSendSMSToolSMSDestinationDestinationPhoneNumber",
+    "AgentOverrideRetellLlmGeneralToolSendSMSToolSMSSender",
+    "AgentOverrideRetellLlmGeneralToolSendSMSToolSMSSenderSenderCurrentNumber",
+    "AgentOverrideRetellLlmGeneralToolSendSMSToolSMSSenderSenderRetellLongCode",
+    "AgentOverrideRetellLlmGeneralToolCustomTool",
+    "AgentOverrideRetellLlmGeneralToolCustomToolParameters",
+    "AgentOverrideRetellLlmGeneralToolCodeTool",
+    "AgentOverrideRetellLlmGeneralToolExtractDynamicVariableTool",
+    "AgentOverrideRetellLlmGeneralToolExtractDynamicVariableToolVariable",
+    "AgentOverrideRetellLlmGeneralToolExtractDynamicVariableToolVariableStringAnalysisData",
+    "AgentOverrideRetellLlmGeneralToolExtractDynamicVariableToolVariableEnumAnalysisData",
+    "AgentOverrideRetellLlmGeneralToolExtractDynamicVariableToolVariableBooleanAnalysisData",
+    "AgentOverrideRetellLlmGeneralToolExtractDynamicVariableToolVariableNumberAnalysisData",
+    "AgentOverrideRetellLlmGeneralToolBridgeTransferTool",
+    "AgentOverrideRetellLlmGeneralToolCancelTransferTool",
+    "AgentOverrideRetellLlmGeneralToolMcpTool",
+    "AgentOverrideRetellLlmGeneralToolAppTool",
+    "AgentOverrideRetellLlmGeneralToolAppToolOutputSelection",
+    "AgentOverrideRetellLlmGeneralToolAppToolOutputSelectionUnionMember0",
+    "AgentOverrideRetellLlmGeneralToolAppToolOutputSelectionUnionMember1",
+    "AgentOverrideRetellLlmGeneralToolAppToolParameter",
     "AgentOverrideRetellLlmKBConfig",
     "AgentOverrideRetellLlmModelConfig",
     "AgentOverrideRetellLlmModelConfigCascadingModelConfig",
@@ -1905,7 +1964,15 @@ class AgentOverrideAgent(TypedDict, total=False):
     """
 
     ambient_sound: Optional[
-        Literal["coffee-shop", "convention-hall", "summer-outdoor", "mountain-outdoor", "static-noise", "call-center"]
+        Literal[
+            "coffee-shop",
+            "convention-hall",
+            "summer-outdoor",
+            "mountain-outdoor",
+            "static-noise",
+            "call-center",
+            "custom",
+        ]
     ]
     """
     If set, will add ambient environment sound to the call to make experience more
@@ -1924,7 +1991,8 @@ class AgentOverrideAgent(TypedDict, total=False):
       [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/static-noise.wav)
     - `call-center`: Call center work noise.
       [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/call-center.wav)
-      Set to `null` to remove ambient sound from this agent.
+    - `custom`: Uploaded audio selected by `custom_ambient_sound_asset_id`, looped
+      for the call. Set to `null` to remove ambient sound from this agent.
     """
 
     ambient_sound_volume: float
@@ -1983,6 +2051,15 @@ class AgentOverrideAgent(TypedDict, total=False):
     empty object has no effect. Set a flag to false to disable it. The configuration
     cannot be cleared. Existing agents without this configuration have both
     disabled.
+    """
+
+    custom_ambient_sound_asset_id: Optional[str]
+    """Asset ID of the uploaded background audio.
+
+    Required when `ambient_sound` is `custom`. Must reference an audio asset owned
+    by the organization, uploaded through create-asset. Omitted fields preserve the
+    existing selection. Switching to a preset or setting `ambient_sound` to null
+    clears this reference.
     """
 
     custom_stt_config: Optional[AgentOverrideAgentCustomSttConfig]
@@ -2944,6 +3021,1441 @@ class AgentOverrideConversationFlow(TypedDict, total=False):
     """Who starts the conversation - user or agent."""
 
 
+class AgentOverrideRetellLlmGeneralToolEscalateChatToolDestinationDestinationParameters(TypedDict, total=False):
+    """
+    Customer-defined fields nested in args on chat_transfer_requested events, in the same format as custom function parameters. A property with const is sent as that fixed value, with dynamic variables such as {{customer_id}} resolved. Any other property is inferred by the LLM from its description.
+    """
+
+    properties: Required[object]
+    """
+    The value of properties is an object, where each key is the name of a property
+    and each value is a schema used to validate that property.
+    """
+
+    type: Required[Literal["object"]]
+    """Type must be "object" for a JSON Schema object."""
+
+    additional_properties: Annotated[bool, PropertyInfo(alias="additionalProperties")]
+    """
+    On an integration function's response schema, false means the output fields are
+    fixed to properties and no others can be added.
+    """
+
+    required: SequenceNotStr[str]
+    """List of names of required property when generating this parameter.
+
+    LLM will do its best to generate the required properties in its function
+    arguments. Property must exist in properties.
+    """
+
+
+class AgentOverrideRetellLlmGeneralToolEscalateChatToolDestinationDestination(TypedDict, total=False):
+    method: Required[Literal["POST", "PUT"]]
+
+    url: Required[str]
+    """Customer webhook URL for transfer requests and forwarded SMS messages."""
+
+    headers: Dict[str, str]
+
+    max_retry: int
+
+    parameters: AgentOverrideRetellLlmGeneralToolEscalateChatToolDestinationDestinationParameters
+    """
+    Customer-defined fields nested in args on chat_transfer_requested events, in the
+    same format as custom function parameters. A property with const is sent as that
+    fixed value, with dynamic variables such as {{customer_id}} resolved. Any other
+    property is inferred by the LLM from its description.
+    """
+
+    query_params: Dict[str, str]
+
+    timeout_ms: int
+
+
+class AgentOverrideRetellLlmGeneralToolEscalateChatToolDestination(TypedDict, total=False):
+    destination: Required[AgentOverrideRetellLlmGeneralToolEscalateChatToolDestinationDestination]
+
+    type: Required[Literal["webhook"]]
+
+
+class AgentOverrideRetellLlmGeneralToolEscalateChatToolHandoffMessageNodeInstructionPrompt(TypedDict, total=False):
+    text: Required[str]
+    """The prompt text for the instruction"""
+
+    type: Required[Literal["prompt"]]
+    """Type of instruction"""
+
+
+class AgentOverrideRetellLlmGeneralToolEscalateChatToolHandoffMessageNodeInstructionStaticText(TypedDict, total=False):
+    text: Required[str]
+    """The static text for the instruction"""
+
+    type: Required[Literal["static_text"]]
+    """Type of instruction"""
+
+
+AgentOverrideRetellLlmGeneralToolEscalateChatToolHandoffMessage: TypeAlias = Union[
+    AgentOverrideRetellLlmGeneralToolEscalateChatToolHandoffMessageNodeInstructionPrompt,
+    AgentOverrideRetellLlmGeneralToolEscalateChatToolHandoffMessageNodeInstructionStaticText,
+]
+
+
+class AgentOverrideRetellLlmGeneralToolEscalateChatTool(TypedDict, total=False):
+    destination: Required[AgentOverrideRetellLlmGeneralToolEscalateChatToolDestination]
+
+    handoff_message: Required[AgentOverrideRetellLlmGeneralToolEscalateChatToolHandoffMessage]
+    """
+    What the agent says once the destination webhook returns a 2xx response, right
+    before the human takes over.
+    """
+
+    name: Required[str]
+
+    type: Required[Literal["escalate_chat"]]
+
+    description: str
+
+
+class AgentOverrideRetellLlmGeneralToolEndCallTool(TypedDict, total=False):
+    name: Required[str]
+    """Name of the tool.
+
+    Must be unique within all tools available to LLM at any given time (general
+    tools + state tools + state transitions). Must be consisted of a-z, A-Z, 0-9, or
+    contain underscores and dashes, with a maximum length of 64 (no space allowed).
+    """
+
+    type: Required[Literal["end_call"]]
+
+    custom_sip_headers: Dict[str, str]
+    """Custom SIP headers sent on the outgoing BYE when ending the call.
+
+    Header names must start with X- or x-. Supports dynamic variables.
+    """
+
+    description: str
+    """
+    Describes what the tool does, sometimes can also include information about when
+    to call the tool.
+    """
+
+    execution_message_description: str
+    """Describes what to say to user when ending the call.
+
+    Only applicable when speak_during_execution is true.
+    """
+
+    execution_message_type: Literal["prompt", "static_text"]
+    """Type of execution message.
+
+    "prompt" means the agent will use execution_message_description as a prompt to
+    generate the message. "static_text" means the agent will speak the
+    execution_message_description directly. Defaults to "prompt".
+    """
+
+    speak_during_execution: bool
+    """If true, will speak during execution."""
+
+
+class AgentOverrideRetellLlmGeneralToolTransferCallToolTransferDestinationTransferDestinationPredefined(
+    TypedDict, total=False
+):
+    number: Required[str]
+    """
+    The number to transfer to in E.164 format or a dynamic variable like
+    {{transfer_number}}.
+    """
+
+    type: Required[Literal["predefined"]]
+    """The type of transfer destination."""
+
+    extension: str
+    """Extension digits to dial after the main number connects.
+
+    Sent via DTMF. Allow digits, '\\**', '#', or a dynamic variable like
+    {{extension}}.
+    """
+
+
+class AgentOverrideRetellLlmGeneralToolTransferCallToolTransferDestinationTransferDestinationInferred(
+    TypedDict, total=False
+):
+    prompt: Required[str]
+    """The prompt to be used to help infer the transfer destination.
+
+    The model will take the global prompt, the call transcript, and this prompt
+    together to deduce the right number to transfer to. Can contain dynamic
+    variables.
+    """
+
+    type: Required[Literal["inferred"]]
+    """The type of transfer destination."""
+
+
+AgentOverrideRetellLlmGeneralToolTransferCallToolTransferDestination: TypeAlias = Union[
+    AgentOverrideRetellLlmGeneralToolTransferCallToolTransferDestinationTransferDestinationPredefined,
+    AgentOverrideRetellLlmGeneralToolTransferCallToolTransferDestinationTransferDestinationInferred,
+]
+
+
+class AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionColdTransfer(TypedDict, total=False):
+    type: Required[Literal["cold_transfer"]]
+    """The type of the transfer."""
+
+    cold_transfer_mode: Literal["sip_refer", "sip_invite"]
+    """The mode of the cold transfer.
+
+    If set to `sip_refer`, will use SIP REFER to transfer the call. If set to
+    `sip_invite`, will use SIP INVITE to transfer the call.
+    """
+
+    custom_on_hold_music_asset_id: str
+    """Asset ID of the uploaded hold music to play.
+
+    Required when `on_hold_music` is `custom`. Must reference an audio asset owned
+    by the organization (see create-asset).
+    """
+
+    on_hold_music: Literal["none", "relaxing_sound", "uplifting_beats", "ringtone", "custom"]
+    """The music to play while the caller is being transferred.
+
+    If omitted, preserves the existing transfer audio behavior. Use `custom`
+    together with `custom_on_hold_music_asset_id` to play an uploaded audio asset.
+    """
+
+    show_transferee_as_caller: bool
+    """
+    If set to true, will show transferee (the user, not the AI agent) as caller when
+    transferring. Requires the telephony side to support caller id override. Retell
+    Twilio numbers support this option. This parameter takes effect only when
+    `cold_transfer_mode` is set to `sip_invite`. When using `sip_refer`, this option
+    is not available. Retell Twilio numbers always use user's number as the caller
+    id when using `sip refer` cold transfer mode.
+    """
+
+    transfer_ring_duration_ms: int
+    """Override the ring duration for this specific transfer, in milliseconds.
+
+    If not set, falls back to the agent-level `ring_duration_ms`.
+    """
+
+
+class AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionWarmTransferIvrOption(
+    TypedDict, total=False
+):
+    """IVR navigation option to run when doing human detection.
+
+    This prompt will guide the AI on how to navigate the IVR system.
+    """
+
+    prompt: str
+    """The prompt to be used for warm handoff. Can contain dynamic variables."""
+
+    type: Literal["prompt"]
+
+
+class AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionWarmTransferPrivateHandoffOptionWarmTransferPrompt(
+    TypedDict, total=False
+):
+    prompt: str
+    """The prompt to be used for warm handoff. Can contain dynamic variables."""
+
+    type: Literal["prompt"]
+
+
+class AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionWarmTransferPrivateHandoffOptionWarmTransferStaticMessage(
+    TypedDict, total=False
+):
+    message: str
+    """The static message to be used for warm handoff. Can contain dynamic variables."""
+
+    type: Literal["static_message"]
+
+
+AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionWarmTransferPrivateHandoffOption: TypeAlias = Union[
+    AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionWarmTransferPrivateHandoffOptionWarmTransferPrompt,
+    AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionWarmTransferPrivateHandoffOptionWarmTransferStaticMessage,
+]
+
+
+class AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionWarmTransferPublicHandoffOptionWarmTransferPrompt(
+    TypedDict, total=False
+):
+    prompt: str
+    """The prompt to be used for warm handoff. Can contain dynamic variables."""
+
+    type: Literal["prompt"]
+
+
+class AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionWarmTransferPublicHandoffOptionWarmTransferStaticMessage(
+    TypedDict, total=False
+):
+    message: str
+    """The static message to be used for warm handoff. Can contain dynamic variables."""
+
+    type: Literal["static_message"]
+
+
+AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionWarmTransferPublicHandoffOption: TypeAlias = Union[
+    AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionWarmTransferPublicHandoffOptionWarmTransferPrompt,
+    AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionWarmTransferPublicHandoffOptionWarmTransferStaticMessage,
+]
+
+
+class AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionWarmTransfer(TypedDict, total=False):
+    type: Required[Literal["warm_transfer"]]
+    """The type of the transfer."""
+
+    agent_detection_timeout_ms: float
+    """The time to wait before considering transfer fails."""
+
+    custom_on_hold_music_asset_id: str
+    """Asset ID of the uploaded hold music to play.
+
+    Required when `on_hold_music` is `custom`. Must reference an audio asset owned
+    by the organization (see create-asset).
+    """
+
+    enable_bridge_audio_cue: bool
+    """Whether to play an audio cue when bridging the call. Defaults to true."""
+
+    ivr_option: AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionWarmTransferIvrOption
+    """IVR navigation option to run when doing human detection.
+
+    This prompt will guide the AI on how to navigate the IVR system.
+    """
+
+    on_hold_music: Literal["none", "relaxing_sound", "uplifting_beats", "ringtone", "custom"]
+    """The music to play while the caller is being transferred.
+
+    Use `custom` together with `custom_on_hold_music_asset_id` to play an uploaded
+    audio asset.
+    """
+
+    opt_out_human_detection: bool
+    """If true, skips human detection during the transfer. Defaults to false."""
+
+    private_handoff_option: (
+        AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionWarmTransferPrivateHandoffOption
+    )
+    """
+    If set, when transfer is connected, will say the handoff message only to the
+    agent receiving the transfer. Can leave either a static message or a dynamic one
+    based on prompt. Set to null to disable warm handoff.
+    """
+
+    public_handoff_option: (
+        AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionWarmTransferPublicHandoffOption
+    )
+    """
+    If set, when transfer is successful, will say the handoff message to both the
+    transferee and the agent receiving the transfer. Can leave either a static
+    message or a dynamic one based on prompt. Set to null to disable warm handoff.
+    """
+
+    show_transferee_as_caller: bool
+    """
+    If set to true, will show transferee (the user, not the AI agent) as caller when
+    transferring, requires the telephony side to support caller id override. Retell
+    Twilio numbers support this option.
+    """
+
+    transfer_ring_duration_ms: int
+    """Override the ring duration for this specific transfer, in milliseconds.
+
+    If not set, falls back to the agent-level `ring_duration_ms`.
+    """
+
+
+class AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionAgenticWarmTransferAgenticTransferConfigTransferAgent(
+    TypedDict, total=False
+):
+    """The agent that will mediate the transfer decision."""
+
+    agent_id: Required[str]
+    """The agent ID of the transfer agent.
+
+    This agent must have isTransferAgent set to true and should use bridge_transfer
+    and cancel_transfer tools (for Retell LLM) or BridgeTransferNode and
+    CancelTransferNode (for Conversation Flow).
+    """
+
+    agent_version: Required[Union[str, int]]
+    """The version of the transfer agent to use."""
+
+
+class AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionAgenticWarmTransferAgenticTransferConfig(
+    TypedDict, total=False
+):
+    """Configuration for agentic warm transfer. Required for agentic warm transfer."""
+
+    action_on_timeout: Literal["bridge_transfer", "cancel_transfer"]
+    """The action to take when the transfer agent times out without making a decision.
+
+    Defaults to cancel_transfer.
+    """
+
+    transfer_agent: AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionAgenticWarmTransferAgenticTransferConfigTransferAgent
+    """The agent that will mediate the transfer decision."""
+
+    transfer_timeout_ms: float
+    """
+    The maximum time to wait for the transfer agent to make a decision, in
+    milliseconds. Defaults to 30000 (30 seconds).
+    """
+
+
+class AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionAgenticWarmTransferPublicHandoffOptionWarmTransferPrompt(
+    TypedDict, total=False
+):
+    prompt: str
+    """The prompt to be used for warm handoff. Can contain dynamic variables."""
+
+    type: Literal["prompt"]
+
+
+class AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionAgenticWarmTransferPublicHandoffOptionWarmTransferStaticMessage(
+    TypedDict, total=False
+):
+    message: str
+    """The static message to be used for warm handoff. Can contain dynamic variables."""
+
+    type: Literal["static_message"]
+
+
+AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionAgenticWarmTransferPublicHandoffOption: TypeAlias = Union[
+    AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionAgenticWarmTransferPublicHandoffOptionWarmTransferPrompt,
+    AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionAgenticWarmTransferPublicHandoffOptionWarmTransferStaticMessage,
+]
+
+
+class AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionAgenticWarmTransfer(
+    TypedDict, total=False
+):
+    agentic_transfer_config: Required[
+        AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionAgenticWarmTransferAgenticTransferConfig
+    ]
+    """Configuration for agentic warm transfer. Required for agentic warm transfer."""
+
+    type: Required[Literal["agentic_warm_transfer"]]
+    """The type of the transfer."""
+
+    custom_on_hold_music_asset_id: str
+    """Asset ID of the uploaded hold music to play.
+
+    Required when `on_hold_music` is `custom`. Must reference an audio asset owned
+    by the organization (see create-asset).
+    """
+
+    enable_bridge_audio_cue: bool
+    """Whether to play an audio cue when bridging the call. Defaults to true."""
+
+    on_hold_music: Literal["none", "relaxing_sound", "uplifting_beats", "ringtone", "custom"]
+    """The music to play while the caller is being transferred.
+
+    Use `custom` together with `custom_on_hold_music_asset_id` to play an uploaded
+    audio asset.
+    """
+
+    public_handoff_option: AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionAgenticWarmTransferPublicHandoffOption
+    """
+    If set, when transfer is successful, will say the handoff message to both the
+    transferee and the agent receiving the transfer. Can leave either a static
+    message or a dynamic one based on prompt. Set to null to disable warm handoff.
+    """
+
+    show_transferee_as_caller: bool
+    """
+    If set to true, will show transferee (the user, not the AI agent) as caller when
+    transferring, requires the telephony side to support caller id override. Retell
+    Twilio numbers support this option.
+    """
+
+    transfer_ring_duration_ms: int
+    """Override the ring duration for this specific transfer, in milliseconds.
+
+    If not set, falls back to the agent-level `ring_duration_ms`.
+    """
+
+
+AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOption: TypeAlias = Union[
+    AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionColdTransfer,
+    AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionWarmTransfer,
+    AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOptionTransferOptionAgenticWarmTransfer,
+]
+
+
+class AgentOverrideRetellLlmGeneralToolTransferCallTool(TypedDict, total=False):
+    name: Required[str]
+    """Name of the tool.
+
+    Must be unique within all tools available to LLM at any given time (general
+    tools + state tools + state edges).
+    """
+
+    transfer_destination: Required[AgentOverrideRetellLlmGeneralToolTransferCallToolTransferDestination]
+
+    transfer_option: Required[AgentOverrideRetellLlmGeneralToolTransferCallToolTransferOption]
+
+    type: Required[Literal["transfer_call"]]
+
+    custom_sip_headers: Dict[str, str]
+    """Custom SIP headers to be added to the call."""
+
+    description: str
+    """
+    Describes what the tool does, sometimes can also include information about when
+    to call the tool.
+    """
+
+    execution_message_description: str
+    """Describes what to say to user when transferring the call.
+
+    Only applicable when speak_during_execution is true.
+    """
+
+    execution_message_type: Literal["prompt", "static_text"]
+    """Type of execution message.
+
+    "prompt" means the agent will use execution_message_description as a prompt to
+    generate the message. "static_text" means the agent will speak the
+    execution_message_description directly. Defaults to "prompt".
+    """
+
+    ignore_e164_validation: bool
+    """If true, the e.164 validation will be ignored for the from_number.
+
+    This can be useful when you want to dial to internal pseudo numbers. This only
+    applies when you are using custom telephony and does not apply when you are
+    using Retell Telephony. If omitted, the default value is false.
+    """
+
+    speak_during_execution: bool
+    """If true, will speak during execution."""
+
+
+class AgentOverrideRetellLlmGeneralToolAgentSwapTool(TypedDict, total=False):
+    agent_id: Required[str]
+    """The id of the agent to swap to, or a dynamic variable like {{target_agent_id}}."""
+
+    name: Required[str]
+    """Name of the tool.
+
+    Must be unique within all tools available to LLM at any given time (general
+    tools + state tools + state edges).
+    """
+
+    post_call_analysis_setting: Required[Literal["both_agents", "only_destination_agent"]]
+    """Post call analysis setting for the agent swap."""
+
+    type: Required[Literal["agent_swap"]]
+
+    agent_version: Union[str, int]
+    """The version of the agent to swap to.
+
+    If not specified, will use the latest version.
+    """
+
+    description: str
+    """
+    Describes what the tool does, sometimes can also include information about when
+    to call the tool.
+    """
+
+    execution_message_description: str
+    """The message for the agent to speak when executing agent swap."""
+
+    execution_message_type: Literal["prompt", "static_text"]
+    """Type of execution message.
+
+    "prompt" means the agent will use execution_message_description as a prompt to
+    generate the message. "static_text" means the agent will speak the
+    execution_message_description directly. Defaults to "prompt".
+    """
+
+    keep_current_language: bool
+    """If true, keep the current language when swapping agents. Defaults to false."""
+
+    keep_current_voice: bool
+    """If true, keep the current voice and ambient sound settings when swapping agents.
+
+    Otherwise, use the destination agent's voice and ambient sound settings.
+    Defaults to false.
+    """
+
+    speak_during_execution: bool
+
+    use_swap_agent_max_duration: bool
+    """
+    If true, restart the max call duration timer at the swap using the destination
+    agent's max_call_duration_ms, capped so the whole call never exceeds 2 hours.
+    Otherwise, the timer already running is left unchanged. Voice calls only.
+    Defaults to false.
+    """
+
+    webhook_setting: Literal["both_agents", "only_destination_agent", "only_source_agent"]
+    """Webhook setting for the agent swap, defaults to only source."""
+
+
+class AgentOverrideRetellLlmGeneralToolPressDigitTool(TypedDict, total=False):
+    name: Required[str]
+    """Name of the tool.
+
+    Must be unique within all tools available to LLM at any given time (general
+    tools + state tools + state transitions). Must be consisted of a-z, A-Z, 0-9, or
+    contain underscores and dashes, with a maximum length of 64 (no space allowed).
+    """
+
+    type: Required[Literal["press_digit"]]
+
+    delay_ms: int
+    """
+    Delay in milliseconds before pressing the digit, because a lot of IVR systems
+    speak very slowly, and a delay can make sure the agent hears the full menu.
+    Default to 1000 ms (1s). Valid range is 0 to 5000 ms (inclusive).
+    """
+
+    description: str
+    """
+    Describes what the tool does, sometimes can also include information about when
+    to call the tool.
+    """
+
+
+class AgentOverrideRetellLlmGeneralToolSendSMSToolSMSContentSMSContentPredefined(TypedDict, total=False):
+    text: str
+    """The static message to be sent in the SMS. Can contain dynamic variables."""
+
+    type: Literal["predefined"]
+
+
+class AgentOverrideRetellLlmGeneralToolSendSMSToolSMSContentSMSContentInferred(TypedDict, total=False):
+    prompt: str
+    """The prompt to be used to help infer the SMS content.
+
+    The model will take the global prompt, the call transcript, and this prompt
+    together to deduce the right message to send. Can contain dynamic variables.
+    """
+
+    type: Literal["inferred"]
+
+
+class AgentOverrideRetellLlmGeneralToolSendSMSToolSMSContentSMSContentTemplate(TypedDict, total=False):
+    template: Required[Literal["info_collection"]]
+    """The template to use for the SMS content.
+
+    "info_collection" sends a predefined message requesting information from the
+    user.
+    """
+
+    type: Required[Literal["template"]]
+
+
+AgentOverrideRetellLlmGeneralToolSendSMSToolSMSContent: TypeAlias = Union[
+    AgentOverrideRetellLlmGeneralToolSendSMSToolSMSContentSMSContentPredefined,
+    AgentOverrideRetellLlmGeneralToolSendSMSToolSMSContentSMSContentInferred,
+    AgentOverrideRetellLlmGeneralToolSendSMSToolSMSContentSMSContentTemplate,
+]
+
+
+class AgentOverrideRetellLlmGeneralToolSendSMSToolSMSDestinationDestinationCustomerNumber(TypedDict, total=False):
+    type: Required[Literal["customer_number"]]
+
+
+class AgentOverrideRetellLlmGeneralToolSendSMSToolSMSDestinationDestinationPhoneNumber(TypedDict, total=False):
+    phone_number: Required[str]
+    """Destination phone number in E.164 format."""
+
+    type: Required[Literal["phone_number"]]
+
+    ignore_e164_validation: bool
+    """
+    If true, skip E.164 validation for this phone number (same semantics as
+    transfer_call ignore_e164_validation).
+    """
+
+
+AgentOverrideRetellLlmGeneralToolSendSMSToolSMSDestination: TypeAlias = Union[
+    AgentOverrideRetellLlmGeneralToolSendSMSToolSMSDestinationDestinationCustomerNumber,
+    AgentOverrideRetellLlmGeneralToolSendSMSToolSMSDestinationDestinationPhoneNumber,
+    Optional[object],
+]
+
+
+class AgentOverrideRetellLlmGeneralToolSendSMSToolSMSSenderSenderCurrentNumber(TypedDict, total=False):
+    type: Required[Literal["current_number"]]
+
+
+class AgentOverrideRetellLlmGeneralToolSendSMSToolSMSSenderSenderRetellLongCode(TypedDict, total=False):
+    type: Required[Literal["retell_long_code"]]
+
+
+AgentOverrideRetellLlmGeneralToolSendSMSToolSMSSender: TypeAlias = Union[
+    AgentOverrideRetellLlmGeneralToolSendSMSToolSMSSenderSenderCurrentNumber,
+    AgentOverrideRetellLlmGeneralToolSendSMSToolSMSSenderSenderRetellLongCode,
+    Optional[object],
+]
+
+
+class AgentOverrideRetellLlmGeneralToolSendSMSTool(TypedDict, total=False):
+    name: Required[str]
+    """Name of the tool.
+
+    Must be unique within all tools available to LLM at any given time (general
+    tools + state tools + state edges). Must be consisted of a-z, A-Z, 0-9, or
+    contain underscores and dashes, with a maximum length of 64 (no space allowed).
+    """
+
+    sms_content: Required[AgentOverrideRetellLlmGeneralToolSendSMSToolSMSContent]
+
+    type: Required[Literal["send_sms"]]
+
+    description: str
+    """
+    Describes what the tool does, sometimes can also include information about when
+    to call the tool.
+    """
+
+    execution_message_description: str
+    """Describes what to say before sending the SMS.
+
+    Only applicable when speak_during_execution is true.
+    """
+
+    execution_message_type: Literal["prompt", "static_text"]
+    """Type of execution message.
+
+    "prompt" means the agent will use execution_message_description as a prompt to
+    generate the message. "static_text" means the agent will speak the
+    execution_message_description directly. Defaults to "prompt".
+    """
+
+    sms_destination: AgentOverrideRetellLlmGeneralToolSendSMSToolSMSDestination
+    """SMS destination number configuration.
+
+    If omitted, the message is sent to the customer number on the call.
+    """
+
+    sms_sender: AgentOverrideRetellLlmGeneralToolSendSMSToolSMSSender
+    """SMS sender number configuration.
+
+    If omitted, the message is sent from the agent's phone number.
+    """
+
+    speak_after_execution: bool
+    """Whether the agent should speak after the SMS tool finishes execution."""
+
+    speak_during_execution: bool
+    """If true, the agent will speak a short line before sending the SMS.
+
+    If omitted, defaults to true (same as end_call / transfer_call tools).
+    """
+
+
+class AgentOverrideRetellLlmGeneralToolCustomToolParameters(TypedDict, total=False):
+    """The parameters the functions accepts, described as a JSON Schema object.
+
+    See [JSON Schema reference](https://json-schema.org/understanding-json-schema/) for documentation about the format. Omitting parameters defines a function with an empty parameter list.
+    """
+
+    properties: Required[object]
+    """
+    The value of properties is an object, where each key is the name of a property
+    and each value is a schema used to validate that property.
+    """
+
+    type: Required[Literal["object"]]
+    """Type must be "object" for a JSON Schema object."""
+
+    additional_properties: Annotated[bool, PropertyInfo(alias="additionalProperties")]
+    """
+    On an integration function's response schema, false means the output fields are
+    fixed to properties and no others can be added.
+    """
+
+    required: SequenceNotStr[str]
+    """List of names of required property when generating this parameter.
+
+    LLM will do its best to generate the required properties in its function
+    arguments. Property must exist in properties.
+    """
+
+
+class AgentOverrideRetellLlmGeneralToolCustomTool(TypedDict, total=False):
+    name: Required[str]
+    """Name of the tool.
+
+    Must be unique within all tools available to LLM at any given time (general
+    tools + state tools + state edges). Must be consisted of a-z, A-Z, 0-9, or
+    contain underscores and dashes, with a maximum length of 64 (no space allowed).
+    """
+
+    type: Required[Literal["custom"]]
+
+    url: Required[str]
+    """
+    Describes what the tool does, sometimes can also include information about when
+    to call the tool.
+    """
+
+    args_at_root: bool
+    """
+    If set to true, the parameters will be passed as root level JSON object instead
+    of nested under "args".
+    """
+
+    description: str
+    """Describes what this tool does and when to call this tool."""
+
+    enable_typing_sound: bool
+    """
+    If true, play a typing sound on the agent audio track while this tool is
+    executing. Useful when the tool takes a noticeable amount of time to prevent
+    silence on the call.
+    """
+
+    execution_message_description: str
+    """The description for the sentence agent say during execution.
+
+    Only applicable when speak_during_execution or speak_before_execution is true.
+    Can write what to say or even provide examples. The default is "The message you
+    will say to callee when calling this tool. Make sure it fits into the
+    conversation smoothly.".
+    """
+
+    execution_message_type: Literal["prompt", "static_text"]
+    """Type of execution message.
+
+    "prompt" means the agent will use execution_message_description as a prompt to
+    generate the message. "static_text" means the agent will speak the
+    execution_message_description directly. Defaults to "prompt".
+    """
+
+    execution_status_variable: str
+    """Dynamic variable to store execution status as "success" or "failure".
+
+    Tools skipped by conditions or dependencies leave it unchanged.
+    """
+
+    headers: Dict[str, str]
+    """Headers to add to the request."""
+
+    max_retry: int
+    """
+    Maximum number of times to retry the request after a failed attempt, from 0 (no
+    retry) to 5. Retries happen on any failure, with exponential backoff between
+    attempts; the backoff delay is not configurable. `timeout_ms` applies per
+    attempt rather than as a budget across all attempts, so an attempt that times
+    out is still retried and the worst-case total duration is `timeout_ms`
+    multiplied by (`max_retry` + 1) as well as any latency incurred by the
+    exponential backoff + jitter between each retry. Only the final attempt's result
+    is reported to the agent. Because retries repeat the request, only set this
+    above 0 if your endpoint is idempotent — a retried request may be processed more
+    than once. Defaults to 0 (no retry).
+    """
+
+    method: Literal["GET", "POST", "PUT", "PATCH", "DELETE"]
+    """Method to use for the request, default to POST."""
+
+    parameter_type: Literal["json", "form"]
+    """
+    How the tool's `parameters` are authored and shown in the dashboard editor —
+    "form" for the visual parameter builder, "json" for a raw JSON Schema. Both
+    produce the same `parameters` schema; this does not change how the request body
+    is encoded (see `args_at_root`).
+    """
+
+    parameters: AgentOverrideRetellLlmGeneralToolCustomToolParameters
+    """The parameters the functions accepts, described as a JSON Schema object.
+
+    See [JSON Schema reference](https://json-schema.org/understanding-json-schema/)
+    for documentation about the format. Omitting parameters defines a function with
+    an empty parameter list.
+    """
+
+    query_params: Dict[str, str]
+    """Query parameters to append to the request URL."""
+
+    response_variables: Dict[str, str]
+    """A mapping of variable names to JSON paths in the response body.
+
+    These values will be extracted from the response and made available as dynamic
+    variables for use.
+    """
+
+    speak_after_execution: bool
+    """
+    Determines whether the agent would call LLM another time and speak when the
+    result of function is obtained. Usually this needs to get turned on so user can
+    get update for the function call.
+    """
+
+    speak_before_execution: bool
+    """During voice calls, finish speaking before starting this function.
+
+    If the caller interrupts the speech, start the function when playback stops.
+    Cannot be enabled with speak_during_execution. Ignored for chat and
+    pre/post-session tools.
+    """
+
+    speak_during_execution: bool
+    """
+    Determines whether the agent would say sentence like "One moment, let me check
+    that." when executing the function. Recommend to turn on if your function call
+    takes over 1s (including network) to complete, so that your agent remains
+    responsive.
+    """
+
+    timeout_ms: int
+    """The maximum time in milliseconds the tool can run before it's considered
+    timeout.
+
+    If the tool times out, the agent would have that info. The minimum value allowed
+    is 1000 ms (1 s), and maximum value allowed is 600,000 ms (10 min). By default,
+    this is set to 120,000 ms (2 min).
+    """
+
+
+class AgentOverrideRetellLlmGeneralToolCodeTool(TypedDict, total=False):
+    code: Required[str]
+    """JavaScript code to execute in the sandbox."""
+
+    name: Required[str]
+    """Name of the tool.
+
+    Must be unique within all tools available to LLM at any given time (general
+    tools + state tools + state edges). Must be consisted of a-z, A-Z, 0-9, or
+    contain underscores and dashes, with a maximum length of 64 (no space allowed).
+    """
+
+    type: Required[Literal["code"]]
+
+    description: str
+    """Describes what this tool does and when to call this tool."""
+
+    enable_typing_sound: bool
+    """
+    If true, play a typing sound on the agent audio track while this tool is
+    executing.
+    """
+
+    execution_message_description: str
+    """The description for the sentence agent say during execution.
+
+    Only applicable when speak_during_execution is true.
+    """
+
+    execution_message_type: Literal["prompt", "static_text"]
+    """Type of execution message.
+
+    "prompt" means the agent will use execution_message_description as a prompt to
+    generate the message. "static_text" means the agent will speak the
+    execution_message_description directly. Defaults to "prompt".
+    """
+
+    execution_status_variable: str
+    """Dynamic variable to store execution status as "success" or "failure".
+
+    Tools skipped by conditions or dependencies leave it unchanged.
+    """
+
+    response_variables: Dict[str, str]
+    """A mapping of variable names to JSON paths in the code execution result.
+
+    These mapped values will be extracted and added as dynamic variables.
+    """
+
+    speak_after_execution: bool
+    """
+    Determines whether the agent would call LLM another time and speak when the
+    result of function is obtained.
+    """
+
+    speak_during_execution: bool
+    """
+    Determines whether the agent would say sentence like "One moment, let me check
+    that." when executing the tool.
+    """
+
+    timeout_ms: int
+    """The maximum time in milliseconds the code can run before it's considered
+    timeout.
+
+    Defaults to 30,000 ms (30 s).
+    """
+
+
+class AgentOverrideRetellLlmGeneralToolExtractDynamicVariableToolVariableStringAnalysisData(TypedDict, total=False):
+    description: Required[str]
+    """Description of the variable."""
+
+    name: Required[str]
+    """Name of the variable."""
+
+    type: Required[Literal["string"]]
+    """Type of the variable to extract."""
+
+    conditional_prompt: str
+    """Instruction for deciding whether to populate this field.
+
+    Only used when required is false.
+    """
+
+    examples: SequenceNotStr[str]
+    """Examples of the variable value to teach model the style and syntax."""
+
+    required: bool
+    """Whether this data is required.
+
+    Defaults to true. If true and the data is not extracted, the call will be marked
+    as unsuccessful. Set to false to let the field stay empty when the call has no
+    applicable value; this is the "Allow empty value" setting in the dashboard.
+    """
+
+
+class AgentOverrideRetellLlmGeneralToolExtractDynamicVariableToolVariableEnumAnalysisData(TypedDict, total=False):
+    choices: Required[SequenceNotStr[str]]
+    """The possible values of the variable, must be non empty array."""
+
+    description: Required[str]
+    """Description of the variable."""
+
+    name: Required[str]
+    """Name of the variable."""
+
+    type: Required[Literal["enum"]]
+    """Type of the variable to extract."""
+
+    conditional_prompt: str
+    """Instruction for deciding whether to populate this field.
+
+    Only used when required is false.
+    """
+
+    required: bool
+    """Whether this data is required.
+
+    Defaults to true. If true and the data is not extracted, the call will be marked
+    as unsuccessful. Set to false to let the field stay empty when the call has no
+    applicable value; this is the "Allow empty value" setting in the dashboard.
+    """
+
+
+class AgentOverrideRetellLlmGeneralToolExtractDynamicVariableToolVariableBooleanAnalysisData(TypedDict, total=False):
+    description: Required[str]
+    """Description of the variable."""
+
+    name: Required[str]
+    """Name of the variable."""
+
+    type: Required[Literal["boolean"]]
+    """Type of the variable to extract."""
+
+    conditional_prompt: str
+    """Instruction for deciding whether to populate this field.
+
+    Only used when required is false.
+    """
+
+    required: bool
+    """Whether this data is required.
+
+    Defaults to true. If true and the data is not extracted, the call will be marked
+    as unsuccessful. Set to false to let the field stay empty when the call has no
+    applicable value; this is the "Allow empty value" setting in the dashboard.
+    """
+
+
+class AgentOverrideRetellLlmGeneralToolExtractDynamicVariableToolVariableNumberAnalysisData(TypedDict, total=False):
+    description: Required[str]
+    """Description of the variable."""
+
+    name: Required[str]
+    """Name of the variable."""
+
+    type: Required[Literal["number"]]
+    """Type of the variable to extract."""
+
+    conditional_prompt: str
+    """Instruction for deciding whether to populate this field.
+
+    Only used when required is false.
+    """
+
+    required: bool
+    """Whether this data is required.
+
+    Defaults to true. If true and the data is not extracted, the call will be marked
+    as unsuccessful. Set to false to let the field stay empty when the call has no
+    applicable value; this is the "Allow empty value" setting in the dashboard.
+    """
+
+
+AgentOverrideRetellLlmGeneralToolExtractDynamicVariableToolVariable: TypeAlias = Union[
+    AgentOverrideRetellLlmGeneralToolExtractDynamicVariableToolVariableStringAnalysisData,
+    AgentOverrideRetellLlmGeneralToolExtractDynamicVariableToolVariableEnumAnalysisData,
+    AgentOverrideRetellLlmGeneralToolExtractDynamicVariableToolVariableBooleanAnalysisData,
+    AgentOverrideRetellLlmGeneralToolExtractDynamicVariableToolVariableNumberAnalysisData,
+]
+
+
+class AgentOverrideRetellLlmGeneralToolExtractDynamicVariableTool(TypedDict, total=False):
+    description: Required[str]
+    """
+    Describes what the tool does, sometimes can also include information about when
+    to call the tool.
+    """
+
+    name: Required[str]
+    """Name of the tool.
+
+    Must be unique within all tools available to LLM at any given time (general
+    tools + state tools + state edges). Must be consisted of a-z, A-Z, 0-9, or
+    contain underscores and dashes, with a maximum length of 64 (no space allowed).
+    """
+
+    type: Required[Literal["extract_dynamic_variable"]]
+
+    variables: Required[Iterable[AgentOverrideRetellLlmGeneralToolExtractDynamicVariableToolVariable]]
+    """The variables to be extracted."""
+
+    enable_typing_sound: bool
+    """
+    If true, play a typing sound on the agent audio track while this tool is
+    executing.
+    """
+
+
+class AgentOverrideRetellLlmGeneralToolBridgeTransferTool(TypedDict, total=False):
+    name: Required[str]
+    """Name of the tool.
+
+    Must be unique within all tools available to LLM at any given time (general
+    tools + state tools + state transitions). Must be consisted of a-z, A-Z, 0-9, or
+    contain underscores and dashes, with a maximum length of 64 (no space allowed).
+    """
+
+    type: Required[Literal["bridge_transfer"]]
+
+    description: str
+    """Describes what the tool does.
+
+    This tool is only available to transfer agents (agents with isTransferAgent set
+    to true) in agentic warm transfer mode. When invoked, it bridges the original
+    caller to the transfer target and ends the transfer agent call.
+    """
+
+    execution_message_description: str
+    """Describes what to say to user when bridging the transfer.
+
+    Only applicable when speak_during_execution is true.
+    """
+
+    execution_message_type: Literal["prompt", "static_text"]
+    """Type of execution message.
+
+    "prompt" means the agent will use execution_message_description as a prompt to
+    generate the message. "static_text" means the agent will speak the
+    execution_message_description directly. Defaults to "prompt".
+    """
+
+    speak_during_execution: bool
+    """If true, will speak during execution."""
+
+
+class AgentOverrideRetellLlmGeneralToolCancelTransferTool(TypedDict, total=False):
+    name: Required[str]
+    """Name of the tool.
+
+    Must be unique within all tools available to LLM at any given time (general
+    tools + state tools + state transitions). Must be consisted of a-z, A-Z, 0-9, or
+    contain underscores and dashes, with a maximum length of 64 (no space allowed).
+    """
+
+    type: Required[Literal["cancel_transfer"]]
+
+    description: str
+    """Describes what the tool does.
+
+    This tool is only available to transfer agents (agents with isTransferAgent set
+    to true) in agentic warm transfer mode. When invoked, it cancels the transfer,
+    returns the original caller to the main agent, and ends the transfer agent call.
+    """
+
+    execution_message_description: str
+    """Describes what to say to user when cancelling the transfer.
+
+    Only applicable when speak_during_execution is true.
+    """
+
+    execution_message_type: Literal["prompt", "static_text"]
+    """Type of execution message.
+
+    "prompt" means the agent will use execution_message_description as a prompt to
+    generate the message. "static_text" means the agent will speak the
+    execution_message_description directly. Defaults to "prompt".
+    """
+
+    speak_during_execution: bool
+    """If true, will speak during execution."""
+
+
+class AgentOverrideRetellLlmGeneralToolMcpTool(TypedDict, total=False):
+    description: Required[str]
+    """Description of the MCP tool."""
+
+    name: Required[str]
+    """Name of the MCP tool."""
+
+    type: Required[Literal["mcp"]]
+
+    enable_typing_sound: bool
+    """
+    If true, play a typing sound on the agent audio track while this MCP tool is
+    executing.
+    """
+
+    execution_message_description: str
+    """The description for the sentence agent say during execution.
+
+    Only applicable when speak_during_execution is true. Can write what to say or
+    even provide examples. The default is "The message you will say to callee when
+    calling this tool. Make sure it fits into the conversation smoothly.".
+    """
+
+    execution_message_type: Literal["prompt", "static_text"]
+    """Type of execution message.
+
+    "prompt" means the agent will use execution_message_description as a prompt to
+    generate the message. "static_text" means the agent will speak the
+    execution_message_description directly. Defaults to "prompt".
+    """
+
+    execution_status_variable: str
+    """Dynamic variable to store execution status as "success" or "failure".
+
+    Tools skipped by conditions or dependencies leave it unchanged.
+    """
+
+    input_schema: Dict[str, str]
+    """The input schema of the MCP tool."""
+
+    mcp_id: str
+    """Unique id of the MCP."""
+
+    response_variables: Dict[str, str]
+    """
+    Response variables to add to dynamic variables, key is the variable name, value
+    is the path to the variable in the response
+    """
+
+    speak_after_execution: bool
+    """
+    Determines whether the agent would call LLM another time and speak when the
+    result of function is obtained. Usually this needs to get turned on so user can
+    get update for the function call.
+    """
+
+    speak_during_execution: bool
+    """
+    Determines whether the agent would say sentence like "One moment, let me check
+    that." when executing the function. Recommend to turn on if your function call
+    takes over 1s (including network) to complete, so that your agent remains
+    responsive.
+    """
+
+
+class AgentOverrideRetellLlmGeneralToolAppToolOutputSelectionUnionMember0(TypedDict, total=False):
+    mode: Required[Literal["all"]]
+
+    fields: SequenceNotStr[str]
+    """Not used at runtime; stored and returned as-is for the UI."""
+
+
+class AgentOverrideRetellLlmGeneralToolAppToolOutputSelectionUnionMember1(TypedDict, total=False):
+    fields: Required[SequenceNotStr[str]]
+    """
+    The only response fields the agent and the transcript see, as dot-paths into the
+    response (for app tools, the response schema returned by get-app-tool-schema).
+    Everything else is dropped. Selecting a parent keeps its whole subtree. A plain
+    segment traverses arrays element-wise (deals.properties.amount keeps that field
+    on every deal), while key[n] selects one element (deals[0].id keeps only the
+    first deal's id); paths that match nothing contribute nothing.
+    """
+
+    mode: Required[Literal["subset"]]
+
+
+AgentOverrideRetellLlmGeneralToolAppToolOutputSelection: TypeAlias = Union[
+    AgentOverrideRetellLlmGeneralToolAppToolOutputSelectionUnionMember0,
+    AgentOverrideRetellLlmGeneralToolAppToolOutputSelectionUnionMember1,
+]
+
+
+class AgentOverrideRetellLlmGeneralToolAppToolParameter(TypedDict, total=False):
+    """The parameters the functions accepts, described as a JSON Schema object.
+
+    See [JSON Schema reference](https://json-schema.org/understanding-json-schema/) for documentation about the format. Omitting parameters defines a function with an empty parameter list.
+    """
+
+    properties: Required[object]
+    """
+    The value of properties is an object, where each key is the name of a property
+    and each value is a schema used to validate that property.
+    """
+
+    type: Required[Literal["object"]]
+    """Type must be "object" for a JSON Schema object."""
+
+    additional_properties: Annotated[bool, PropertyInfo(alias="additionalProperties")]
+    """
+    On an integration function's response schema, false means the output fields are
+    fixed to properties and no others can be added.
+    """
+
+    required: SequenceNotStr[str]
+    """List of names of required property when generating this parameter.
+
+    LLM will do its best to generate the required properties in its function
+    arguments. Property must exist in properties.
+    """
+
+
+class AgentOverrideRetellLlmGeneralToolAppTool(TypedDict, total=False):
+    app_id: Required[str]
+    """The connection (App) this tool runs against.
+
+    Must be a connection in the organization whose provider matches this tool's
+    provider.
+    """
+
+    app_tool_template_name: Required[str]
+    """
+    Name of the catalog template within the provider, as listed by
+    list-app-templates.
+    """
+
+    name: Required[str]
+    """Name of the tool.
+
+    Must be unique within the phase's tools; referenced by depends_on. Must be
+    consisted of a-z, A-Z, 0-9, or contain underscores and dashes, with a maximum
+    length of 64 (no space allowed).
+    """
+
+    provider: Required[str]
+    """Provider of the connection.
+
+    Must match the connection's provider; supported providers are listed by
+    list-app-templates.
+    """
+
+    type: Required[Literal["integration_app"]]
+
+    description: str
+    """
+    Only applies to during conversation functions; ignored by the pre/post
+    conversation. Overrides the catalog template's LLM-facing description.
+    """
+
+    enable_typing_sound: bool
+    """
+    Only applies to during conversation functions; ignored by the pre/post
+    conversation. If true, play a typing sound on the agent audio track while this
+    tool is executing. Useful when the tool takes a noticeable amount of time to
+    prevent silence on the call.
+    """
+
+    execution_message_description: str
+    """
+    Only applies to during conversation functions; ignored by the pre/post
+    conversation. The message for the agent to speak when executing the tool. Only
+    applicable when speak_during_execution or speak_before_execution is true.
+    """
+
+    execution_message_type: Literal["prompt", "static_text"]
+    """
+    Only applies to during conversation functions; ignored by the pre/post
+    conversation. Type of execution message. "prompt" means the agent will use
+    execution_message_description as a prompt to generate the message. "static_text"
+    means the agent will speak the execution_message_description directly. Defaults
+    to "prompt".
+    """
+
+    execution_status_variable: str
+    """Dynamic variable to store execution status as "success" or "failure".
+
+    Tools skipped by conditions or dependencies leave it unchanged.
+    """
+
+    output_selection: AgentOverrideRetellLlmGeneralToolAppToolOutputSelection
+    """Which fields of a successful JSON tool response the agent and the transcript
+    see.
+
+    Omit to keep all fields. Does not affect response_variables, which are always
+    extracted from the raw response. Non-JSON responses and failed tool results are
+    not filtered. Response size limits still apply.
+    """
+
+    parameters: Iterable[AgentOverrideRetellLlmGeneralToolAppToolParameter]
+    """The resolved input parameters, in order.
+
+    Properties may pin a value with const (including {{variable}} references) or
+    provide a description for LLM inference. Each property may also record
+    selected*input_mode, the editor mode the user selected ("const_enum",
+    "const_boolean", "const_value", "description_custom", or "description_preset");
+    it is stored and returned as-is, used only by the tool config UI. Omit the key
+    when no mode is recorded; when set, const*_ modes require a non-empty const, and
+    description\\___ modes must omit const entirely. Each parameter's required list
+    must match the schema returned by the corresponding step of the
+    get-app-tool-schema loop.
+    """
+
+    response_variables: Dict[str, str]
+    """
+    Mapping of a dynamic-variable name to the response field (dot-path) it is
+    populated from. Missing paths are ignored.
+    """
+
+    speak_after_execution: bool
+    """
+    Only applies to during conversation functions; ignored by the pre/post
+    conversation. Determines whether the agent would call LLM another time and speak
+    when the result of the tool is obtained.
+    """
+
+    speak_before_execution: bool
+    """During voice calls, finish speaking before starting this function.
+
+    If the caller interrupts the speech, start the function when playback stops.
+    Cannot be enabled with speak_during_execution. Ignored for chat and
+    pre/post-session tools.
+    """
+
+    speak_during_execution: bool
+    """
+    Only applies to during conversation functions; ignored by the pre/post
+    conversation. If true, will speak during execution.
+    """
+
+
+AgentOverrideRetellLlmGeneralTool: TypeAlias = Union[
+    AgentOverrideRetellLlmGeneralToolEscalateChatTool,
+    AgentOverrideRetellLlmGeneralToolEndCallTool,
+    AgentOverrideRetellLlmGeneralToolTransferCallTool,
+    AgentOverrideRetellLlmGeneralToolAgentSwapTool,
+    AgentOverrideRetellLlmGeneralToolPressDigitTool,
+    AgentOverrideRetellLlmGeneralToolSendSMSTool,
+    AgentOverrideRetellLlmGeneralToolCustomTool,
+    AgentOverrideRetellLlmGeneralToolCodeTool,
+    AgentOverrideRetellLlmGeneralToolExtractDynamicVariableTool,
+    AgentOverrideRetellLlmGeneralToolBridgeTransferTool,
+    AgentOverrideRetellLlmGeneralToolCancelTransferTool,
+    AgentOverrideRetellLlmGeneralToolMcpTool,
+    AgentOverrideRetellLlmGeneralToolAppTool,
+]
+
+
 class AgentOverrideRetellLlmKBConfig(TypedDict, total=False):
     """Knowledge base configuration for RAG retrieval."""
 
@@ -3301,7 +4813,7 @@ AgentOverrideRetellLlmModelConfig: TypeAlias = Union[
 class AgentOverrideRetellLlm(TypedDict, total=False):
     """Override Retell LLM configuration settings.
 
-    Only applicable when using Retell LLM as the response engine. Supported attributes - model_config, knowledge_base_ids, kb_config, start_speaker, begin_after_user_silence_ms, begin_message. A model_config override can set backup to null to remove it for this call, but cannot switch a speech-to-speech LLM to a cascading model.
+    Only applicable when using Retell LLM as the response engine. Supported attributes - model_config, knowledge_base_ids, kb_config, start_speaker, begin_after_user_silence_ms, begin_message, general_tools. A model_config override can set backup to null to remove it for this call, but cannot switch a speech-to-speech LLM to a cascading model.
     """
 
     begin_after_user_silence_ms: Optional[int]
@@ -3317,6 +4829,22 @@ class AgentOverrideRetellLlm(TypedDict, total=False):
 
     If not set, LLM will dynamically generate a message. If set to "", agent will
     wait for user to speak first.
+    """
+
+    general_tools: Optional[Iterable[AgentOverrideRetellLlmGeneralTool]]
+    """A list of tools the model may call (to get external knowledge, call API, etc).
+
+    You can select from some common predefined tools like end call, transfer call,
+    etc; or you can create your own custom tool for the LLM to use.
+
+    - Tools of LLM (with state) = general tools + state tools + state transitions
+    - Tools of LLM (no state) = general tools
+
+    In agent_override.retell_llm, this replaces the saved general tools for that
+    call only. Omit to keep the saved tools. Send [] or null to disable all general
+    tools. To disable one tool, send the complete list of tools to keep. State tools
+    and state transitions are unchanged. This override is not allowed when
+    authenticating with a public key.
     """
 
     kb_config: Optional[AgentOverrideRetellLlmKBConfig]
@@ -3370,7 +4898,7 @@ class AgentOverride(TypedDict, total=False):
 
     Only applicable when using Retell LLM as the response engine. Supported
     attributes - model_config, knowledge_base_ids, kb_config, start_speaker,
-    begin_after_user_silence_ms, begin_message. A model_config override can set
-    backup to null to remove it for this call, but cannot switch a speech-to-speech
-    LLM to a cascading model.
+    begin_after_user_silence_ms, begin_message, general_tools. A model_config
+    override can set backup to null to remove it for this call, but cannot switch a
+    speech-to-speech LLM to a cascading model.
     """
