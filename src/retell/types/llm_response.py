@@ -3491,6 +3491,12 @@ class LlmResponse(BaseModel):
 
     - Tools of LLM (with state) = general tools + state tools + state transitions
     - Tools of LLM (no state) = general tools
+
+    In agent_override.retell_llm, this replaces the saved general tools for that
+    call only. Omit to keep the saved tools. Send [] or null to disable all general
+    tools. To disable one tool, send the complete list of tools to keep. State tools
+    and state transitions are unchanged. This override is not allowed when
+    authenticating with a public key.
     """
 
     is_published: Optional[bool] = None

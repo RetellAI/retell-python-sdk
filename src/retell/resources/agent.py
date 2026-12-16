@@ -71,7 +71,13 @@ class AgentResource(SyncAPIResource):
         allow_user_dtmf: bool | Omit = omit,
         ambient_sound: Optional[
             Literal[
-                "coffee-shop", "convention-hall", "summer-outdoor", "mountain-outdoor", "static-noise", "call-center"
+                "coffee-shop",
+                "convention-hall",
+                "summer-outdoor",
+                "mountain-outdoor",
+                "static-noise",
+                "call-center",
+                "custom",
             ]
         ]
         | Omit = omit,
@@ -82,6 +88,7 @@ class AgentResource(SyncAPIResource):
         boosted_keywords: Optional[SequenceNotStr[str]] | Omit = omit,
         call_screening_option: Optional[agent_create_params.CallScreeningOption] | Omit = omit,
         contact_memory_config: agent_create_params.ContactMemoryConfig | Omit = omit,
+        custom_ambient_sound_asset_id: Optional[str] | Omit = omit,
         custom_stt_config: Optional[agent_create_params.CustomSttConfig] | Omit = omit,
         data_storage_retention_days: Optional[int] | Omit = omit,
         data_storage_setting: Literal["everything", "everything_except_pii", "basic_attributes_only"] | Omit = omit,
@@ -412,7 +419,8 @@ class AgentResource(SyncAPIResource):
                 [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/static-noise.wav)
               - `call-center`: Call center work noise.
                 [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/call-center.wav)
-                Set to `null` to remove ambient sound from this agent.
+              - `custom`: Uploaded audio selected by `custom_ambient_sound_asset_id`, looped
+                for the call. Set to `null` to remove ambient sound from this agent.
 
           ambient_sound_volume: If set, will control the volume of the ambient sound. Value ranging from [0,2].
               Lower value means quieter ambient sound, while higher value means louder ambient
@@ -448,6 +456,11 @@ class AgentResource(SyncAPIResource):
               supplied flags; omitted flags stay unchanged and an empty object has no effect.
               Set a flag to false to disable it. The configuration cannot be cleared. Existing
               agents without this configuration have both disabled.
+
+          custom_ambient_sound_asset_id: Asset ID of the uploaded background audio. Required when `ambient_sound` is
+              `custom`. Must reference an audio asset owned by the organization, uploaded
+              through create-asset. Omitted fields preserve the existing selection. Switching
+              to a preset or setting `ambient_sound` to null clears this reference.
 
           custom_stt_config: Custom STT configuration. Only used when stt_mode is set to custom.
 
@@ -671,6 +684,7 @@ class AgentResource(SyncAPIResource):
                     "boosted_keywords": boosted_keywords,
                     "call_screening_option": call_screening_option,
                     "contact_memory_config": contact_memory_config,
+                    "custom_ambient_sound_asset_id": custom_ambient_sound_asset_id,
                     "custom_stt_config": custom_stt_config,
                     "data_storage_retention_days": data_storage_retention_days,
                     "data_storage_setting": data_storage_setting,
@@ -789,7 +803,13 @@ class AgentResource(SyncAPIResource):
         allow_user_dtmf: bool | Omit = omit,
         ambient_sound: Optional[
             Literal[
-                "coffee-shop", "convention-hall", "summer-outdoor", "mountain-outdoor", "static-noise", "call-center"
+                "coffee-shop",
+                "convention-hall",
+                "summer-outdoor",
+                "mountain-outdoor",
+                "static-noise",
+                "call-center",
+                "custom",
             ]
         ]
         | Omit = omit,
@@ -800,6 +820,7 @@ class AgentResource(SyncAPIResource):
         boosted_keywords: Optional[SequenceNotStr[str]] | Omit = omit,
         call_screening_option: Optional[agent_update_params.CallScreeningOption] | Omit = omit,
         contact_memory_config: agent_update_params.ContactMemoryConfig | Omit = omit,
+        custom_ambient_sound_asset_id: Optional[str] | Omit = omit,
         custom_stt_config: Optional[agent_update_params.CustomSttConfig] | Omit = omit,
         data_storage_retention_days: Optional[int] | Omit = omit,
         data_storage_setting: Literal["everything", "everything_except_pii", "basic_attributes_only"] | Omit = omit,
@@ -1128,7 +1149,8 @@ class AgentResource(SyncAPIResource):
                 [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/static-noise.wav)
               - `call-center`: Call center work noise.
                 [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/call-center.wav)
-                Set to `null` to remove ambient sound from this agent.
+              - `custom`: Uploaded audio selected by `custom_ambient_sound_asset_id`, looped
+                for the call. Set to `null` to remove ambient sound from this agent.
 
           ambient_sound_volume: If set, will control the volume of the ambient sound. Value ranging from [0,2].
               Lower value means quieter ambient sound, while higher value means louder ambient
@@ -1164,6 +1186,11 @@ class AgentResource(SyncAPIResource):
               supplied flags; omitted flags stay unchanged and an empty object has no effect.
               Set a flag to false to disable it. The configuration cannot be cleared. Existing
               agents without this configuration have both disabled.
+
+          custom_ambient_sound_asset_id: Asset ID of the uploaded background audio. Required when `ambient_sound` is
+              `custom`. Must reference an audio asset owned by the organization, uploaded
+              through create-asset. Omitted fields preserve the existing selection. Switching
+              to a preset or setting `ambient_sound` to null clears this reference.
 
           custom_stt_config: Custom STT configuration. Only used when stt_mode is set to custom.
 
@@ -1389,6 +1416,7 @@ class AgentResource(SyncAPIResource):
                     "boosted_keywords": boosted_keywords,
                     "call_screening_option": call_screening_option,
                     "contact_memory_config": contact_memory_config,
+                    "custom_ambient_sound_asset_id": custom_ambient_sound_asset_id,
                     "custom_stt_config": custom_stt_config,
                     "data_storage_retention_days": data_storage_retention_days,
                     "data_storage_setting": data_storage_setting,
@@ -1951,7 +1979,13 @@ class AsyncAgentResource(AsyncAPIResource):
         allow_user_dtmf: bool | Omit = omit,
         ambient_sound: Optional[
             Literal[
-                "coffee-shop", "convention-hall", "summer-outdoor", "mountain-outdoor", "static-noise", "call-center"
+                "coffee-shop",
+                "convention-hall",
+                "summer-outdoor",
+                "mountain-outdoor",
+                "static-noise",
+                "call-center",
+                "custom",
             ]
         ]
         | Omit = omit,
@@ -1962,6 +1996,7 @@ class AsyncAgentResource(AsyncAPIResource):
         boosted_keywords: Optional[SequenceNotStr[str]] | Omit = omit,
         call_screening_option: Optional[agent_create_params.CallScreeningOption] | Omit = omit,
         contact_memory_config: agent_create_params.ContactMemoryConfig | Omit = omit,
+        custom_ambient_sound_asset_id: Optional[str] | Omit = omit,
         custom_stt_config: Optional[agent_create_params.CustomSttConfig] | Omit = omit,
         data_storage_retention_days: Optional[int] | Omit = omit,
         data_storage_setting: Literal["everything", "everything_except_pii", "basic_attributes_only"] | Omit = omit,
@@ -2292,7 +2327,8 @@ class AsyncAgentResource(AsyncAPIResource):
                 [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/static-noise.wav)
               - `call-center`: Call center work noise.
                 [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/call-center.wav)
-                Set to `null` to remove ambient sound from this agent.
+              - `custom`: Uploaded audio selected by `custom_ambient_sound_asset_id`, looped
+                for the call. Set to `null` to remove ambient sound from this agent.
 
           ambient_sound_volume: If set, will control the volume of the ambient sound. Value ranging from [0,2].
               Lower value means quieter ambient sound, while higher value means louder ambient
@@ -2328,6 +2364,11 @@ class AsyncAgentResource(AsyncAPIResource):
               supplied flags; omitted flags stay unchanged and an empty object has no effect.
               Set a flag to false to disable it. The configuration cannot be cleared. Existing
               agents without this configuration have both disabled.
+
+          custom_ambient_sound_asset_id: Asset ID of the uploaded background audio. Required when `ambient_sound` is
+              `custom`. Must reference an audio asset owned by the organization, uploaded
+              through create-asset. Omitted fields preserve the existing selection. Switching
+              to a preset or setting `ambient_sound` to null clears this reference.
 
           custom_stt_config: Custom STT configuration. Only used when stt_mode is set to custom.
 
@@ -2551,6 +2592,7 @@ class AsyncAgentResource(AsyncAPIResource):
                     "boosted_keywords": boosted_keywords,
                     "call_screening_option": call_screening_option,
                     "contact_memory_config": contact_memory_config,
+                    "custom_ambient_sound_asset_id": custom_ambient_sound_asset_id,
                     "custom_stt_config": custom_stt_config,
                     "data_storage_retention_days": data_storage_retention_days,
                     "data_storage_setting": data_storage_setting,
@@ -2669,7 +2711,13 @@ class AsyncAgentResource(AsyncAPIResource):
         allow_user_dtmf: bool | Omit = omit,
         ambient_sound: Optional[
             Literal[
-                "coffee-shop", "convention-hall", "summer-outdoor", "mountain-outdoor", "static-noise", "call-center"
+                "coffee-shop",
+                "convention-hall",
+                "summer-outdoor",
+                "mountain-outdoor",
+                "static-noise",
+                "call-center",
+                "custom",
             ]
         ]
         | Omit = omit,
@@ -2680,6 +2728,7 @@ class AsyncAgentResource(AsyncAPIResource):
         boosted_keywords: Optional[SequenceNotStr[str]] | Omit = omit,
         call_screening_option: Optional[agent_update_params.CallScreeningOption] | Omit = omit,
         contact_memory_config: agent_update_params.ContactMemoryConfig | Omit = omit,
+        custom_ambient_sound_asset_id: Optional[str] | Omit = omit,
         custom_stt_config: Optional[agent_update_params.CustomSttConfig] | Omit = omit,
         data_storage_retention_days: Optional[int] | Omit = omit,
         data_storage_setting: Literal["everything", "everything_except_pii", "basic_attributes_only"] | Omit = omit,
@@ -3008,7 +3057,8 @@ class AsyncAgentResource(AsyncAPIResource):
                 [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/static-noise.wav)
               - `call-center`: Call center work noise.
                 [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/call-center.wav)
-                Set to `null` to remove ambient sound from this agent.
+              - `custom`: Uploaded audio selected by `custom_ambient_sound_asset_id`, looped
+                for the call. Set to `null` to remove ambient sound from this agent.
 
           ambient_sound_volume: If set, will control the volume of the ambient sound. Value ranging from [0,2].
               Lower value means quieter ambient sound, while higher value means louder ambient
@@ -3044,6 +3094,11 @@ class AsyncAgentResource(AsyncAPIResource):
               supplied flags; omitted flags stay unchanged and an empty object has no effect.
               Set a flag to false to disable it. The configuration cannot be cleared. Existing
               agents without this configuration have both disabled.
+
+          custom_ambient_sound_asset_id: Asset ID of the uploaded background audio. Required when `ambient_sound` is
+              `custom`. Must reference an audio asset owned by the organization, uploaded
+              through create-asset. Omitted fields preserve the existing selection. Switching
+              to a preset or setting `ambient_sound` to null clears this reference.
 
           custom_stt_config: Custom STT configuration. Only used when stt_mode is set to custom.
 
@@ -3269,6 +3324,7 @@ class AsyncAgentResource(AsyncAPIResource):
                     "boosted_keywords": boosted_keywords,
                     "call_screening_option": call_screening_option,
                     "contact_memory_config": contact_memory_config,
+                    "custom_ambient_sound_asset_id": custom_ambient_sound_asset_id,
                     "custom_stt_config": custom_stt_config,
                     "data_storage_retention_days": data_storage_retention_days,
                     "data_storage_setting": data_storage_setting,

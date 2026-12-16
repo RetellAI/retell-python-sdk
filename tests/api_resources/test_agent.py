@@ -64,6 +64,7 @@ class TestAgent:
                 "enable_read": True,
                 "enable_update": True,
             },
+            custom_ambient_sound_asset_id="asset_abc123def456",
             custom_stt_config={
                 "endpointing_ms": 0,
                 "provider": "azure",
@@ -351,6 +352,7 @@ class TestAgent:
                 "enable_read": True,
                 "enable_update": True,
             },
+            custom_ambient_sound_asset_id="asset_abc123def456",
             custom_stt_config={
                 "endpointing_ms": 0,
                 "provider": "azure",
@@ -1083,6 +1085,7 @@ class TestAsyncAgent:
                 "enable_read": True,
                 "enable_update": True,
             },
+            custom_ambient_sound_asset_id="asset_abc123def456",
             custom_stt_config={
                 "endpointing_ms": 0,
                 "provider": "azure",
@@ -1370,6 +1373,7 @@ class TestAsyncAgent:
                 "enable_read": True,
                 "enable_update": True,
             },
+            custom_ambient_sound_asset_id="asset_abc123def456",
             custom_stt_config={
                 "endpointing_ms": 0,
                 "provider": "azure",
