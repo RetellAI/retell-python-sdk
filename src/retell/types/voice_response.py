@@ -9,7 +9,7 @@ __all__ = ["VoiceResponse"]
 
 
 class VoiceResponse(BaseModel):
-    gender: Literal["male", "female"]
+    gender: Literal["male", "female", "neutral"]
     """Gender of voice."""
 
     provider: Literal["elevenlabs", "openai", "cartesia", "minimax", "fish_audio", "inworld", "platform", "xai"]

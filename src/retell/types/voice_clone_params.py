@@ -22,3 +22,6 @@ class VoiceCloneParams(TypedDict, total=False):
 
     voice_provider: Required[Literal["elevenlabs", "cartesia", "minimax", "fish_audio", "platform", "inworld"]]
     """Voice provider to use for cloning."""
+
+    gender: Literal["male", "female", "neutral"]
+    """Gender of voice."""

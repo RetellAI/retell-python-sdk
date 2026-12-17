@@ -173,6 +173,7 @@ class VoiceResource(SyncAPIResource):
         files: SequenceNotStr[FileTypes],
         voice_name: str,
         voice_provider: Literal["elevenlabs", "cartesia", "minimax", "fish_audio", "platform", "inworld"],
+        gender: Literal["male", "female", "neutral"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -192,6 +193,8 @@ class VoiceResource(SyncAPIResource):
 
           voice_provider: Voice provider to use for cloning.
 
+          gender: Gender of voice.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -205,6 +208,7 @@ class VoiceResource(SyncAPIResource):
                 "files": files,
                 "voice_name": voice_name,
                 "voice_provider": voice_provider,
+                "gender": gender,
             },
             [["files", "<array>"]],
         )
@@ -422,6 +426,7 @@ class AsyncVoiceResource(AsyncAPIResource):
         files: SequenceNotStr[FileTypes],
         voice_name: str,
         voice_provider: Literal["elevenlabs", "cartesia", "minimax", "fish_audio", "platform", "inworld"],
+        gender: Literal["male", "female", "neutral"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -441,6 +446,8 @@ class AsyncVoiceResource(AsyncAPIResource):
 
           voice_provider: Voice provider to use for cloning.
 
+          gender: Gender of voice.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -454,6 +461,7 @@ class AsyncVoiceResource(AsyncAPIResource):
                 "files": files,
                 "voice_name": voice_name,
                 "voice_provider": voice_provider,
+                "gender": gender,
             },
             [["files", "<array>"]],
         )
