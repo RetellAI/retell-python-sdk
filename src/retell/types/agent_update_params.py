@@ -695,7 +695,6 @@ class AgentUpdateParams(TypedDict, total=False):
             "gpt-4o-mini-tts",
             "speech-02-turbo",
             "speech-2.8-turbo",
-            "s1",
             "s2-pro",
             "s2.1-pro",
             "drama-3",
