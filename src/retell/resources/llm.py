@@ -61,7 +61,6 @@ class LlmResource(SyncAPIResource):
         model_config: llm_create_params.ModelConfig | Omit = omit,
         start_speaker: Literal["user", "agent"] | Omit = omit,
         starting_state: Optional[str] | Omit = omit,
-        states: Optional[Iterable[llm_create_params.State]] | Omit = omit,
         voice_prompt: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -136,12 +135,6 @@ class LlmResource(SyncAPIResource):
 
           starting_state: Name of the starting state. Required if states is not empty.
 
-          states: States of the LLM. This is to help reduce prompt length and tool choices when
-              the call can be broken into distinct states. With shorter prompts and less
-              tools, the LLM can better focus and follow the rules, minimizing hallucination.
-              If this field is not set, the agent would only have general prompt and general
-              tools (essentially one state).
-
           voice_prompt: Prompt for the voice model when model_config.type is duplex: the agent's
               persona, speaking style, and when to hand a request to the backend.
               general_prompt is the backend's prompt, so put procedures, tool rules, and
@@ -173,7 +166,6 @@ class LlmResource(SyncAPIResource):
                     "model_config": model_config,
                     "start_speaker": start_speaker,
                     "starting_state": starting_state,
-                    "states": states,
                     "voice_prompt": voice_prompt,
                 },
                 llm_create_params.LlmCreateParams,
@@ -249,7 +241,6 @@ class LlmResource(SyncAPIResource):
         model_config: llm_update_params.ModelConfig | Omit = omit,
         start_speaker: Literal["user", "agent"] | Omit = omit,
         starting_state: Optional[str] | Omit = omit,
-        states: Optional[Iterable[llm_update_params.State]] | Omit = omit,
         voice_prompt: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -329,12 +320,6 @@ class LlmResource(SyncAPIResource):
 
           starting_state: Name of the starting state. Required if states is not empty.
 
-          states: States of the LLM. This is to help reduce prompt length and tool choices when
-              the call can be broken into distinct states. With shorter prompts and less
-              tools, the LLM can better focus and follow the rules, minimizing hallucination.
-              If this field is not set, the agent would only have general prompt and general
-              tools (essentially one state).
-
           voice_prompt: Prompt for the voice model when model_config.type is duplex: the agent's
               persona, speaking style, and when to hand a request to the backend.
               general_prompt is the backend's prompt, so put procedures, tool rules, and
@@ -368,7 +353,6 @@ class LlmResource(SyncAPIResource):
                     "model_config": model_config,
                     "start_speaker": start_speaker,
                     "starting_state": starting_state,
-                    "states": states,
                     "voice_prompt": voice_prompt,
                 },
                 llm_update_params.LlmUpdateParams,
@@ -518,7 +502,6 @@ class AsyncLlmResource(AsyncAPIResource):
         model_config: llm_create_params.ModelConfig | Omit = omit,
         start_speaker: Literal["user", "agent"] | Omit = omit,
         starting_state: Optional[str] | Omit = omit,
-        states: Optional[Iterable[llm_create_params.State]] | Omit = omit,
         voice_prompt: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -593,12 +576,6 @@ class AsyncLlmResource(AsyncAPIResource):
 
           starting_state: Name of the starting state. Required if states is not empty.
 
-          states: States of the LLM. This is to help reduce prompt length and tool choices when
-              the call can be broken into distinct states. With shorter prompts and less
-              tools, the LLM can better focus and follow the rules, minimizing hallucination.
-              If this field is not set, the agent would only have general prompt and general
-              tools (essentially one state).
-
           voice_prompt: Prompt for the voice model when model_config.type is duplex: the agent's
               persona, speaking style, and when to hand a request to the backend.
               general_prompt is the backend's prompt, so put procedures, tool rules, and
@@ -630,7 +607,6 @@ class AsyncLlmResource(AsyncAPIResource):
                     "model_config": model_config,
                     "start_speaker": start_speaker,
                     "starting_state": starting_state,
-                    "states": states,
                     "voice_prompt": voice_prompt,
                 },
                 llm_create_params.LlmCreateParams,
@@ -706,7 +682,6 @@ class AsyncLlmResource(AsyncAPIResource):
         model_config: llm_update_params.ModelConfig | Omit = omit,
         start_speaker: Literal["user", "agent"] | Omit = omit,
         starting_state: Optional[str] | Omit = omit,
-        states: Optional[Iterable[llm_update_params.State]] | Omit = omit,
         voice_prompt: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -786,12 +761,6 @@ class AsyncLlmResource(AsyncAPIResource):
 
           starting_state: Name of the starting state. Required if states is not empty.
 
-          states: States of the LLM. This is to help reduce prompt length and tool choices when
-              the call can be broken into distinct states. With shorter prompts and less
-              tools, the LLM can better focus and follow the rules, minimizing hallucination.
-              If this field is not set, the agent would only have general prompt and general
-              tools (essentially one state).
-
           voice_prompt: Prompt for the voice model when model_config.type is duplex: the agent's
               persona, speaking style, and when to hand a request to the backend.
               general_prompt is the backend's prompt, so put procedures, tool rules, and
@@ -825,7 +794,6 @@ class AsyncLlmResource(AsyncAPIResource):
                     "model_config": model_config,
                     "start_speaker": start_speaker,
                     "starting_state": starting_state,
-                    "states": states,
                     "voice_prompt": voice_prompt,
                 },
                 llm_update_params.LlmUpdateParams,
