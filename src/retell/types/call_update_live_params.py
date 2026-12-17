@@ -45,8 +45,9 @@ class CallControl(TypedDict, total=False):
     user is currently speaking, this field is a no-op so the agent does not talk
     over them. This field respects the agent's `interruption_sensitivity`: when
     sensitivity is `0` the agent's current speech is treated as uninterruptible, so
-    `trigger_response` is a no-op while the agent is speaking. Omitting or setting
-    `false` leaves the call untouched.
+    `trigger_response` is a no-op while the agent is speaking. It is also a no-op
+    during the agent's opening message when `allow_begin_message_interruption` is
+    `false`. Omitting or setting `false` leaves the call untouched.
     """
 
 
