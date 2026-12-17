@@ -151,6 +151,17 @@ class TestVoice:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
+    def test_method_clone_with_all_params(self, client: Retell) -> None:
+        voice = client.voice.clone(
+            files=[b"Example data"],
+            voice_name="x",
+            voice_provider="elevenlabs",
+            gender="male",
+        )
+        assert_matches_type(VoiceResponse, voice, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
     def test_raw_response_clone(self, client: Retell) -> None:
         response = client.voice.with_raw_response.clone(
             files=[b"Example data"],
@@ -353,6 +364,17 @@ class TestAsyncVoice:
             files=[b"Example data"],
             voice_name="x",
             voice_provider="elevenlabs",
+        )
+        assert_matches_type(VoiceResponse, voice, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_clone_with_all_params(self, async_client: AsyncRetell) -> None:
+        voice = await async_client.voice.clone(
+            files=[b"Example data"],
+            voice_name="x",
+            voice_provider="elevenlabs",
+            gender="male",
         )
         assert_matches_type(VoiceResponse, voice, path=["response"])
 
