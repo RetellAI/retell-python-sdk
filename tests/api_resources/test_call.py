@@ -586,6 +586,7 @@ class TestCall:
                     "start_speaker": "agent",
                 },
                 "retell_llm": {
+                    "allow_begin_message_interruption": False,
                     "begin_after_user_silence_ms": 2000,
                     "begin_message": "Hey I am a virtual assistant calling from Retell Hospital.",
                     "general_tools": [
@@ -889,6 +890,7 @@ class TestCall:
                     "start_speaker": "agent",
                 },
                 "retell_llm": {
+                    "allow_begin_message_interruption": False,
                     "begin_after_user_silence_ms": 2000,
                     "begin_message": "Hey I am a virtual assistant calling from Retell Hospital.",
                     "general_tools": [
@@ -1229,6 +1231,7 @@ class TestCall:
                     "start_speaker": "agent",
                 },
                 "retell_llm": {
+                    "allow_begin_message_interruption": False,
                     "begin_after_user_silence_ms": 2000,
                     "begin_message": "Hey I am a virtual assistant calling from Retell Hospital.",
                     "general_tools": [
@@ -2057,6 +2060,7 @@ class TestAsyncCall:
                     "start_speaker": "agent",
                 },
                 "retell_llm": {
+                    "allow_begin_message_interruption": False,
                     "begin_after_user_silence_ms": 2000,
                     "begin_message": "Hey I am a virtual assistant calling from Retell Hospital.",
                     "general_tools": [
@@ -2360,6 +2364,7 @@ class TestAsyncCall:
                     "start_speaker": "agent",
                 },
                 "retell_llm": {
+                    "allow_begin_message_interruption": False,
                     "begin_after_user_silence_ms": 2000,
                     "begin_message": "Hey I am a virtual assistant calling from Retell Hospital.",
                     "general_tools": [
@@ -2700,6 +2705,7 @@ class TestAsyncCall:
                     "start_speaker": "agent",
                 },
                 "retell_llm": {
+                    "allow_begin_message_interruption": False,
                     "begin_after_user_silence_ms": 2000,
                     "begin_message": "Hey I am a virtual assistant calling from Retell Hospital.",
                     "general_tools": [
