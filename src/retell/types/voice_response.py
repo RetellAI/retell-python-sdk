@@ -16,6 +16,7 @@ class VoiceResponse(BaseModel):
     """Indicates the provider of voice.
 
     `xai` voices can only be used with the `grok-voice-3.0` speech-to-speech model.
+    `openai` custom voices can only be used with GPT Live models.
     """
 
     voice_id: str

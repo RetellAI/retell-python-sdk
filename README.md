@@ -164,8 +164,11 @@ from retell import Retell
 
 client = Retell()
 
-client.asset.create(
-    file=Path("/path/to/file"),
+client.voice.clone(
+    files=[b"Example data"],
+    voice_name="x",
+    voice_provider="elevenlabs",
+    consent_recording=Path("/path/to/file"),
 )
 ```
 
