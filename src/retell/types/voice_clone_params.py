@@ -13,15 +13,30 @@ class VoiceCloneParams(TypedDict, total=False):
     files: Required[SequenceNotStr[FileTypes]]
     """Audio files to use for voice cloning.
 
-    Up to 25 files allowed. For Cartesia and MiniMax, only 1 file is supported. For
-    Inworld, up to 3 files are supported.
+    Up to 25 files allowed. For Cartesia, MiniMax, OpenAI and xAI, only 1 file is
+    supported. For Inworld, up to 3 files are supported.
     """
 
     voice_name: Required[str]
     """Name for the cloned voice"""
 
-    voice_provider: Required[Literal["elevenlabs", "cartesia", "minimax", "fish_audio", "platform", "inworld"]]
-    """Voice provider to use for cloning."""
+    voice_provider: Required[
+        Literal["elevenlabs", "cartesia", "minimax", "fish_audio", "platform", "inworld", "openai", "xai"]
+    ]
+    """Voice provider to use for cloning.
+
+    `openai` and `xai` are available to Enterprise customers; other customers can
+    contact support to enable them. An `openai` clone works only with GPT Live
+    models, and an `xai` clone only with Grok speech-to-speech models.
+    """
+
+    consent_recording: FileTypes
+    """Required for OpenAI.
+
+    A recording of the same speaker reading, word for word, "I am the owner of this
+    voice and I consent to OpenAI using this voice to create a synthetic voice
+    model."
+    """
 
     gender: Literal["male", "female", "neutral"]
-    """Gender of voice."""
+    """Gender of voice. Required for `openai` and `xai`."""

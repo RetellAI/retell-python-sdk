@@ -172,7 +172,10 @@ class VoiceResource(SyncAPIResource):
         *,
         files: SequenceNotStr[FileTypes],
         voice_name: str,
-        voice_provider: Literal["elevenlabs", "cartesia", "minimax", "fish_audio", "platform", "inworld"],
+        voice_provider: Literal[
+            "elevenlabs", "cartesia", "minimax", "fish_audio", "platform", "inworld", "openai", "xai"
+        ],
+        consent_recording: FileTypes | Omit = omit,
         gender: Literal["male", "female", "neutral"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -186,14 +189,22 @@ class VoiceResource(SyncAPIResource):
         Clone a voice from audio files
 
         Args:
-          files: Audio files to use for voice cloning. Up to 25 files allowed. For Cartesia and
-              MiniMax, only 1 file is supported. For Inworld, up to 3 files are supported.
+          files: Audio files to use for voice cloning. Up to 25 files allowed. For Cartesia,
+              MiniMax, OpenAI and xAI, only 1 file is supported. For Inworld, up to 3 files
+              are supported.
 
           voice_name: Name for the cloned voice
 
-          voice_provider: Voice provider to use for cloning.
+          voice_provider: Voice provider to use for cloning. `openai` and `xai` are available to
+              Enterprise customers; other customers can contact support to enable them. An
+              `openai` clone works only with GPT Live models, and an `xai` clone only with
+              Grok speech-to-speech models.
 
-          gender: Gender of voice.
+          consent_recording: Required for OpenAI. A recording of the same speaker reading, word for word, "I
+              am the owner of this voice and I consent to OpenAI using this voice to create a
+              synthetic voice model."
+
+          gender: Gender of voice. Required for `openai` and `xai`.
 
           extra_headers: Send extra headers
 
@@ -208,11 +219,14 @@ class VoiceResource(SyncAPIResource):
                 "files": files,
                 "voice_name": voice_name,
                 "voice_provider": voice_provider,
+                "consent_recording": consent_recording,
                 "gender": gender,
             },
-            [["files", "<array>"]],
+            [["files", "<array>"], ["consent_recording"]],
         )
-        extracted_files = extract_files(cast(Mapping[str, object], body), paths=[["files", "<array>"]])
+        extracted_files = extract_files(
+            cast(Mapping[str, object], body), paths=[["files", "<array>"], ["consent_recording"]]
+        )
         # It should be noted that the actual Content-Type header that will be
         # sent to the server will contain a `boundary` parameter, e.g.
         # multipart/form-data; boundary=---abc--
@@ -425,7 +439,10 @@ class AsyncVoiceResource(AsyncAPIResource):
         *,
         files: SequenceNotStr[FileTypes],
         voice_name: str,
-        voice_provider: Literal["elevenlabs", "cartesia", "minimax", "fish_audio", "platform", "inworld"],
+        voice_provider: Literal[
+            "elevenlabs", "cartesia", "minimax", "fish_audio", "platform", "inworld", "openai", "xai"
+        ],
+        consent_recording: FileTypes | Omit = omit,
         gender: Literal["male", "female", "neutral"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -439,14 +456,22 @@ class AsyncVoiceResource(AsyncAPIResource):
         Clone a voice from audio files
 
         Args:
-          files: Audio files to use for voice cloning. Up to 25 files allowed. For Cartesia and
-              MiniMax, only 1 file is supported. For Inworld, up to 3 files are supported.
+          files: Audio files to use for voice cloning. Up to 25 files allowed. For Cartesia,
+              MiniMax, OpenAI and xAI, only 1 file is supported. For Inworld, up to 3 files
+              are supported.
 
           voice_name: Name for the cloned voice
 
-          voice_provider: Voice provider to use for cloning.
+          voice_provider: Voice provider to use for cloning. `openai` and `xai` are available to
+              Enterprise customers; other customers can contact support to enable them. An
+              `openai` clone works only with GPT Live models, and an `xai` clone only with
+              Grok speech-to-speech models.
 
-          gender: Gender of voice.
+          consent_recording: Required for OpenAI. A recording of the same speaker reading, word for word, "I
+              am the owner of this voice and I consent to OpenAI using this voice to create a
+              synthetic voice model."
+
+          gender: Gender of voice. Required for `openai` and `xai`.
 
           extra_headers: Send extra headers
 
@@ -461,11 +486,14 @@ class AsyncVoiceResource(AsyncAPIResource):
                 "files": files,
                 "voice_name": voice_name,
                 "voice_provider": voice_provider,
+                "consent_recording": consent_recording,
                 "gender": gender,
             },
-            [["files", "<array>"]],
+            [["files", "<array>"], ["consent_recording"]],
         )
-        extracted_files = extract_files(cast(Mapping[str, object], body), paths=[["files", "<array>"]])
+        extracted_files = extract_files(
+            cast(Mapping[str, object], body), paths=[["files", "<array>"], ["consent_recording"]]
+        )
         # It should be noted that the actual Content-Type header that will be
         # sent to the server will contain a `boundary` parameter, e.g.
         # multipart/form-data; boundary=---abc--

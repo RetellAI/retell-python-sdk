@@ -156,6 +156,7 @@ class TestVoice:
             files=[b"Example data"],
             voice_name="x",
             voice_provider="elevenlabs",
+            consent_recording=b"Example data",
             gender="male",
         )
         assert_matches_type(VoiceResponse, voice, path=["response"])
@@ -374,6 +375,7 @@ class TestAsyncVoice:
             files=[b"Example data"],
             voice_name="x",
             voice_provider="elevenlabs",
+            consent_recording=b"Example data",
             gender="male",
         )
         assert_matches_type(VoiceResponse, voice, path=["response"])
