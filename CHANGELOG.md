@@ -1,5 +1,22 @@
 # Changelog
 
+## [6.2.30](https://github.com/RetellAI/retell-python-sdk/compare/v6.2.29...v6.2.30) (2026-12-18)
+
+
+### Bug Fixes
+
+* **api:** Add custom to ambient_sound options and custom_ambient_sound_asset_id to agent settings for uploaded audio. ([090add7](https://github.com/RetellAI/retell-python-sdk/commit/090add75aa1f36e98b2b07539c986ff043a3d8e2))
+* **api:** Add hd_voice to call responses to show whether AMR-WB was selected during initial SIP negotiation. ([d36867c](https://github.com/RetellAI/retell-python-sdk/commit/d36867c2024a7c14c62caa01a15fcace51ba4acf))
+* **api:** Add neutral to voice gender values in voice objects. ([27ab97e](https://github.com/RetellAI/retell-python-sdk/commit/27ab97e1c43c37e3784c2df43719f801de5fff93))
+* **api:** Add nullable allow_begin_message_interruption boolean to Retell LLM override settings, defaulting to true. ([42344f3](https://github.com/RetellAI/retell-python-sdk/commit/42344f306ae2a2d2b4270d6dc73357ade9f277f3))
+* **api:** Add optional gender field with male, female, and neutral values to voice cloning requests. ([27ab97e](https://github.com/RetellAI/retell-python-sdk/commit/27ab97e1c43c37e3784c2df43719f801de5fff93))
+* **api:** Add optional idempotency_key to asset create multipart requests, limited to 5 to 255 letters, digits, underscores, or hyphens. ([a5977a0](https://github.com/RetellAI/retell-python-sdk/commit/a5977a0892b1347f0e65c54cc7433aa52cd07251))
+* **api:** Extend SIP codec preferences to enterprise Bandwidth phone numbers, in addition to custom phone numbers. ([d36867c](https://github.com/RetellAI/retell-python-sdk/commit/d36867c2024a7c14c62caa01a15fcace51ba4acf))
+* **api:** Remove general_tools from Retell LLM settings and add it to agent override retell_llm settings. ([090add7](https://github.com/RetellAI/retell-python-sdk/commit/090add75aa1f36e98b2b07539c986ff043a3d8e2))
+* **api:** Remove s1 from the voice_model options for voices. ([a1e327f](https://github.com/RetellAI/retell-python-sdk/commit/a1e327fad9f19827a9641639f7d2aa34d688d4f8))
+* **api:** Remove the deprecated states field from Retell LLM objects. ([5a8bde8](https://github.com/RetellAI/retell-python-sdk/commit/5a8bde8c4dc162fcea67973d9a00f93223616467))
+* **api:** When false, users cannot interrupt the opening message, including begin_message and LLM-generated openings. ([42344f3](https://github.com/RetellAI/retell-python-sdk/commit/42344f306ae2a2d2b4270d6dc73357ade9f277f3))
+
 ## [6.2.29](https://github.com/RetellAI/retell-python-sdk/compare/v6.2.28...v6.2.29) (2026-12-14)
 
 ### Highlights
