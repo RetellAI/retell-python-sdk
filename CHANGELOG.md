@@ -1,5 +1,13 @@
 # Changelog
 
+## [6.2.31](https://github.com/RetellAI/retell-python-sdk/compare/v6.2.30...v6.2.31) (2026-12-19)
+
+
+### Bug Fixes
+
+* **api:** Add gemini-helium as an available LLM model for agents. ([957e970](https://github.com/RetellAI/retell-python-sdk/commit/957e970a94fb1c92ac046e79691e71d2d4d7c882))
+* **api:** Add openai and xai to voice cloning providers, with an optional consent_recording upload required for openai clones, and a 403 response to the clone endpoint. ([9116942](https://github.com/RetellAI/retell-python-sdk/commit/9116942db6d8f32bf902014b37bba01ae20cf613))
+
 ## [6.2.30](https://github.com/RetellAI/retell-python-sdk/compare/v6.2.29...v6.2.30) (2026-12-18)
 
 ### Highlights
