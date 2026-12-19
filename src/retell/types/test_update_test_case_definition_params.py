@@ -61,6 +61,7 @@ class TestUpdateTestCaseDefinitionParams(TypedDict, total=False):
         "gemini-3.7-flash",
         "gemini-3.8-flash",
         "gemini-4-neon",
+        "gemini-helium",
         "gemini-4-hydrogen",
         "gemini-4-carbon",
         "gemini-4-argon",
