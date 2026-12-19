@@ -204,7 +204,7 @@ class VoiceResource(SyncAPIResource):
               am the owner of this voice and I consent to OpenAI using this voice to create a
               synthetic voice model."
 
-          gender: Gender of voice. Required for `openai` and `xai`.
+          gender: Gender of voice.
 
           extra_headers: Send extra headers
 
@@ -471,7 +471,7 @@ class AsyncVoiceResource(AsyncAPIResource):
               am the owner of this voice and I consent to OpenAI using this voice to create a
               synthetic voice model."
 
-          gender: Gender of voice. Required for `openai` and `xai`.
+          gender: Gender of voice.
 
           extra_headers: Send extra headers
 

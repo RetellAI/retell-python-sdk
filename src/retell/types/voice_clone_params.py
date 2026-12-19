@@ -39,4 +39,4 @@ class VoiceCloneParams(TypedDict, total=False):
     """
 
     gender: Literal["male", "female", "neutral"]
-    """Gender of voice. Required for `openai` and `xai`."""
+    """Gender of voice."""
