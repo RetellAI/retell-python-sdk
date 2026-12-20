@@ -59,6 +59,7 @@ class ChatResource(SyncAPIResource):
         self,
         *,
         agent_id: str,
+        agent_override: chat_create_params.AgentOverride | Omit = omit,
         agent_version: Union[str, int] | Omit = omit,
         metadata: object | Omit = omit,
         retell_llm_dynamic_variables: Dict[str, str] | Omit = omit,
@@ -78,6 +79,10 @@ class ChatResource(SyncAPIResource):
 
         Args:
           agent_id: The chat agent to use for the chat.
+
+          agent_override: Override settings for this chat session. Supplied overrides are saved when the
+              chat is created and do not modify the saved agent or response engine. Swapped
+              agents use their own settings.
 
           agent_version: The version of the chat agent to use for the chat. If not provided, will default
               to latest version.
@@ -103,6 +108,7 @@ class ChatResource(SyncAPIResource):
             body=maybe_transform(
                 {
                     "agent_id": agent_id,
+                    "agent_override": agent_override,
                     "agent_version": agent_version,
                     "metadata": metadata,
                     "retell_llm_dynamic_variables": retell_llm_dynamic_variables,
@@ -708,6 +714,7 @@ class AsyncChatResource(AsyncAPIResource):
         self,
         *,
         agent_id: str,
+        agent_override: chat_create_params.AgentOverride | Omit = omit,
         agent_version: Union[str, int] | Omit = omit,
         metadata: object | Omit = omit,
         retell_llm_dynamic_variables: Dict[str, str] | Omit = omit,
@@ -727,6 +734,10 @@ class AsyncChatResource(AsyncAPIResource):
 
         Args:
           agent_id: The chat agent to use for the chat.
+
+          agent_override: Override settings for this chat session. Supplied overrides are saved when the
+              chat is created and do not modify the saved agent or response engine. Swapped
+              agents use their own settings.
 
           agent_version: The version of the chat agent to use for the chat. If not provided, will default
               to latest version.
@@ -752,6 +763,7 @@ class AsyncChatResource(AsyncAPIResource):
             body=await async_maybe_transform(
                 {
                     "agent_id": agent_id,
+                    "agent_override": agent_override,
                     "agent_version": agent_version,
                     "metadata": metadata,
                     "retell_llm_dynamic_variables": retell_llm_dynamic_variables,
