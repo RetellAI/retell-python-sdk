@@ -5119,6 +5119,13 @@ class ComponentNodeEndNode(TypedDict, total=False):
     instruction: ComponentNodeEndNodeInstruction
     """What to say when ending the call, only used when speak during execution"""
 
+    interruption_sensitivity: Optional[float]
+    """Overrides the agent's interruption sensitivity while this node is active.
+
+    Set to 0 to prevent speech interruptions. Omit or set to null to inherit the
+    agent setting. Not applied in Flex Mode.
+    """
+
     model_config: ComponentNodeEndNodeModelConfig
     """Model override for this node. Only cascading flows use it."""
 
@@ -7511,6 +7518,14 @@ class ComponentNodeTransferCallNode(TypedDict, total=False):
     instruction: ComponentNodeTransferCallNodeInstruction
     """What to say when transferring the call, only used when speak during execution"""
 
+    interruption_sensitivity: Optional[float]
+    """
+    Overrides interruption sensitivity for this node's speech before the transfer
+    starts. Set to 0 to prevent speech interruptions. Omit or set to null to inherit
+    the agent setting. Does not change interruption or cancellation during transfer.
+    Not applied in Flex Mode.
+    """
+
     model_config: ComponentNodeTransferCallNodeModelConfig
     """Model override for this node. Only cascading flows use it."""
 
@@ -7519,6 +7534,13 @@ class ComponentNodeTransferCallNode(TypedDict, total=False):
 
     speak_during_execution: bool
     """If true, will speak during execution"""
+
+    voice_speed: Optional[float]
+    """Overrides voice speed for this node's speech and warm-transfer handoff messages.
+
+    Omit or set to null to inherit the agent setting. A configured transfer agent
+    keeps its own settings. Not applied in Flex Mode.
+    """
 
 
 class ComponentNodePressDigitNodeInstruction(TypedDict, total=False):
@@ -16185,6 +16207,13 @@ class NodeEndNode(TypedDict, total=False):
     instruction: NodeEndNodeInstruction
     """What to say when ending the call, only used when speak during execution"""
 
+    interruption_sensitivity: Optional[float]
+    """Overrides the agent's interruption sensitivity while this node is active.
+
+    Set to 0 to prevent speech interruptions. Omit or set to null to inherit the
+    agent setting. Not applied in Flex Mode.
+    """
+
     model_config: NodeEndNodeModelConfig
     """Model override for this node. Only cascading flows use it."""
 
@@ -18512,6 +18541,14 @@ class NodeTransferCallNode(TypedDict, total=False):
     instruction: NodeTransferCallNodeInstruction
     """What to say when transferring the call, only used when speak during execution"""
 
+    interruption_sensitivity: Optional[float]
+    """
+    Overrides interruption sensitivity for this node's speech before the transfer
+    starts. Set to 0 to prevent speech interruptions. Omit or set to null to inherit
+    the agent setting. Does not change interruption or cancellation during transfer.
+    Not applied in Flex Mode.
+    """
+
     model_config: NodeTransferCallNodeModelConfig
     """Model override for this node. Only cascading flows use it."""
 
@@ -18520,6 +18557,13 @@ class NodeTransferCallNode(TypedDict, total=False):
 
     speak_during_execution: bool
     """If true, will speak during execution"""
+
+    voice_speed: Optional[float]
+    """Overrides voice speed for this node's speech and warm-transfer handoff messages.
+
+    Omit or set to null to inherit the agent setting. A configured transfer agent
+    keeps its own settings. Not applied in Flex Mode.
+    """
 
 
 class NodePressDigitNodeInstruction(TypedDict, total=False):
