@@ -2,16 +2,14 @@
 
 ## [6.2.31](https://github.com/RetellAI/retell-python-sdk/compare/v6.2.30...v6.2.31) (2026-12-21)
 
+### Highlights
 
-### Bug Fixes
-
-* **api:** Add gemini-helium as an available LLM model for agents. ([957e970](https://github.com/RetellAI/retell-python-sdk/commit/957e970a94fb1c92ac046e79691e71d2d4d7c882))
-* **api:** Add openai and xai to voice cloning providers, with an optional consent_recording upload required for openai clones, and a 403 response to the clone endpoint. ([9116942](https://github.com/RetellAI/retell-python-sdk/commit/9116942db6d8f32bf902014b37bba01ae20cf613))
-* **api:** Add optional interruption_sensitivity node override to end and transfer call nodes, not applied in Flex Mode. ([207df04](https://github.com/RetellAI/retell-python-sdk/commit/207df047fe72cdf7872c6cd05efdbee05b57d373))
-* **api:** Add optional voice_speed node override to transfer call nodes, not applied in Flex Mode. ([207df04](https://github.com/RetellAI/retell-python-sdk/commit/207df047fe72cdf7872c6cd05efdbee05b57d373))
-* **api:** Add the optional agent_override field to chat creation for session-level model, knowledge base, retrieval, start speaker, and begin message overrides. ([04bbfbb](https://github.com/RetellAI/retell-python-sdk/commit/04bbfbbd11a4739ab4414934e38965d3359f0f36))
-* **api:** Change the chat completion creation success response from 201 to 200. ([04bbfbb](https://github.com/RetellAI/retell-python-sdk/commit/04bbfbbd11a4739ab4414934e38965d3359f0f36))
-* **api:** Prompts and tools cannot be overridden in chat agent overrides. ([04bbfbb](https://github.com/RetellAI/retell-python-sdk/commit/04bbfbbd11a4739ab4414934e38965d3359f0f36))
+* Add agent_override to create-chat for per-chat model and knowledge settings.
+* Add OpenAI and xAI voice cloning, with consent recording upload.
+* Add Gemini Helium model option.
+* Add interruption sensitivity to end and transfer call nodes.
+* Add voice speed override to transfer call nodes.
+* Return 200 instead of 201 for chat completion creation.
 
 ## [6.2.30](https://github.com/RetellAI/retell-python-sdk/compare/v6.2.29...v6.2.30) (2026-12-18)
 
