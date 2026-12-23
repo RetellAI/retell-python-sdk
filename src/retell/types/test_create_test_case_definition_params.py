@@ -62,6 +62,7 @@ class TestCreateTestCaseDefinitionParams(TypedDict, total=False):
         "claude-5-opus",
         "claude-5.5-opus",
         "claude-5-sonnet",
+        "claude-5.6-sonnet",
         "claude-5.5-sonnet",
         "claude-5.5-haiku",
         "claude-4.5-haiku",
