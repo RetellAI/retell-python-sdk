@@ -175,6 +175,29 @@ class VoiceResource(SyncAPIResource):
         voice_provider: Literal[
             "elevenlabs", "cartesia", "minimax", "fish_audio", "platform", "inworld", "openai", "xai"
         ],
+        accent: Literal[
+            "American",
+            "British",
+            "Mexican",
+            "Indian",
+            "German",
+            "Spanish",
+            "Australian",
+            "Chinese",
+            "French",
+            "Brazilian",
+            "Japanese",
+            "Filipino",
+            "Irish",
+            "Argentine",
+            "Italian",
+            "Portuguese",
+            "Dutch",
+            "Indonesian",
+            "Singaporean",
+        ]
+        | Omit = omit,
+        age: Literal["Young", "Middle Aged", "Old"] | Omit = omit,
         consent_recording: FileTypes | Omit = omit,
         gender: Literal["male", "female", "neutral"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -200,6 +223,10 @@ class VoiceResource(SyncAPIResource):
               `openai` clone works only with GPT Live models, and an `xai` clone only with
               Grok speech-to-speech models.
 
+          accent: Accent of voice.
+
+          age: Age of voice.
+
           consent_recording: Required for OpenAI. A recording of the same speaker reading, word for word, "I
               am the owner of this voice and I consent to OpenAI using this voice to create a
               synthetic voice model."
@@ -219,6 +246,8 @@ class VoiceResource(SyncAPIResource):
                 "files": files,
                 "voice_name": voice_name,
                 "voice_provider": voice_provider,
+                "accent": accent,
+                "age": age,
                 "consent_recording": consent_recording,
                 "gender": gender,
             },
@@ -442,6 +471,29 @@ class AsyncVoiceResource(AsyncAPIResource):
         voice_provider: Literal[
             "elevenlabs", "cartesia", "minimax", "fish_audio", "platform", "inworld", "openai", "xai"
         ],
+        accent: Literal[
+            "American",
+            "British",
+            "Mexican",
+            "Indian",
+            "German",
+            "Spanish",
+            "Australian",
+            "Chinese",
+            "French",
+            "Brazilian",
+            "Japanese",
+            "Filipino",
+            "Irish",
+            "Argentine",
+            "Italian",
+            "Portuguese",
+            "Dutch",
+            "Indonesian",
+            "Singaporean",
+        ]
+        | Omit = omit,
+        age: Literal["Young", "Middle Aged", "Old"] | Omit = omit,
         consent_recording: FileTypes | Omit = omit,
         gender: Literal["male", "female", "neutral"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -467,6 +519,10 @@ class AsyncVoiceResource(AsyncAPIResource):
               `openai` clone works only with GPT Live models, and an `xai` clone only with
               Grok speech-to-speech models.
 
+          accent: Accent of voice.
+
+          age: Age of voice.
+
           consent_recording: Required for OpenAI. A recording of the same speaker reading, word for word, "I
               am the owner of this voice and I consent to OpenAI using this voice to create a
               synthetic voice model."
@@ -486,6 +542,8 @@ class AsyncVoiceResource(AsyncAPIResource):
                 "files": files,
                 "voice_name": voice_name,
                 "voice_provider": voice_provider,
+                "accent": accent,
+                "age": age,
                 "consent_recording": consent_recording,
                 "gender": gender,
             },

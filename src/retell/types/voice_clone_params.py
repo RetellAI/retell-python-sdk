@@ -30,6 +30,32 @@ class VoiceCloneParams(TypedDict, total=False):
     models, and an `xai` clone only with Grok speech-to-speech models.
     """
 
+    accent: Literal[
+        "American",
+        "British",
+        "Mexican",
+        "Indian",
+        "German",
+        "Spanish",
+        "Australian",
+        "Chinese",
+        "French",
+        "Brazilian",
+        "Japanese",
+        "Filipino",
+        "Irish",
+        "Argentine",
+        "Italian",
+        "Portuguese",
+        "Dutch",
+        "Indonesian",
+        "Singaporean",
+    ]
+    """Accent of voice."""
+
+    age: Literal["Young", "Middle Aged", "Old"]
+    """Age of voice."""
+
     consent_recording: FileTypes
     """Required for OpenAI.
 
