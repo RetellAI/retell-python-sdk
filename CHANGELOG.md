@@ -2,14 +2,12 @@
 
 ## [6.2.32](https://github.com/RetellAI/retell-python-sdk/compare/v6.2.31...v6.2.32) (2026-12-26)
 
+### Highlights
 
-### Bug Fixes
-
-* **api:** Add accent and age fields to voice clone requests, with fixed accent and age values. ([b0db910](https://github.com/RetellAI/retell-python-sdk/commit/b0db9107bdb311e08d9e59fc017f52840cae0e4a))
-* **api:** Add claude-5.6-sonnet to model options. ([4b5307a](https://github.com/RetellAI/retell-python-sdk/commit/4b5307a298a15ff264a362dbb300329059fd76b6))
-* **api:** Add gpt-live-1.2 as an allowed model value for duplex model references. ([daecd4c](https://github.com/RetellAI/retell-python-sdk/commit/daecd4ccf079055ec22b70efc9c8ba2a2f6743e2))
-* **api:** Add optional node_exec_settings_override boolean to function nodes. ([1042c66](https://github.com/RetellAI/retell-python-sdk/commit/1042c664faa771a23216a07b9b912d9a30aa79e9))
-* **api:** When true, the node's wait_for_result, speak_before_execution, speak_during_execution, enable_typing_sound, and instruction override the tool; false inherits them from the tool. ([1042c66](https://github.com/RetellAI/retell-python-sdk/commit/1042c664faa771a23216a07b9b912d9a30aa79e9))
+* Add node_exec_settings_override to control function node tool settings.
+* Add gpt-live-1.2 duplex model option.
+* Add claude-5.6-sonnet LLM model option.
+* Add accent and age options to voice cloning.
 
 ## [6.2.31](https://github.com/RetellAI/retell-python-sdk/compare/v6.2.30...v6.2.31) (2026-12-21)
 
