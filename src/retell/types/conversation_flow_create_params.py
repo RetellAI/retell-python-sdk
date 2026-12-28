@@ -21,6 +21,7 @@ __all__ = [
     "NodeConversationNodeAlwaysEdgeTransitionConditionEquationCondition",
     "NodeConversationNodeAlwaysEdgeTransitionConditionEquationConditionEquation",
     "NodeConversationNodeAlwaysEdgeTransitionConditionUnionMember2",
+    "NodeConversationNodeAsNeededKBConfig",
     "NodeConversationNodeCustomSttConfig",
     "NodeConversationNodeDisplayPosition",
     "NodeConversationNodeEdge",
@@ -85,6 +86,7 @@ __all__ = [
     "NodeSubagentNodeAlwaysEdgeTransitionConditionEquationCondition",
     "NodeSubagentNodeAlwaysEdgeTransitionConditionEquationConditionEquation",
     "NodeSubagentNodeAlwaysEdgeTransitionConditionUnionMember2",
+    "NodeSubagentNodeAsNeededKBConfig",
     "NodeSubagentNodeCustomSttConfig",
     "NodeSubagentNodeDisplayPosition",
     "NodeSubagentNodeEdge",
@@ -796,6 +798,7 @@ __all__ = [
     "NodeCancelTransferNodeModelConfig",
     "NodeCancelTransferNodeModelConfigNodeModelConfig",
     "NodeCancelTransferNodeModelConfigNodeModelConfigPrimary",
+    "AsNeededKBConfig",
     "BeginTagDisplayPosition",
     "Component",
     "ComponentNode",
@@ -809,6 +812,7 @@ __all__ = [
     "ComponentNodeConversationNodeAlwaysEdgeTransitionConditionEquationCondition",
     "ComponentNodeConversationNodeAlwaysEdgeTransitionConditionEquationConditionEquation",
     "ComponentNodeConversationNodeAlwaysEdgeTransitionConditionUnionMember2",
+    "ComponentNodeConversationNodeAsNeededKBConfig",
     "ComponentNodeConversationNodeCustomSttConfig",
     "ComponentNodeConversationNodeDisplayPosition",
     "ComponentNodeConversationNodeEdge",
@@ -873,6 +877,7 @@ __all__ = [
     "ComponentNodeSubagentNodeAlwaysEdgeTransitionConditionEquationCondition",
     "ComponentNodeSubagentNodeAlwaysEdgeTransitionConditionEquationConditionEquation",
     "ComponentNodeSubagentNodeAlwaysEdgeTransitionConditionUnionMember2",
+    "ComponentNodeSubagentNodeAsNeededKBConfig",
     "ComponentNodeSubagentNodeCustomSttConfig",
     "ComponentNodeSubagentNodeDisplayPosition",
     "ComponentNodeSubagentNodeEdge",
@@ -1632,6 +1637,12 @@ class ConversationFlowCreateParams(TypedDict, total=False):
     start_speaker: Required[Literal["user", "agent"]]
     """Who starts the conversation - user or agent."""
 
+    as_needed_kb_config: AsNeededKBConfig
+    """Settings for the shared as-needed knowledge base search tool."""
+
+    as_needed_knowledge_base_ids: SequenceNotStr[str]
+    """Knowledge base IDs available to the shared as-needed search tool."""
+
     begin_after_user_silence_ms: Optional[int]
     """
     If set, the AI will begin the conversation after waiting for the user for the
@@ -1777,6 +1788,33 @@ class NodeConversationNodeAlwaysEdge(TypedDict, total=False):
 
     destination_node_id: str
     """ID of the destination node"""
+
+
+class NodeConversationNodeAsNeededKBConfig(TypedDict, total=False):
+    """Settings for the shared as-needed knowledge base search tool at the node level.
+
+    Each field set here overrides the flow-level value.
+    """
+
+    execution_message_description: str
+    """The message for the agent to speak while the search runs."""
+
+    execution_message_type: Literal["prompt", "static_text"]
+    """Type of execution message.
+
+    "prompt" means the agent will use execution_message_description as a prompt to
+    generate the message. "static_text" means the agent will speak the
+    execution_message_description directly. Defaults to "prompt".
+    """
+
+    speak_during_execution: bool
+    """If true, the agent speaks while the search runs."""
+
+    when_to_search: str
+    """When the agent should search the as-needed knowledge bases.
+
+    Added to the search tool description.
+    """
 
 
 class NodeConversationNodeCustomSttConfig(TypedDict, total=False):
@@ -2256,7 +2294,10 @@ class NodeConversationNodeKBConfig(TypedDict, total=False):
     """Similarity threshold for filtering search results"""
 
     top_k: int
-    """Max number of knowledge base chunks to retrieve"""
+    """Max number of chunks to retrieve for always-on search.
+
+    As-needed search uses an adaptive limit.
+    """
 
 
 class NodeConversationNodeModelConfigNodeModelConfigPrimary(TypedDict, total=False):
@@ -2407,6 +2448,15 @@ class NodeConversationNode(TypedDict, total=False):
     responds. Use as the node's only outgoing edge.
     """
 
+    as_needed_kb_config: NodeConversationNodeAsNeededKBConfig
+    """Settings for the shared as-needed knowledge base search tool at the node level.
+
+    Each field set here overrides the flow-level value.
+    """
+
+    as_needed_knowledge_base_ids: SequenceNotStr[str]
+    """Knowledge base IDs added to the as-needed tool on this node."""
+
     boosted_keywords: Optional[SequenceNotStr[str]]
     """If set, replaces the agent-level boosted_keywords while this node is active.
 
@@ -2428,6 +2478,21 @@ class NodeConversationNode(TypedDict, total=False):
     Fallback transition used when no conditional edge or global-node condition
     matches. Evaluated at the same point as the node's conditional edges; for
     conversation and subagent nodes, an unmatched user response follows this edge.
+    """
+
+    excluded_as_needed_kb_ids: SequenceNotStr[str]
+    """Flow-level as_needed_knowledge_base_ids hidden on this node.
+
+    IDs in this node's as_needed_knowledge_base_ids are still used. An ID is cleared
+    from this list when it is removed from the flow-level
+    as_needed_knowledge_base_ids.
+    """
+
+    excluded_kb_ids: SequenceNotStr[str]
+    """Flow-level knowledge_base_ids hidden on this node.
+
+    IDs in this node's knowledge_base_ids are still used. An ID is cleared from this
+    list when it is removed from the flow-level knowledge_base_ids.
     """
 
     finetune_conversation_examples: Iterable[NodeConversationNodeFinetuneConversationExample]
@@ -2559,6 +2624,33 @@ class NodeSubagentNodeAlwaysEdge(TypedDict, total=False):
 
     destination_node_id: str
     """ID of the destination node"""
+
+
+class NodeSubagentNodeAsNeededKBConfig(TypedDict, total=False):
+    """Settings for the shared as-needed knowledge base search tool at the node level.
+
+    Each field set here overrides the flow-level value.
+    """
+
+    execution_message_description: str
+    """The message for the agent to speak while the search runs."""
+
+    execution_message_type: Literal["prompt", "static_text"]
+    """Type of execution message.
+
+    "prompt" means the agent will use execution_message_description as a prompt to
+    generate the message. "static_text" means the agent will speak the
+    execution_message_description directly. Defaults to "prompt".
+    """
+
+    speak_during_execution: bool
+    """If true, the agent speaks while the search runs."""
+
+    when_to_search: str
+    """When the agent should search the as-needed knowledge bases.
+
+    Added to the search tool description.
+    """
 
 
 class NodeSubagentNodeCustomSttConfig(TypedDict, total=False):
@@ -3037,7 +3129,10 @@ class NodeSubagentNodeKBConfig(TypedDict, total=False):
     """Similarity threshold for filtering search results"""
 
     top_k: int
-    """Max number of knowledge base chunks to retrieve"""
+    """Max number of chunks to retrieve for always-on search.
+
+    As-needed search uses an adaptive limit.
+    """
 
 
 class NodeSubagentNodeModelConfigNodeModelConfigPrimary(TypedDict, total=False):
@@ -4616,6 +4711,15 @@ class NodeSubagentNode(TypedDict, total=False):
     responds. Use as the node's only outgoing edge.
     """
 
+    as_needed_kb_config: NodeSubagentNodeAsNeededKBConfig
+    """Settings for the shared as-needed knowledge base search tool at the node level.
+
+    Each field set here overrides the flow-level value.
+    """
+
+    as_needed_knowledge_base_ids: SequenceNotStr[str]
+    """Knowledge base IDs added to the as-needed tool on this node."""
+
     boosted_keywords: Optional[SequenceNotStr[str]]
     """If set, replaces the agent-level boosted_keywords while this node is active.
 
@@ -4637,6 +4741,21 @@ class NodeSubagentNode(TypedDict, total=False):
     Fallback transition used when no conditional edge or global-node condition
     matches. Evaluated at the same point as the node's conditional edges; for
     conversation and subagent nodes, an unmatched user response follows this edge.
+    """
+
+    excluded_as_needed_kb_ids: SequenceNotStr[str]
+    """Flow-level as_needed_knowledge_base_ids hidden on this node.
+
+    IDs in this node's as_needed_knowledge_base_ids are still used. An ID is cleared
+    from this list when it is removed from the flow-level
+    as_needed_knowledge_base_ids.
+    """
+
+    excluded_kb_ids: SequenceNotStr[str]
+    """Flow-level knowledge_base_ids hidden on this node.
+
+    IDs in this node's knowledge_base_ids are still used. An ID is cleared from this
+    list when it is removed from the flow-level knowledge_base_ids.
     """
 
     finetune_conversation_examples: Iterable[NodeSubagentNodeFinetuneConversationExample]
@@ -11828,6 +11947,30 @@ Node: TypeAlias = Union[
 ]
 
 
+class AsNeededKBConfig(TypedDict, total=False):
+    """Settings for the shared as-needed knowledge base search tool."""
+
+    execution_message_description: str
+    """The message for the agent to speak while the search runs."""
+
+    execution_message_type: Literal["prompt", "static_text"]
+    """Type of execution message.
+
+    "prompt" means the agent will use execution_message_description as a prompt to
+    generate the message. "static_text" means the agent will speak the
+    execution_message_description directly. Defaults to "prompt".
+    """
+
+    speak_during_execution: bool
+    """If true, the agent speaks while the search runs."""
+
+    when_to_search: str
+    """When the agent should search the as-needed knowledge bases.
+
+    Added to the search tool description.
+    """
+
+
 class BeginTagDisplayPosition(TypedDict, total=False):
     """Display position for the begin tag in the frontend."""
 
@@ -11918,6 +12061,33 @@ class ComponentNodeConversationNodeAlwaysEdge(TypedDict, total=False):
 
     destination_node_id: str
     """ID of the destination node"""
+
+
+class ComponentNodeConversationNodeAsNeededKBConfig(TypedDict, total=False):
+    """Settings for the shared as-needed knowledge base search tool at the node level.
+
+    Each field set here overrides the flow-level value.
+    """
+
+    execution_message_description: str
+    """The message for the agent to speak while the search runs."""
+
+    execution_message_type: Literal["prompt", "static_text"]
+    """Type of execution message.
+
+    "prompt" means the agent will use execution_message_description as a prompt to
+    generate the message. "static_text" means the agent will speak the
+    execution_message_description directly. Defaults to "prompt".
+    """
+
+    speak_during_execution: bool
+    """If true, the agent speaks while the search runs."""
+
+    when_to_search: str
+    """When the agent should search the as-needed knowledge bases.
+
+    Added to the search tool description.
+    """
 
 
 class ComponentNodeConversationNodeCustomSttConfig(TypedDict, total=False):
@@ -12419,7 +12589,10 @@ class ComponentNodeConversationNodeKBConfig(TypedDict, total=False):
     """Similarity threshold for filtering search results"""
 
     top_k: int
-    """Max number of knowledge base chunks to retrieve"""
+    """Max number of chunks to retrieve for always-on search.
+
+    As-needed search uses an adaptive limit.
+    """
 
 
 class ComponentNodeConversationNodeModelConfigNodeModelConfigPrimary(TypedDict, total=False):
@@ -12574,6 +12747,15 @@ class ComponentNodeConversationNode(TypedDict, total=False):
     responds. Use as the node's only outgoing edge.
     """
 
+    as_needed_kb_config: ComponentNodeConversationNodeAsNeededKBConfig
+    """Settings for the shared as-needed knowledge base search tool at the node level.
+
+    Each field set here overrides the flow-level value.
+    """
+
+    as_needed_knowledge_base_ids: SequenceNotStr[str]
+    """Knowledge base IDs added to the as-needed tool on this node."""
+
     boosted_keywords: Optional[SequenceNotStr[str]]
     """If set, replaces the agent-level boosted_keywords while this node is active.
 
@@ -12595,6 +12777,21 @@ class ComponentNodeConversationNode(TypedDict, total=False):
     Fallback transition used when no conditional edge or global-node condition
     matches. Evaluated at the same point as the node's conditional edges; for
     conversation and subagent nodes, an unmatched user response follows this edge.
+    """
+
+    excluded_as_needed_kb_ids: SequenceNotStr[str]
+    """Flow-level as_needed_knowledge_base_ids hidden on this node.
+
+    IDs in this node's as_needed_knowledge_base_ids are still used. An ID is cleared
+    from this list when it is removed from the flow-level
+    as_needed_knowledge_base_ids.
+    """
+
+    excluded_kb_ids: SequenceNotStr[str]
+    """Flow-level knowledge_base_ids hidden on this node.
+
+    IDs in this node's knowledge_base_ids are still used. An ID is cleared from this
+    list when it is removed from the flow-level knowledge_base_ids.
     """
 
     finetune_conversation_examples: Iterable[ComponentNodeConversationNodeFinetuneConversationExample]
@@ -12726,6 +12923,33 @@ class ComponentNodeSubagentNodeAlwaysEdge(TypedDict, total=False):
 
     destination_node_id: str
     """ID of the destination node"""
+
+
+class ComponentNodeSubagentNodeAsNeededKBConfig(TypedDict, total=False):
+    """Settings for the shared as-needed knowledge base search tool at the node level.
+
+    Each field set here overrides the flow-level value.
+    """
+
+    execution_message_description: str
+    """The message for the agent to speak while the search runs."""
+
+    execution_message_type: Literal["prompt", "static_text"]
+    """Type of execution message.
+
+    "prompt" means the agent will use execution_message_description as a prompt to
+    generate the message. "static_text" means the agent will speak the
+    execution_message_description directly. Defaults to "prompt".
+    """
+
+    speak_during_execution: bool
+    """If true, the agent speaks while the search runs."""
+
+    when_to_search: str
+    """When the agent should search the as-needed knowledge bases.
+
+    Added to the search tool description.
+    """
 
 
 class ComponentNodeSubagentNodeCustomSttConfig(TypedDict, total=False):
@@ -13209,7 +13433,10 @@ class ComponentNodeSubagentNodeKBConfig(TypedDict, total=False):
     """Similarity threshold for filtering search results"""
 
     top_k: int
-    """Max number of knowledge base chunks to retrieve"""
+    """Max number of chunks to retrieve for always-on search.
+
+    As-needed search uses an adaptive limit.
+    """
 
 
 class ComponentNodeSubagentNodeModelConfigNodeModelConfigPrimary(TypedDict, total=False):
@@ -14799,6 +15026,15 @@ class ComponentNodeSubagentNode(TypedDict, total=False):
     responds. Use as the node's only outgoing edge.
     """
 
+    as_needed_kb_config: ComponentNodeSubagentNodeAsNeededKBConfig
+    """Settings for the shared as-needed knowledge base search tool at the node level.
+
+    Each field set here overrides the flow-level value.
+    """
+
+    as_needed_knowledge_base_ids: SequenceNotStr[str]
+    """Knowledge base IDs added to the as-needed tool on this node."""
+
     boosted_keywords: Optional[SequenceNotStr[str]]
     """If set, replaces the agent-level boosted_keywords while this node is active.
 
@@ -14820,6 +15056,21 @@ class ComponentNodeSubagentNode(TypedDict, total=False):
     Fallback transition used when no conditional edge or global-node condition
     matches. Evaluated at the same point as the node's conditional edges; for
     conversation and subagent nodes, an unmatched user response follows this edge.
+    """
+
+    excluded_as_needed_kb_ids: SequenceNotStr[str]
+    """Flow-level as_needed_knowledge_base_ids hidden on this node.
+
+    IDs in this node's as_needed_knowledge_base_ids are still used. An ID is cleared
+    from this list when it is removed from the flow-level
+    as_needed_knowledge_base_ids.
+    """
+
+    excluded_kb_ids: SequenceNotStr[str]
+    """Flow-level knowledge_base_ids hidden on this node.
+
+    IDs in this node's knowledge_base_ids are still used. An ID is cleared from this
+    list when it is removed from the flow-level knowledge_base_ids.
     """
 
     finetune_conversation_examples: Iterable[ComponentNodeSubagentNodeFinetuneConversationExample]
@@ -22627,7 +22878,10 @@ class KBConfig(TypedDict, total=False):
     """Similarity threshold for filtering search results"""
 
     top_k: int
-    """Max number of knowledge base chunks to retrieve"""
+    """Max number of chunks to retrieve for always-on search.
+
+    As-needed search uses an adaptive limit.
+    """
 
 
 class Mcp(TypedDict, total=False):

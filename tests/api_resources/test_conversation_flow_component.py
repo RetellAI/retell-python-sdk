@@ -60,6 +60,13 @@ class TestConversationFlowComponent:
                         },
                         "destination_node_id": "destination_node_id",
                     },
+                    "as_needed_kb_config": {
+                        "execution_message_description": "execution_message_description",
+                        "execution_message_type": "prompt",
+                        "speak_during_execution": True,
+                        "when_to_search": "when_to_search",
+                    },
+                    "as_needed_knowledge_base_ids": ["string"],
                     "boosted_keywords": ["string"],
                     "custom_stt_config": {
                         "endpointing_ms": 0,
@@ -88,6 +95,8 @@ class TestConversationFlowComponent:
                         },
                         "destination_node_id": "destination_node_id",
                     },
+                    "excluded_as_needed_kb_ids": ["string"],
+                    "excluded_kb_ids": ["string"],
                     "finetune_conversation_examples": [
                         {
                             "id": "id",
@@ -380,6 +389,13 @@ class TestConversationFlowComponent:
                         },
                         "destination_node_id": "destination_node_id",
                     },
+                    "as_needed_kb_config": {
+                        "execution_message_description": "execution_message_description",
+                        "execution_message_type": "prompt",
+                        "speak_during_execution": True,
+                        "when_to_search": "when_to_search",
+                    },
+                    "as_needed_knowledge_base_ids": ["string"],
                     "boosted_keywords": ["string"],
                     "custom_stt_config": {
                         "endpointing_ms": 0,
@@ -408,6 +424,8 @@ class TestConversationFlowComponent:
                         },
                         "destination_node_id": "destination_node_id",
                     },
+                    "excluded_as_needed_kb_ids": ["string"],
+                    "excluded_kb_ids": ["string"],
                     "finetune_conversation_examples": [
                         {
                             "id": "id",
@@ -709,6 +727,13 @@ class TestAsyncConversationFlowComponent:
                         },
                         "destination_node_id": "destination_node_id",
                     },
+                    "as_needed_kb_config": {
+                        "execution_message_description": "execution_message_description",
+                        "execution_message_type": "prompt",
+                        "speak_during_execution": True,
+                        "when_to_search": "when_to_search",
+                    },
+                    "as_needed_knowledge_base_ids": ["string"],
                     "boosted_keywords": ["string"],
                     "custom_stt_config": {
                         "endpointing_ms": 0,
@@ -737,6 +762,8 @@ class TestAsyncConversationFlowComponent:
                         },
                         "destination_node_id": "destination_node_id",
                     },
+                    "excluded_as_needed_kb_ids": ["string"],
+                    "excluded_kb_ids": ["string"],
                     "finetune_conversation_examples": [
                         {
                             "id": "id",
@@ -1029,6 +1056,13 @@ class TestAsyncConversationFlowComponent:
                         },
                         "destination_node_id": "destination_node_id",
                     },
+                    "as_needed_kb_config": {
+                        "execution_message_description": "execution_message_description",
+                        "execution_message_type": "prompt",
+                        "speak_during_execution": True,
+                        "when_to_search": "when_to_search",
+                    },
+                    "as_needed_knowledge_base_ids": ["string"],
                     "boosted_keywords": ["string"],
                     "custom_stt_config": {
                         "endpointing_ms": 0,
@@ -1057,6 +1091,8 @@ class TestAsyncConversationFlowComponent:
                         },
                         "destination_node_id": "destination_node_id",
                     },
+                    "excluded_as_needed_kb_ids": ["string"],
+                    "excluded_kb_ids": ["string"],
                     "finetune_conversation_examples": [
                         {
                             "id": "id",

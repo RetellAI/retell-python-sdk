@@ -9,6 +9,7 @@ from .._models import BaseModel
 
 __all__ = [
     "LlmResponse",
+    "AsNeededKBConfig",
     "GeneralTool",
     "GeneralToolEscalateChatTool",
     "GeneralToolEscalateChatToolDestination",
@@ -83,6 +84,30 @@ __all__ = [
     "ModelConfigDuplexModelConfigBackupBackupModelRef",
     "ModelConfigDuplexModelConfigPrimary",
 ]
+
+
+class AsNeededKBConfig(BaseModel):
+    """Settings for the shared as-needed knowledge base search tool."""
+
+    execution_message_description: Optional[str] = None
+    """The message for the agent to speak while the search runs."""
+
+    execution_message_type: Optional[Literal["prompt", "static_text"]] = None
+    """Type of execution message.
+
+    "prompt" means the agent will use execution_message_description as a prompt to
+    generate the message. "static_text" means the agent will speak the
+    execution_message_description directly. Defaults to "prompt".
+    """
+
+    speak_during_execution: Optional[bool] = None
+    """If true, the agent speaks while the search runs."""
+
+    when_to_search: Optional[str] = None
+    """When the agent should search the as-needed knowledge bases.
+
+    Added to the search tool description.
+    """
 
 
 class GeneralToolEscalateChatToolDestinationDestinationParameters(BaseModel):
@@ -1520,7 +1545,10 @@ class KBConfig(BaseModel):
     """Similarity threshold for filtering search results"""
 
     top_k: Optional[int] = None
-    """Max number of knowledge base chunks to retrieve"""
+    """Max number of chunks to retrieve for always-on search.
+
+    As-needed search uses an adaptive limit.
+    """
 
 
 class Mcp(BaseModel):
@@ -1900,6 +1928,12 @@ class LlmResponse(BaseModel):
     transcribed. trigger_response from the update live call API is ignored during
     the opening. Does not apply to duplex models. Default to true.
     """
+
+    as_needed_kb_config: Optional[AsNeededKBConfig] = None
+    """Settings for the shared as-needed knowledge base search tool."""
+
+    as_needed_knowledge_base_ids: Optional[List[str]] = None
+    """Knowledge base IDs available to the shared as-needed search tool."""
 
     begin_after_user_silence_ms: Optional[int] = None
     """

@@ -59,6 +59,13 @@ class TestConversationFlow:
                         },
                         "destination_node_id": "destination_node_id",
                     },
+                    "as_needed_kb_config": {
+                        "execution_message_description": "execution_message_description",
+                        "execution_message_type": "prompt",
+                        "speak_during_execution": True,
+                        "when_to_search": "when_to_search",
+                    },
+                    "as_needed_knowledge_base_ids": ["string"],
                     "boosted_keywords": ["string"],
                     "custom_stt_config": {
                         "endpointing_ms": 0,
@@ -87,6 +94,8 @@ class TestConversationFlow:
                         },
                         "destination_node_id": "destination_node_id",
                     },
+                    "excluded_as_needed_kb_ids": ["string"],
+                    "excluded_kb_ids": ["string"],
                     "finetune_conversation_examples": [
                         {
                             "id": "id",
@@ -174,6 +183,13 @@ class TestConversationFlow:
                 }
             ],
             start_speaker="agent",
+            as_needed_kb_config={
+                "execution_message_description": "execution_message_description",
+                "execution_message_type": "prompt",
+                "speak_during_execution": True,
+                "when_to_search": "when_to_search",
+            },
+            as_needed_knowledge_base_ids=["string"],
             begin_after_user_silence_ms=2000,
             begin_tag_display_position={
                 "x": 100,
@@ -199,6 +215,13 @@ class TestConversationFlow:
                                 },
                                 "destination_node_id": "destination_node_id",
                             },
+                            "as_needed_kb_config": {
+                                "execution_message_description": "execution_message_description",
+                                "execution_message_type": "prompt",
+                                "speak_during_execution": True,
+                                "when_to_search": "when_to_search",
+                            },
+                            "as_needed_knowledge_base_ids": ["string"],
                             "boosted_keywords": ["string"],
                             "custom_stt_config": {
                                 "endpointing_ms": 0,
@@ -227,6 +250,8 @@ class TestConversationFlow:
                                 },
                                 "destination_node_id": "destination_node_id",
                             },
+                            "excluded_as_needed_kb_ids": ["string"],
+                            "excluded_kb_ids": ["string"],
                             "finetune_conversation_examples": [
                                 {
                                     "id": "id",
@@ -579,6 +604,13 @@ class TestConversationFlow:
         conversation_flow = client.conversation_flow.update(
             conversation_flow_id="conversation_flow_id",
             version=1,
+            as_needed_kb_config={
+                "execution_message_description": "execution_message_description",
+                "execution_message_type": "prompt",
+                "speak_during_execution": True,
+                "when_to_search": "when_to_search",
+            },
+            as_needed_knowledge_base_ids=["string"],
             begin_after_user_silence_ms=2000,
             begin_tag_display_position={
                 "x": 100,
@@ -604,6 +636,13 @@ class TestConversationFlow:
                                 },
                                 "destination_node_id": "destination_node_id",
                             },
+                            "as_needed_kb_config": {
+                                "execution_message_description": "execution_message_description",
+                                "execution_message_type": "prompt",
+                                "speak_during_execution": True,
+                                "when_to_search": "when_to_search",
+                            },
+                            "as_needed_knowledge_base_ids": ["string"],
                             "boosted_keywords": ["string"],
                             "custom_stt_config": {
                                 "endpointing_ms": 0,
@@ -632,6 +671,8 @@ class TestConversationFlow:
                                 },
                                 "destination_node_id": "destination_node_id",
                             },
+                            "excluded_as_needed_kb_ids": ["string"],
+                            "excluded_kb_ids": ["string"],
                             "finetune_conversation_examples": [
                                 {
                                     "id": "id",
@@ -839,6 +880,13 @@ class TestConversationFlow:
                         },
                         "destination_node_id": "destination_node_id",
                     },
+                    "as_needed_kb_config": {
+                        "execution_message_description": "execution_message_description",
+                        "execution_message_type": "prompt",
+                        "speak_during_execution": True,
+                        "when_to_search": "when_to_search",
+                    },
+                    "as_needed_knowledge_base_ids": ["string"],
                     "boosted_keywords": ["string"],
                     "custom_stt_config": {
                         "endpointing_ms": 0,
@@ -867,6 +915,8 @@ class TestConversationFlow:
                         },
                         "destination_node_id": "destination_node_id",
                     },
+                    "excluded_as_needed_kb_ids": ["string"],
+                    "excluded_kb_ids": ["string"],
                     "finetune_conversation_examples": [
                         {
                             "id": "id",
@@ -1173,6 +1223,13 @@ class TestAsyncConversationFlow:
                         },
                         "destination_node_id": "destination_node_id",
                     },
+                    "as_needed_kb_config": {
+                        "execution_message_description": "execution_message_description",
+                        "execution_message_type": "prompt",
+                        "speak_during_execution": True,
+                        "when_to_search": "when_to_search",
+                    },
+                    "as_needed_knowledge_base_ids": ["string"],
                     "boosted_keywords": ["string"],
                     "custom_stt_config": {
                         "endpointing_ms": 0,
@@ -1201,6 +1258,8 @@ class TestAsyncConversationFlow:
                         },
                         "destination_node_id": "destination_node_id",
                     },
+                    "excluded_as_needed_kb_ids": ["string"],
+                    "excluded_kb_ids": ["string"],
                     "finetune_conversation_examples": [
                         {
                             "id": "id",
@@ -1288,6 +1347,13 @@ class TestAsyncConversationFlow:
                 }
             ],
             start_speaker="agent",
+            as_needed_kb_config={
+                "execution_message_description": "execution_message_description",
+                "execution_message_type": "prompt",
+                "speak_during_execution": True,
+                "when_to_search": "when_to_search",
+            },
+            as_needed_knowledge_base_ids=["string"],
             begin_after_user_silence_ms=2000,
             begin_tag_display_position={
                 "x": 100,
@@ -1313,6 +1379,13 @@ class TestAsyncConversationFlow:
                                 },
                                 "destination_node_id": "destination_node_id",
                             },
+                            "as_needed_kb_config": {
+                                "execution_message_description": "execution_message_description",
+                                "execution_message_type": "prompt",
+                                "speak_during_execution": True,
+                                "when_to_search": "when_to_search",
+                            },
+                            "as_needed_knowledge_base_ids": ["string"],
                             "boosted_keywords": ["string"],
                             "custom_stt_config": {
                                 "endpointing_ms": 0,
@@ -1341,6 +1414,8 @@ class TestAsyncConversationFlow:
                                 },
                                 "destination_node_id": "destination_node_id",
                             },
+                            "excluded_as_needed_kb_ids": ["string"],
+                            "excluded_kb_ids": ["string"],
                             "finetune_conversation_examples": [
                                 {
                                     "id": "id",
@@ -1693,6 +1768,13 @@ class TestAsyncConversationFlow:
         conversation_flow = await async_client.conversation_flow.update(
             conversation_flow_id="conversation_flow_id",
             version=1,
+            as_needed_kb_config={
+                "execution_message_description": "execution_message_description",
+                "execution_message_type": "prompt",
+                "speak_during_execution": True,
+                "when_to_search": "when_to_search",
+            },
+            as_needed_knowledge_base_ids=["string"],
             begin_after_user_silence_ms=2000,
             begin_tag_display_position={
                 "x": 100,
@@ -1718,6 +1800,13 @@ class TestAsyncConversationFlow:
                                 },
                                 "destination_node_id": "destination_node_id",
                             },
+                            "as_needed_kb_config": {
+                                "execution_message_description": "execution_message_description",
+                                "execution_message_type": "prompt",
+                                "speak_during_execution": True,
+                                "when_to_search": "when_to_search",
+                            },
+                            "as_needed_knowledge_base_ids": ["string"],
                             "boosted_keywords": ["string"],
                             "custom_stt_config": {
                                 "endpointing_ms": 0,
@@ -1746,6 +1835,8 @@ class TestAsyncConversationFlow:
                                 },
                                 "destination_node_id": "destination_node_id",
                             },
+                            "excluded_as_needed_kb_ids": ["string"],
+                            "excluded_kb_ids": ["string"],
                             "finetune_conversation_examples": [
                                 {
                                     "id": "id",
@@ -1953,6 +2044,13 @@ class TestAsyncConversationFlow:
                         },
                         "destination_node_id": "destination_node_id",
                     },
+                    "as_needed_kb_config": {
+                        "execution_message_description": "execution_message_description",
+                        "execution_message_type": "prompt",
+                        "speak_during_execution": True,
+                        "when_to_search": "when_to_search",
+                    },
+                    "as_needed_knowledge_base_ids": ["string"],
                     "boosted_keywords": ["string"],
                     "custom_stt_config": {
                         "endpointing_ms": 0,
@@ -1981,6 +2079,8 @@ class TestAsyncConversationFlow:
                         },
                         "destination_node_id": "destination_node_id",
                     },
+                    "excluded_as_needed_kb_ids": ["string"],
+                    "excluded_kb_ids": ["string"],
                     "finetune_conversation_examples": [
                         {
                             "id": "id",

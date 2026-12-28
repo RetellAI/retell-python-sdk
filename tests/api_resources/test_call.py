@@ -564,6 +564,13 @@ class TestCall:
                     "webhook_url": "https://webhook-url-here",
                 },
                 "conversation_flow": {
+                    "as_needed_kb_config": {
+                        "execution_message_description": "execution_message_description",
+                        "execution_message_type": "prompt",
+                        "speak_during_execution": True,
+                        "when_to_search": "when_to_search",
+                    },
+                    "as_needed_knowledge_base_ids": ["string"],
                     "begin_after_user_silence_ms": 2000,
                     "kb_config": {
                         "filter_score": 0.6,
@@ -587,6 +594,13 @@ class TestCall:
                 },
                 "retell_llm": {
                     "allow_begin_message_interruption": False,
+                    "as_needed_kb_config": {
+                        "execution_message_description": "execution_message_description",
+                        "execution_message_type": "prompt",
+                        "speak_during_execution": True,
+                        "when_to_search": "when_to_search",
+                    },
+                    "as_needed_knowledge_base_ids": ["string"],
                     "begin_after_user_silence_ms": 2000,
                     "begin_message": "Hey I am a virtual assistant calling from Retell Hospital.",
                     "general_tools": [
@@ -868,6 +882,13 @@ class TestCall:
                     "webhook_url": "https://webhook-url-here",
                 },
                 "conversation_flow": {
+                    "as_needed_kb_config": {
+                        "execution_message_description": "execution_message_description",
+                        "execution_message_type": "prompt",
+                        "speak_during_execution": True,
+                        "when_to_search": "when_to_search",
+                    },
+                    "as_needed_knowledge_base_ids": ["string"],
                     "begin_after_user_silence_ms": 2000,
                     "kb_config": {
                         "filter_score": 0.6,
@@ -891,6 +912,13 @@ class TestCall:
                 },
                 "retell_llm": {
                     "allow_begin_message_interruption": False,
+                    "as_needed_kb_config": {
+                        "execution_message_description": "execution_message_description",
+                        "execution_message_type": "prompt",
+                        "speak_during_execution": True,
+                        "when_to_search": "when_to_search",
+                    },
+                    "as_needed_knowledge_base_ids": ["string"],
                     "begin_after_user_silence_ms": 2000,
                     "begin_message": "Hey I am a virtual assistant calling from Retell Hospital.",
                     "general_tools": [
@@ -1209,6 +1237,13 @@ class TestCall:
                     "webhook_url": "https://webhook-url-here",
                 },
                 "conversation_flow": {
+                    "as_needed_kb_config": {
+                        "execution_message_description": "execution_message_description",
+                        "execution_message_type": "prompt",
+                        "speak_during_execution": True,
+                        "when_to_search": "when_to_search",
+                    },
+                    "as_needed_knowledge_base_ids": ["string"],
                     "begin_after_user_silence_ms": 2000,
                     "kb_config": {
                         "filter_score": 0.6,
@@ -1232,6 +1267,13 @@ class TestCall:
                 },
                 "retell_llm": {
                     "allow_begin_message_interruption": False,
+                    "as_needed_kb_config": {
+                        "execution_message_description": "execution_message_description",
+                        "execution_message_type": "prompt",
+                        "speak_during_execution": True,
+                        "when_to_search": "when_to_search",
+                    },
+                    "as_needed_knowledge_base_ids": ["string"],
                     "begin_after_user_silence_ms": 2000,
                     "begin_message": "Hey I am a virtual assistant calling from Retell Hospital.",
                     "general_tools": [
@@ -2038,6 +2080,13 @@ class TestAsyncCall:
                     "webhook_url": "https://webhook-url-here",
                 },
                 "conversation_flow": {
+                    "as_needed_kb_config": {
+                        "execution_message_description": "execution_message_description",
+                        "execution_message_type": "prompt",
+                        "speak_during_execution": True,
+                        "when_to_search": "when_to_search",
+                    },
+                    "as_needed_knowledge_base_ids": ["string"],
                     "begin_after_user_silence_ms": 2000,
                     "kb_config": {
                         "filter_score": 0.6,
@@ -2061,6 +2110,13 @@ class TestAsyncCall:
                 },
                 "retell_llm": {
                     "allow_begin_message_interruption": False,
+                    "as_needed_kb_config": {
+                        "execution_message_description": "execution_message_description",
+                        "execution_message_type": "prompt",
+                        "speak_during_execution": True,
+                        "when_to_search": "when_to_search",
+                    },
+                    "as_needed_knowledge_base_ids": ["string"],
                     "begin_after_user_silence_ms": 2000,
                     "begin_message": "Hey I am a virtual assistant calling from Retell Hospital.",
                     "general_tools": [
@@ -2342,6 +2398,13 @@ class TestAsyncCall:
                     "webhook_url": "https://webhook-url-here",
                 },
                 "conversation_flow": {
+                    "as_needed_kb_config": {
+                        "execution_message_description": "execution_message_description",
+                        "execution_message_type": "prompt",
+                        "speak_during_execution": True,
+                        "when_to_search": "when_to_search",
+                    },
+                    "as_needed_knowledge_base_ids": ["string"],
                     "begin_after_user_silence_ms": 2000,
                     "kb_config": {
                         "filter_score": 0.6,
@@ -2365,6 +2428,13 @@ class TestAsyncCall:
                 },
                 "retell_llm": {
                     "allow_begin_message_interruption": False,
+                    "as_needed_kb_config": {
+                        "execution_message_description": "execution_message_description",
+                        "execution_message_type": "prompt",
+                        "speak_during_execution": True,
+                        "when_to_search": "when_to_search",
+                    },
+                    "as_needed_knowledge_base_ids": ["string"],
                     "begin_after_user_silence_ms": 2000,
                     "begin_message": "Hey I am a virtual assistant calling from Retell Hospital.",
                     "general_tools": [
@@ -2683,6 +2753,13 @@ class TestAsyncCall:
                     "webhook_url": "https://webhook-url-here",
                 },
                 "conversation_flow": {
+                    "as_needed_kb_config": {
+                        "execution_message_description": "execution_message_description",
+                        "execution_message_type": "prompt",
+                        "speak_during_execution": True,
+                        "when_to_search": "when_to_search",
+                    },
+                    "as_needed_knowledge_base_ids": ["string"],
                     "begin_after_user_silence_ms": 2000,
                     "kb_config": {
                         "filter_score": 0.6,
@@ -2706,6 +2783,13 @@ class TestAsyncCall:
                 },
                 "retell_llm": {
                     "allow_begin_message_interruption": False,
+                    "as_needed_kb_config": {
+                        "execution_message_description": "execution_message_description",
+                        "execution_message_type": "prompt",
+                        "speak_during_execution": True,
+                        "when_to_search": "when_to_search",
+                    },
+                    "as_needed_knowledge_base_ids": ["string"],
                     "begin_after_user_silence_ms": 2000,
                     "begin_message": "Hey I am a virtual assistant calling from Retell Hospital.",
                     "general_tools": [

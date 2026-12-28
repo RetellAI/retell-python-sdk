@@ -87,6 +87,7 @@ __all__ = [
     "TaskAgentOverrideAgentVoicemailOptionActionVoicemailActionHangup",
     "TaskAgentOverrideAgentVoicemailOptionActionVoicemailActionBridgeTransfer",
     "TaskAgentOverrideConversationFlow",
+    "TaskAgentOverrideConversationFlowAsNeededKBConfig",
     "TaskAgentOverrideConversationFlowKBConfig",
     "TaskAgentOverrideConversationFlowModelConfig",
     "TaskAgentOverrideConversationFlowModelConfigCascadingModelConfig",
@@ -101,6 +102,7 @@ __all__ = [
     "TaskAgentOverrideConversationFlowModelConfigDuplexModelConfigBackupBackupModelRef",
     "TaskAgentOverrideConversationFlowModelConfigDuplexModelConfigPrimary",
     "TaskAgentOverrideRetellLlm",
+    "TaskAgentOverrideRetellLlmAsNeededKBConfig",
     "TaskAgentOverrideRetellLlmGeneralTool",
     "TaskAgentOverrideRetellLlmGeneralToolEscalateChatTool",
     "TaskAgentOverrideRetellLlmGeneralToolEscalateChatToolDestination",
@@ -2602,6 +2604,30 @@ class TaskAgentOverrideAgent(TypedDict, total=False):
     """
 
 
+class TaskAgentOverrideConversationFlowAsNeededKBConfig(TypedDict, total=False):
+    """Settings for the shared as-needed knowledge base search tool."""
+
+    execution_message_description: str
+    """The message for the agent to speak while the search runs."""
+
+    execution_message_type: Literal["prompt", "static_text"]
+    """Type of execution message.
+
+    "prompt" means the agent will use execution_message_description as a prompt to
+    generate the message. "static_text" means the agent will speak the
+    execution_message_description directly. Defaults to "prompt".
+    """
+
+    speak_during_execution: bool
+    """If true, the agent speaks while the search runs."""
+
+    when_to_search: str
+    """When the agent should search the as-needed knowledge bases.
+
+    Added to the search tool description.
+    """
+
+
 class TaskAgentOverrideConversationFlowKBConfig(TypedDict, total=False):
     """Knowledge base configuration for RAG retrieval."""
 
@@ -2609,7 +2635,10 @@ class TaskAgentOverrideConversationFlowKBConfig(TypedDict, total=False):
     """Similarity threshold for filtering search results"""
 
     top_k: int
-    """Max number of knowledge base chunks to retrieve"""
+    """Max number of chunks to retrieve for always-on search.
+
+    As-needed search uses an adaptive limit.
+    """
 
 
 class TaskAgentOverrideConversationFlowModelConfigCascadingModelConfigBackupBackupModelRef(TypedDict, total=False):
@@ -2970,6 +2999,12 @@ class TaskAgentOverrideConversationFlow(TypedDict, total=False):
     Only applicable when using conversation flow as the response engine. Supported attributes - model_config, knowledge_base_ids, kb_config, start_speaker, begin_after_user_silence_ms. A model_config override can set backup to null to remove it for this call.
     """
 
+    as_needed_kb_config: TaskAgentOverrideConversationFlowAsNeededKBConfig
+    """Settings for the shared as-needed knowledge base search tool."""
+
+    as_needed_knowledge_base_ids: SequenceNotStr[str]
+    """Knowledge base IDs available to the shared as-needed search tool."""
+
     begin_after_user_silence_ms: Optional[int]
     """
     If set, the AI will begin the conversation after waiting for the user for the
@@ -2996,6 +3031,30 @@ class TaskAgentOverrideConversationFlow(TypedDict, total=False):
 
     start_speaker: Literal["user", "agent"]
     """Who starts the conversation - user or agent."""
+
+
+class TaskAgentOverrideRetellLlmAsNeededKBConfig(TypedDict, total=False):
+    """Settings for the shared as-needed knowledge base search tool."""
+
+    execution_message_description: str
+    """The message for the agent to speak while the search runs."""
+
+    execution_message_type: Literal["prompt", "static_text"]
+    """Type of execution message.
+
+    "prompt" means the agent will use execution_message_description as a prompt to
+    generate the message. "static_text" means the agent will speak the
+    execution_message_description directly. Defaults to "prompt".
+    """
+
+    speak_during_execution: bool
+    """If true, the agent speaks while the search runs."""
+
+    when_to_search: str
+    """When the agent should search the as-needed knowledge bases.
+
+    Added to the search tool description.
+    """
 
 
 class TaskAgentOverrideRetellLlmGeneralToolEscalateChatToolDestinationDestinationParameters(TypedDict, total=False):
@@ -4446,7 +4505,10 @@ class TaskAgentOverrideRetellLlmKBConfig(TypedDict, total=False):
     """Similarity threshold for filtering search results"""
 
     top_k: int
-    """Max number of knowledge base chunks to retrieve"""
+    """Max number of chunks to retrieve for always-on search.
+
+    As-needed search uses an adaptive limit.
+    """
 
 
 class TaskAgentOverrideRetellLlmModelConfigCascadingModelConfigBackupBackupModelRef(TypedDict, total=False):
@@ -4816,6 +4878,12 @@ class TaskAgentOverrideRetellLlm(TypedDict, total=False):
     transcribed. trigger_response from the update live call API is ignored during
     the opening. Does not apply to duplex models. Default to true.
     """
+
+    as_needed_kb_config: Optional[TaskAgentOverrideRetellLlmAsNeededKBConfig]
+    """Settings for the shared as-needed knowledge base search tool."""
+
+    as_needed_knowledge_base_ids: SequenceNotStr[str]
+    """Knowledge base IDs available to the shared as-needed search tool."""
 
     begin_after_user_silence_ms: Optional[int]
     """

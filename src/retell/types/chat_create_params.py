@@ -1903,7 +1903,10 @@ class AgentOverrideConversationFlowKBConfigKBConfig(TypedDict, total=False):
     """Similarity threshold for filtering search results"""
 
     top_k: int
-    """Max number of knowledge base chunks to retrieve"""
+    """Max number of chunks to retrieve for always-on search.
+
+    As-needed search uses an adaptive limit.
+    """
 
 
 AgentOverrideConversationFlowKBConfig: TypeAlias = Union[
@@ -2026,7 +2029,10 @@ class AgentOverrideRetellLlmKBConfigKBConfig(TypedDict, total=False):
     """Similarity threshold for filtering search results"""
 
     top_k: int
-    """Max number of knowledge base chunks to retrieve"""
+    """Max number of chunks to retrieve for always-on search.
+
+    As-needed search uses an adaptive limit.
+    """
 
 
 AgentOverrideRetellLlmKBConfig: TypeAlias = Union[AgentOverrideRetellLlmKBConfigKBConfig, Optional[object]]

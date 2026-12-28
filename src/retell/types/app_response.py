@@ -152,9 +152,10 @@ class AppResponse(BaseModel):
     name: Optional[str] = None
 
     tenant_id: Optional[str] = None
-    """
-    Sub-account id, for providers that scope requests by a sub-account id on a
-    shared host. Omitted by every other provider.
+    """Connected tenant, workspace, or sub-account ID, when available.
+
+    For providers that discover this identifier during OAuth, the server sets it
+    after authorization.
     """
 
     tenant_type: Optional[Literal["business", "personal"]] = None
