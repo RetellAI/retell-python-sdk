@@ -10,6 +10,7 @@ from .._utils import PropertyInfo
 
 __all__ = [
     "LlmCreateParams",
+    "AsNeededKBConfig",
     "GeneralTool",
     "GeneralToolEscalateChatTool",
     "GeneralToolEscalateChatToolDestination",
@@ -97,6 +98,12 @@ class LlmCreateParams(TypedDict, total=False):
     the opening. Does not apply to duplex models. Default to true.
     """
 
+    as_needed_kb_config: Optional[AsNeededKBConfig]
+    """Settings for the shared as-needed knowledge base search tool."""
+
+    as_needed_knowledge_base_ids: SequenceNotStr[str]
+    """Knowledge base IDs available to the shared as-needed search tool."""
+
     begin_after_user_silence_ms: Optional[int]
     """
     If set, the AI will begin the conversation after waiting for the user for the
@@ -183,6 +190,30 @@ class LlmCreateParams(TypedDict, total=False):
     general_prompt is the backend's prompt, so put procedures, tool rules, and
     business facts there. At most 15,000 tokens. Required for duplex. Kept when you
     switch models.
+    """
+
+
+class AsNeededKBConfig(TypedDict, total=False):
+    """Settings for the shared as-needed knowledge base search tool."""
+
+    execution_message_description: str
+    """The message for the agent to speak while the search runs."""
+
+    execution_message_type: Literal["prompt", "static_text"]
+    """Type of execution message.
+
+    "prompt" means the agent will use execution_message_description as a prompt to
+    generate the message. "static_text" means the agent will speak the
+    execution_message_description directly. Defaults to "prompt".
+    """
+
+    speak_during_execution: bool
+    """If true, the agent speaks while the search runs."""
+
+    when_to_search: str
+    """When the agent should search the as-needed knowledge bases.
+
+    Added to the search tool description.
     """
 
 
@@ -1617,7 +1648,10 @@ class KBConfig(TypedDict, total=False):
     """Similarity threshold for filtering search results"""
 
     top_k: int
-    """Max number of knowledge base chunks to retrieve"""
+    """Max number of chunks to retrieve for always-on search.
+
+    As-needed search uses an adaptive limit.
+    """
 
 
 class Mcp(TypedDict, total=False):

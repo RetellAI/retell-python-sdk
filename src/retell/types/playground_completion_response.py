@@ -94,8 +94,9 @@ class MessageToolCallInvocationMessageBase(BaseModel):
     Known values are `custom`, `code`, `mcp`, `integration_app`, `end_call`,
     `transfer_call`, `bridge_transfer`, `cancel_transfer`, `agent_swap`,
     `press_digit`, `send_sms`, `extract_dynamic_variable`, `adjust_voice_speed`,
-    `book_appointment_cal`, and `check_availability_cal`. New values can be added.
-    Absent on tool calls sent by a custom LLM, and on some older calls and chats.
+    `kb_search`, `book_appointment_cal`, and `check_availability_cal`. New values
+    can be added. Absent on tool calls sent by a custom LLM, and on some older calls
+    and chats.
     """
 
 

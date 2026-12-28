@@ -49,6 +49,8 @@ class LlmResource(SyncAPIResource):
         self,
         *,
         allow_begin_message_interruption: Optional[bool] | Omit = omit,
+        as_needed_kb_config: Optional[llm_create_params.AsNeededKBConfig] | Omit = omit,
+        as_needed_knowledge_base_ids: SequenceNotStr[str] | Omit = omit,
         begin_after_user_silence_ms: Optional[int] | Omit = omit,
         begin_message: Optional[str] | Omit = omit,
         default_dynamic_variables: Optional[Dict[str, str]] | Omit = omit,
@@ -83,6 +85,10 @@ class LlmResource(SyncAPIResource):
               allow_dtmf_interruption is true. Speech said during the opening is still
               transcribed. trigger_response from the update live call API is ignored during
               the opening. Does not apply to duplex models. Default to true.
+
+          as_needed_kb_config: Settings for the shared as-needed knowledge base search tool.
+
+          as_needed_knowledge_base_ids: Knowledge base IDs available to the shared as-needed search tool.
 
           begin_after_user_silence_ms: If set, the AI will begin the conversation after waiting for the user for the
               duration (in milliseconds) specified by this attribute. This only applies if the
@@ -154,6 +160,8 @@ class LlmResource(SyncAPIResource):
             body=maybe_transform(
                 {
                     "allow_begin_message_interruption": allow_begin_message_interruption,
+                    "as_needed_kb_config": as_needed_kb_config,
+                    "as_needed_knowledge_base_ids": as_needed_knowledge_base_ids,
                     "begin_after_user_silence_ms": begin_after_user_silence_ms,
                     "begin_message": begin_message,
                     "default_dynamic_variables": default_dynamic_variables,
@@ -229,6 +237,8 @@ class LlmResource(SyncAPIResource):
         *,
         version: int | Omit = omit,
         allow_begin_message_interruption: Optional[bool] | Omit = omit,
+        as_needed_kb_config: Optional[llm_update_params.AsNeededKBConfig] | Omit = omit,
+        as_needed_knowledge_base_ids: SequenceNotStr[str] | Omit = omit,
         begin_after_user_silence_ms: Optional[int] | Omit = omit,
         begin_message: Optional[str] | Omit = omit,
         default_dynamic_variables: Optional[Dict[str, str]] | Omit = omit,
@@ -268,6 +278,10 @@ class LlmResource(SyncAPIResource):
               allow_dtmf_interruption is true. Speech said during the opening is still
               transcribed. trigger_response from the update live call API is ignored during
               the opening. Does not apply to duplex models. Default to true.
+
+          as_needed_kb_config: Settings for the shared as-needed knowledge base search tool.
+
+          as_needed_knowledge_base_ids: Knowledge base IDs available to the shared as-needed search tool.
 
           begin_after_user_silence_ms: If set, the AI will begin the conversation after waiting for the user for the
               duration (in milliseconds) specified by this attribute. This only applies if the
@@ -341,6 +355,8 @@ class LlmResource(SyncAPIResource):
             body=maybe_transform(
                 {
                     "allow_begin_message_interruption": allow_begin_message_interruption,
+                    "as_needed_kb_config": as_needed_kb_config,
+                    "as_needed_knowledge_base_ids": as_needed_knowledge_base_ids,
                     "begin_after_user_silence_ms": begin_after_user_silence_ms,
                     "begin_message": begin_message,
                     "default_dynamic_variables": default_dynamic_variables,
@@ -490,6 +506,8 @@ class AsyncLlmResource(AsyncAPIResource):
         self,
         *,
         allow_begin_message_interruption: Optional[bool] | Omit = omit,
+        as_needed_kb_config: Optional[llm_create_params.AsNeededKBConfig] | Omit = omit,
+        as_needed_knowledge_base_ids: SequenceNotStr[str] | Omit = omit,
         begin_after_user_silence_ms: Optional[int] | Omit = omit,
         begin_message: Optional[str] | Omit = omit,
         default_dynamic_variables: Optional[Dict[str, str]] | Omit = omit,
@@ -524,6 +542,10 @@ class AsyncLlmResource(AsyncAPIResource):
               allow_dtmf_interruption is true. Speech said during the opening is still
               transcribed. trigger_response from the update live call API is ignored during
               the opening. Does not apply to duplex models. Default to true.
+
+          as_needed_kb_config: Settings for the shared as-needed knowledge base search tool.
+
+          as_needed_knowledge_base_ids: Knowledge base IDs available to the shared as-needed search tool.
 
           begin_after_user_silence_ms: If set, the AI will begin the conversation after waiting for the user for the
               duration (in milliseconds) specified by this attribute. This only applies if the
@@ -595,6 +617,8 @@ class AsyncLlmResource(AsyncAPIResource):
             body=await async_maybe_transform(
                 {
                     "allow_begin_message_interruption": allow_begin_message_interruption,
+                    "as_needed_kb_config": as_needed_kb_config,
+                    "as_needed_knowledge_base_ids": as_needed_knowledge_base_ids,
                     "begin_after_user_silence_ms": begin_after_user_silence_ms,
                     "begin_message": begin_message,
                     "default_dynamic_variables": default_dynamic_variables,
@@ -670,6 +694,8 @@ class AsyncLlmResource(AsyncAPIResource):
         *,
         version: int | Omit = omit,
         allow_begin_message_interruption: Optional[bool] | Omit = omit,
+        as_needed_kb_config: Optional[llm_update_params.AsNeededKBConfig] | Omit = omit,
+        as_needed_knowledge_base_ids: SequenceNotStr[str] | Omit = omit,
         begin_after_user_silence_ms: Optional[int] | Omit = omit,
         begin_message: Optional[str] | Omit = omit,
         default_dynamic_variables: Optional[Dict[str, str]] | Omit = omit,
@@ -709,6 +735,10 @@ class AsyncLlmResource(AsyncAPIResource):
               allow_dtmf_interruption is true. Speech said during the opening is still
               transcribed. trigger_response from the update live call API is ignored during
               the opening. Does not apply to duplex models. Default to true.
+
+          as_needed_kb_config: Settings for the shared as-needed knowledge base search tool.
+
+          as_needed_knowledge_base_ids: Knowledge base IDs available to the shared as-needed search tool.
 
           begin_after_user_silence_ms: If set, the AI will begin the conversation after waiting for the user for the
               duration (in milliseconds) specified by this attribute. This only applies if the
@@ -782,6 +812,8 @@ class AsyncLlmResource(AsyncAPIResource):
             body=await async_maybe_transform(
                 {
                     "allow_begin_message_interruption": allow_begin_message_interruption,
+                    "as_needed_kb_config": as_needed_kb_config,
+                    "as_needed_knowledge_base_ids": as_needed_knowledge_base_ids,
                     "begin_after_user_silence_ms": begin_after_user_silence_ms,
                     "begin_message": begin_message,
                     "default_dynamic_variables": default_dynamic_variables,
