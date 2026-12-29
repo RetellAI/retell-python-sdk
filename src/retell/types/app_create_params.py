@@ -124,12 +124,6 @@ class CRMConfigOutboundSyncMapping(TypedDict, total=False):
 
 
 class CRMConfig(TypedDict, total=False):
-    contact_board_id: str
-    """Monday.com board used for contact sync.
-
-    Use contact_table instead. Ignored when contact_table is set.
-    """
-
     contact_table: CRMConfigContactTable
     """Table used for contact sync, for CRMs without a built-in contacts object.
 
