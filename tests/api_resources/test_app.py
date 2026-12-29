@@ -45,7 +45,6 @@ class TestApp:
                 "type": "oauth2",
             },
             crm_config={
-                "contact_board_id": "269125115713",
                 "contact_table": {
                     "board_id": "269125115713",
                     "type": "monday",
@@ -118,7 +117,6 @@ class TestApp:
                 "type": "oauth2",
             },
             crm_config={
-                "contact_board_id": "269125115713",
                 "contact_table": {
                     "board_id": "269125115713",
                     "type": "monday",
@@ -533,7 +531,6 @@ class TestAsyncApp:
                 "type": "oauth2",
             },
             crm_config={
-                "contact_board_id": "269125115713",
                 "contact_table": {
                     "board_id": "269125115713",
                     "type": "monday",
@@ -606,7 +603,6 @@ class TestAsyncApp:
                 "type": "oauth2",
             },
             crm_config={
-                "contact_board_id": "269125115713",
                 "contact_table": {
                     "board_id": "269125115713",
                     "type": "monday",

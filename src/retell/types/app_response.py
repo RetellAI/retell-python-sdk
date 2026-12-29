@@ -96,12 +96,6 @@ class CRMConfigOutboundSyncMapping(BaseModel):
 
 
 class CRMConfig(BaseModel):
-    contact_board_id: Optional[str] = None
-    """Monday.com board used for contact sync.
-
-    Use contact_table instead. Ignored when contact_table is set.
-    """
-
     contact_table: Optional[CRMConfigContactTable] = None
     """Table used for contact sync, for CRMs without a built-in contacts object.
 
