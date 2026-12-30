@@ -17,7 +17,7 @@ from ._types import (
     HttpxFileContent,
     HttpxRequestFiles,
 )
-from ._utils import is_list, is_mapping, is_tuple_t, is_mapping_t, is_sequence_t
+from ._utils import is_mapping, is_tuple_t, is_sequence, is_mapping_t, is_sequence_t
 
 _T = TypeVar("_T")
 
@@ -129,8 +129,8 @@ def deepcopy_with_paths(item: _T, paths: Sequence[Sequence[str]]) -> _T:
     """Copy only the containers along the given paths.
 
     Used to guard against mutation by extract_files without copying the entire structure.
-    Only dicts and lists that lie on a path are copied; everything else
-    is returned by reference.
+    Only mappings and array containers along a path are copied. File arrays
+    become mutable lists for extraction, even when passed as tuples.
 
     For example, given paths=[["foo", "files", "file"]] and the structure:
         {
@@ -163,10 +163,10 @@ def _deepcopy_with_paths(item: _T, paths: Sequence[Sequence[str]], index: int) -
             if key in result:
                 result[key] = _deepcopy_with_paths(result[key], subpaths, index + 1)
         return cast(_T, result)
-    if is_list(item):
+    if is_sequence(item) and not isinstance(item, (str, bytes, bytearray)):
         array_paths = [path for path in paths if index < len(path) and path[index] == "<array>"]
 
-        # if no path expects a list here, nothing will be mutated inside it - return by reference
+        # A tuple at the end of a path may be a single (filename, content) file.
         if not array_paths:
             return cast(_T, item)
         return cast(_T, [_deepcopy_with_paths(entry, array_paths, index + 1) for entry in item])

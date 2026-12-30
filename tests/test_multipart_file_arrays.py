@@ -9,6 +9,7 @@ from collections.abc import Callable, Awaitable
 from typing_extensions import override
 
 import httpx
+import pytest
 
 from retell import Retell, AsyncRetell
 from retell.types import knowledge_base_create_params
@@ -134,11 +135,12 @@ async def _run_async_request(call: Callable[[AsyncRetell], Awaitable[object]]) -
     return transport.requests[0]
 
 
-def test_knowledge_base_create_uses_bare_repeated_file_parts() -> None:
+@pytest.mark.parametrize("as_tuple", [False, True])
+def test_knowledge_base_create_uses_bare_repeated_file_parts(as_tuple: bool) -> None:
     request = _run_sync_request(
         lambda client: client.knowledge_base.create(
             knowledge_base_name="Test KB",
-            knowledge_base_files=_FILES,
+            knowledge_base_files=tuple(_FILES) if as_tuple else _FILES,
             knowledge_base_texts=_TEXTS,
             knowledge_base_urls=_URLS,
         )
@@ -170,11 +172,12 @@ def test_knowledge_base_add_sources_uses_bare_repeated_file_parts() -> None:
     _assert_knowledge_base_request(request, path="/add-knowledge-base-sources/kb_test")
 
 
-async def test_async_knowledge_base_add_sources_uses_bare_repeated_file_parts() -> None:
+@pytest.mark.parametrize("as_tuple", [False, True])
+async def test_async_knowledge_base_add_sources_uses_bare_repeated_file_parts(as_tuple: bool) -> None:
     request = await _run_async_request(
         lambda client: client.knowledge_base.add_sources(
             knowledge_base_id="kb_test",
-            knowledge_base_files=_FILES,
+            knowledge_base_files=tuple(_FILES) if as_tuple else _FILES,
             knowledge_base_texts=_TEXTS,
             knowledge_base_urls=_URLS,
         )
