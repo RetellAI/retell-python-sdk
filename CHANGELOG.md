@@ -1,5 +1,16 @@
 # Changelog
 
+## [6.2.33](https://github.com/RetellAI/retell-python-sdk/compare/v6.2.32...v6.2.33) (2026-12-31)
+
+
+### Bug Fixes
+
+* **api:** Add as_needed_knowledge_base_ids and as_needed_kb_config to conversation flow, node, and agent override settings. ([59e0a36](https://github.com/RetellAI/retell-python-sdk/commit/59e0a368bfe11ee327831247d288f6442f3ff5db))
+* **api:** Add kb_search as a tool type in tool call invocation messages. ([59e0a36](https://github.com/RetellAI/retell-python-sdk/commit/59e0a368bfe11ee327831247d288f6442f3ff5db))
+* **api:** Add optional contact_table setting to CRM app configs for Monday.com contact sync. ([11a5fc4](https://github.com/RetellAI/retell-python-sdk/commit/11a5fc4f681d994f24a35f70e14cc2024604a516))
+* **api:** Deprecate contact_board_id in favor of contact_table, which it is ignored in when contact_table is set. ([11a5fc4](https://github.com/RetellAI/retell-python-sdk/commit/11a5fc4f681d994f24a35f70e14cc2024604a516))
+* **api:** Remove the contact_board_id field from CRM app configuration. ([1799485](https://github.com/RetellAI/retell-python-sdk/commit/1799485283f5ecb24929d5a53834a59c07933f79))
+
 ## [6.2.32](https://github.com/RetellAI/retell-python-sdk/compare/v6.2.31...v6.2.32) (2026-12-26)
 
 ### Highlights
